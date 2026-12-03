@@ -1,0 +1,4078 @@
+local CFG = {
+	Credits = "Mebs Chat By nyxes_hax",
+	Mark = "MebsChat",
+
+	Cmd = {
+		Insert = ";insert 68452456",
+		BTools = ";btools me",
+		Gear = ";gear me 212641536",
+		Wait = 12,
+	},
+
+	Clone = { First = 8, Wait = 20, Late = 30, Near = 40, Delay = 4, Retry = 4, Check = 1.5, Far = 900 },
+
+	Format = {
+		Head = "| %s %s", Gap = "  ", Mark = "|> ✓ ", Typing = { "·", "··", "···" },
+		Read = "[%s] %ds", Cells = 8, On = "|", Off = "·", Page = "%d/%d",
+	},
+
+	Lines = { Max = 4, Width = 34, Gap = 1.1, Hide = Vector3.new(0.001, 0.001, 0.001) },
+
+	Read = { On = true, Base = 1.8, Per = 0.06, Short = 1.5, Max = 14, After = 0.6 },
+
+	Tr = {
+		To = nil,
+		Gui = nil,
+		Every = 1.2,
+		Min = 3,
+		Per = 3,
+		Fuzzy = 0.72,
+		Range = 140,
+		Chat = true,
+		Detect = true,
+		Tap = true,
+		Typo = true,
+		Seen = 400,
+	},
+
+	Idle = { On = true, Every = { 2.5, 5 }, Burst = 0.55, Amount = 0.35 },
+
+	Guard = {
+		Range = 90, Close = 2.4, Stack = 1.4, Rate = 0.1, Window = 3, Judge = 0.5, Swings = 6, Amp = 0.15,
+		Behind = 0.55, Hits = 3, Cool = 8, Speed = 80, Beam = 0.55, Width = 0.14, Melt = 1.4, Drop = 2.5,
+		Red = Color3.fromRGB(255, 30, 30), Kill = ";kill %s", Safe = {}, Bots = false, Grace = 15, After = 6,
+		Head = "| Mebs | ",
+		Say = {
+			ru = { warn = "{name}, так делать нельзя! Это первое предупреждение — дальше будет лазер.", zap = "Я предупреждала, {name}!" },
+			en = { warn = "{name}, that's not okay! This is your first warning — next time it's the laser.", zap = "I warned you, {name}!" },
+			uk = { warn = "{name}, так не можна! Це перше попередження — далі буде лазер.", zap = "Я попереджала, {name}!" },
+			es = { warn = "{name}, ¡eso no está bien! Primera advertencia — la próxima, láser.", zap = "¡Te lo advertí, {name}!" },
+			pt = { warn = "{name}, isso não pode! Primeiro aviso — da próxima, laser.", zap = "Eu avisei, {name}!" },
+			de = { warn = "{name}, das geht nicht! Erste Warnung — beim nächsten Mal der Laser.", zap = "Ich hab dich gewarnt, {name}!" },
+			fr = { warn = "{name}, ce n'est pas correct~! Premier avertissement — la prochaine fois, laser.", zap = "Je t'avais prévenu, {name}~!" },
+		},
+	},
+
+	Look = {
+		Skin = Color3.fromRGB(0, 0, 255),
+		Plate = Color3.fromRGB(0, 0, 196),
+		SkinMat = "SmoothPlastic",
+		Metal = Color3.fromRGB(72, 74, 82),
+		MetalMat = "Metal",
+		Bolt = Color3.fromRGB(150, 152, 160),
+		Cavity = Color3.fromRGB(10, 10, 12),
+		Teeth = Color3.fromRGB(235, 240, 255),
+	},
+
+	Rig = {
+		Face = -0.6,
+		Seam = -0.17,
+		Bar = Vector3.new(0.56, 0.075, 0.07),
+		Plate = Vector3.new(0.6, 0.28, 0.03),
+		PlateY = -0.22,
+		Cavity = Vector3.new(0.5, 0.15, 0.02),
+		Tooth = Vector3.new(0.125, 0.045, 0.03),
+		Teeth = { -0.155, 0, 0.155 },
+		Bolt = Vector3.new(0.03, 0.045, 0.045),
+		BoltX = 0.235,
+		Eye = Vector3.new(0.11, 0.27, 0),
+		Rim = Vector3.new(0.12, 0.28, 0.28),
+		Lens = Vector3.new(0.13, 0.18, 0.18),
+		Jet = Vector3.new(0, -0.8, 0),
+		Torso = Vector3.new(0, 16, 0),
+		Voice = Vector3.new(0, 0, 0),
+	},
+
+	Eye = {
+		Base = Color3.fromRGB(255, 38, 38),
+		Blink = Color3.fromRGB(50, 255, 110),
+		Every = { 4, 7 },
+		Count = 2,
+		On = 0.13,
+		Off = 0.11,
+		Light = true,
+		Brightness = 2,
+		Range = 4,
+		Angry = Color3.fromRGB(255, 0, 30),
+	},
+
+	Glance = { On = true, Range = 26, Pass = 3, Every = { 5, 9 }, Hold = { 1.8, 3.2 }, Cool = 8, Pitch = 25 },
+
+	Fire = { On = true, Size = 2, Heat = -10, Color = Color3.fromRGB(255, 110, 40), Secondary = Color3.fromRGB(255, 40, 20) },
+
+	Mouth = { Idle = 0.012, Max = 0.15, Vowel = 1, Cons = 0.55, Rest = 0.1, Ease = 22, Wobble = 0.22, Nod = 2.4 },
+
+	Fly = {
+		Home = Vector3.new(2.3, 1.9, 0.5),
+		Above = 2.4,
+		Front = 1.8,
+		Sway = 0.35,
+		Speed = 38,
+		Gain = 3.2,
+		Accel = 5,
+		Turn = 7,
+		Bob = 0.1,
+		BobRate = 0.55,
+		Tilt = 16,
+		Bank = 12,
+		Arrive = 1.6,
+		Reach = 6,
+		Lost = 400,
+		Hover = 1.5,
+		Stay = 4,
+	},
+
+	Talk = { Speed = 16, Page = 46, PageHold = 0.9, Keep = 10, Anim = "Glitch", Fast = 45, Space = 0.9, Comma = 0.16, Stop = 0.36, Pop = 0.12 },
+
+	Anims = { "Type", "Glyph", "Decode", "Pop", "Matrix", "Scan", "Glitch", "Random" },
+
+	Ask = {
+		"what", "why", "how", "who", "whom", "whose", "when", "where", "which", "is", "are", "am", "do", "does", "did",
+		"can", "could", "will", "would", "should", "shall", "may", "might", "have", "has", "had",
+		"что", "чем", "чего", "кто", "кого", "кому", "почему", "зачем", "как", "какой", "какая", "какое", "какие",
+		"каков", "когда", "где", "куда", "откуда", "сколько", "чей", "чья", "чьё", "чьи", "разве", "неужели", "ли",
+		"що", "як", "хто", "де", "коли", "чому", "скільки", "чи", "qué", "que", "cómo", "como", "quién", "quien",
+		"dónde", "donde", "cuál", "cual", "wie", "was", "wer", "wo", "warum", "comment", "quoi", "qui", "pourquoi", "où", "quand",
+	},
+
+	Act = { Bow = 14, Hop = 0.45, Nod = 5, Tilt = 12 },
+
+	Glyph = {
+		Kanji = "漢字書道龍虎風雲火水木金土日月山川天地光影夢魂神鬼刀剣星雷電氷炎闇",
+		Kana = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン",
+		Ascii = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#$%&@?!*+=<>",
+		Cursor = "▍",
+		Beam = "█",
+		Fill = "░",
+	},
+
+	Voice = {
+		Mode = "bank",
+		Pick = 1,
+		Park = Vector3.new(1000000, 1000000, 1000000),
+		List = {
+			{ name = "Robo", pick = "cycle", ids = { 9125850389, 9125850634, 9125850636, 9118550433 } },
+			{ name = "Growl", pick = "cycle", ids = { 9118566210, 9118566797, 9118570324 } },
+			{ name = "Beep", pick = "vowel", ids = { 91319707714151, 84689398632093, 92081222924118, 133198195306964, 124877197909410, 76793924638260 } },
+			{ name = "TTS", pick = "cycle", ids = { 94500310325119 } },
+		},
+		Vowel = { a = 1, o = 2, e = 3, i = 4, u = 5 },
+	},
+
+	Boom = { Flood = 0.56, Arm = 0.45, Grab = 0.12, HideBar = false, Label = "Mebs Voice" },
+
+	Net = { Move = 1 / 20, Idle = 1 / 8, Name = 1 / 15, Eps = 0.003, Turn = 0.99998, Make = 20, Fast = 1.5 },
+
+	Gui = {
+		Size = Vector2.new(420, 450),
+		Pad = 14,
+		Bg = Color3.fromRGB(35, 35, 38),
+		Panel = Color3.fromRGB(43, 43, 47),
+		Ctrl = Color3.fromRGB(53, 53, 58),
+		Line = Color3.fromRGB(62, 62, 68),
+		Text = Color3.fromRGB(228, 228, 231),
+		Dim = Color3.fromRGB(142, 142, 150),
+		Accent = Color3.fromRGB(214, 214, 220),
+		Warn = Color3.fromRGB(230, 120, 120),
+		Font = Enum.Font.GothamMedium,
+		Bold = Enum.Font.GothamBold,
+		Mono = Enum.Font.RobotoMono,
+		Alt = Color3.fromRGB(150, 168, 255),
+		Tr = Color3.fromRGB(172, 204, 172),
+		Log = 80,
+		Tabs = { "Chat Msg's+", "Translator" },
+		TabIcons = { "chat", "tr" },
+	},
+}
+
+local BOOK = {
+	en = "how are you=как дела;what's up=как жизнь;whats up=как жизнь;thank you=спасибо;come here=иди сюда;follow me=иди за мной;i don't know=я не знаю;i dont know=я не знаю;i love you=я тебя люблю;of course=конечно;be right back=сейчас вернусь;my name is=меня зовут;what is your name=как тебя зовут;where are you from=откуда ты;hello everyone=всем привет;good morning=доброе утро;good night=спокойной ночи;see you=увидимся;have fun=веселитесь;thanks for playing=спасибо за игру;shutting down=выключение;please wait=пожалуйста подождите;i know=я знаю;let's go=пошли;lets go=пошли;"
+		.. "hello=привет;hi=привет;hey=эй;bye=пока;goodbye=до свидания;thanks=спасибо;thx=спс;please=пожалуйста;yes=да;yeah=ага;no=нет;nope=не;ok=ок;okay=хорошо;sorry=извини;welcome=добро пожаловать;i=я;you=ты;he=он;she=она;we=мы;they=они;it=это;me=меня;my=мой;your=твой;our=наш;their=их;his=его;her=её;is=;are=;am=;be=быть;was=был;were=были;the=;a=;an=;and=и;or=или;but=но;not=не;don't=не;dont=не;do=делать;does=;did=сделал;can=могу;can't=не могу;cant=не могу;will=буду;would=бы;should=стоит;have=иметь;has=есть;had=было;what=что;who=кто;where=где;when=когда;why=почему;how=как;which=какой;this=это;that=то;these=эти;those=те;here=здесь;there=там;now=сейчас;today=сегодня;tomorrow=завтра;yesterday=вчера;later=позже;soon=скоро;always=всегда;never=никогда;again=снова;very=очень;really=правда;good=хорошо;bad=плохо;nice=классно;cool=круто;great=отлично;awesome=потрясающе;best=лучший;beautiful=красивый;cute=милый;funny=смешно;sad=грустно;happy=счастлив;angry=злой;love=любовь;like=нравится;want=хочу;need=нужно;know=знаю;think=думаю;see=вижу;look=смотри;come=иди;go=иди;wait=подожди;stop=стоп;help=помощь;give=дай;take=возьми;get=получить;make=сделать;play=играть;win=победа;lose=проиграть;game=игра;server=сервер;admin=админ;owner=владелец;player=игрок;players=игроки;friend=друг;friends=друзья;bro=бро;guys=ребята;everyone=все;all=все;someone=кто-то;nothing=ничего;everything=всё;something=что-то;name=имя;message=сообщение;chat=чат;text=текст;sign=табличка;house=дом;home=дом;money=деньги;free=бесплатно;buy=купить;sell=продать;new=новый;old=старый;big=большой;small=маленький;fast=быстро;slow=медленно;up=вверх;down=вниз;left=налево;right=направо;back=назад;join=присоединяйся;team=команда;kill=убить;dead=мёртв;die=умереть;run=беги;jump=прыгай;fly=летать;hide=прятаться;find=найти;lol=лол;lmao=ахах;omg=боже;wow=вау;noob=нуб;pro=профи;hacker=хакер;ban=бан;kick=кик;warning=предупреждение;rules=правила;event=событие;starting=начинается;start=старт;end=конец;round=раунд;time=время;minutes=минут;minute=минута;seconds=секунд;hour=час;day=день;night=ночь;morning=утро;evening=вечер;world=мир;place=место;map=карта;music=музыка;song=песня;dance=танцевать;food=еда;water=вода;pizza=пицца;cat=кот;dog=собака;girl=девушка;boy=парень;people=люди;idk=не знаю;maybe=может;sure=конечно;brb=скоро вернусь;afk=афк;from=от;to=к;in=в;on=на;at=в;with=с;without=без;for=для;about=о;of=;by=от;after=после;before=до;i'm=я;im=я;you're=ты;youre=ты;it's=это;its=это;that's=это;thats=это;just=просто;only=только;also=тоже;too=тоже;more=больше;less=меньше;much=много;many=много;some=немного;any=любой;other=другой;first=первый;last=последний;next=следующий;one=один;two=два;three=три;enjoy=наслаждайтесь;restart=перезапуск;update=обновление;fun=весело;over here=сюда;i'm coming=иду;coming=иду;please=пожалуйста",
+	es = "cómo estás=как дела;como estas=как дела;por favor=пожалуйста;por qué=почему;por que=почему;te quiero=люблю тебя;me llamo=меня зовут;lo siento=извини;buenos días=доброе утро;buenos dias=доброе утро;buenas noches=спокойной ночи;hola=привет;adiós=пока;adios=пока;gracias=спасибо;sí=да;si=да;no=нет;amigo=друг;amiga=подруга;amigos=друзья;qué=что;que=что;quién=кто;quien=кто;dónde=где;donde=где;cuándo=когда;cuando=когда;cómo=как;como=как;bien=хорошо;mal=плохо;bueno=хорошо;yo=я;tú=ты;tu=ты;mi=мой;ayuda=помощь;ven=иди сюда;aquí=здесь;aqui=здесь;vamos=пойдём;juego=игра;jugar=играть;servidor=сервер;nombre=имя;hermano=брат;también=тоже;tambien=тоже;muy=очень;es=;el=;la=;los=;las=;de=;y=и;o=или;pero=но;con=с;para=для;quiero=хочу;tengo=у меня есть;hoy=сегодня",
+	pt = "tudo bem=всё хорошо;por favor=пожалуйста;o que=что;meu nome é=меня зовут;meu nome e=меня зовут;bom dia=доброе утро;boa noite=спокойной ночи;olá=привет;ola=привет;oi=привет;tchau=пока;obrigado=спасибо;obrigada=спасибо;sim=да;não=нет;nao=нет;amigo=друг;você=ты;voce=ты;vc=ты;eu=я;bem=хорошо;como=как;onde=где;quem=кто;porque=потому что;meu=мой;minha=моя;jogo=игра;jogar=играть;servidor=сервер;nome=имя;desculpa=извини;mano=бро;muito=очень;também=тоже;tambem=тоже;legal=круто;aqui=здесь;vamos=пойдём;e=и;de=;o=;a=;com=с",
+	de = "wie geht's=как дела;wie gehts=как дела;ich heiße=меня зовут;ich heisse=меня зовут;guten morgen=доброе утро;gute nacht=спокойной ночи;hallo=привет;tschüss=пока;tschuss=пока;danke=спасибо;bitte=пожалуйста;ja=да;nein=нет;freund=друг;ich=я;du=ты;wir=мы;gut=хорошо;schlecht=плохо;was=что;wer=кто;wo=где;wann=когда;warum=почему;wie=как;mein=мой;dein=твой;spiel=игра;spielen=играть;server=сервер;name=имя;entschuldigung=извини;bruder=брат;sehr=очень;auch=тоже;hier=здесь;komm=иди;und=и;oder=или;aber=но;mit=с;ist=;der=;die=;das=;nicht=не",
+	fr = "au revoir=до свидания;s'il te plaît=пожалуйста;s'il te plait=пожалуйста;ça va=как дела;ca va=как дела;je m'appelle=меня зовут;bonne nuit=спокойной ночи;bonjour=привет;salut=привет;merci=спасибо;oui=да;non=нет;ami=друг;amie=подруга;je=я;tu=ты;nous=мы;bien=хорошо;mal=плохо;quoi=что;qui=кто;quand=когда;pourquoi=почему;comment=как;mon=мой;ma=моя;jeu=игра;jouer=играть;serveur=сервер;nom=имя;désolé=извини;desole=извини;frère=брат;frere=брат;très=очень;tres=очень;aussi=тоже;ici=здесь;viens=иди сюда;et=и;mais=но;avec=с;est=;le=;la=;les=;de=;pas=не",
+}
+
+BOOK.en = "yes=да;no=нет;ok=ок;okay=окей;yeah=ага;yep=ага;nope=не-а;please=пожалуйста;pls=пожалуйста;plz=пожалуйста;sorry=извини;sry=извини;welcome=добро пожаловать;you're welcome=пожалуйста;good morning=доброе утро;good night=спокойной ночи;good luck=удачи;good game=хорошая игра;gg=гг;lol=лол;wait=подожди;wait for me=подожди меня;stop=стоп;go=иди;come=иди;run=беги;look=смотри;see=вижу;watch=смотри;listen=слушай;help me=помоги мне;help=помощь;want=хочу;i want to=я хочу;want to=хочу;have to=нужно;going to=собираюсь;need=нужно;like=нравится;love=люблю;hate=ненавижу;know=знаю;think=думаю;understand=понимаю;i don't understand=я не понимаю;i dont understand=я не понимаю;speak=говорить;talk=говорить;say=сказать;tell me=скажи мне;tell=скажи;ask=спросить;answer=ответ;give me=дай мне;give=дай;take=возьми;get=получить;buy=купить;sell=продать;trade=обмен;play=играть;win=победа;won=выиграл;lose=проиграть;lost=проиграл;kill=убить;die=умереть;dead=мёртв;alive=жив;fight=драться;build=строить;make=сделать;did=сделал;done=готово;finish=закончить;start=начать;end=конец;open=открыть;close=закрыть;find=найти;found=нашёл;leave=уйти;stay=остаться;join=присоединиться;invite=пригласить;add=добавить;remove=удалить;use=использовать;try=попробуй;again=снова;now=сейчас;later=позже;soon=скоро;today=сегодня;tomorrow=завтра;yesterday=вчера;always=всегда;never=никогда;sometimes=иногда;here=здесь;there=там;where=где;when=когда;why=почему;what=что;who=кто;how=как;which=какой;because=потому что;but=но;and=и;or=или;if=если;so=так;very=очень;too=тоже;also=также;only=только;just=просто;maybe=может быть;really=правда;sure=конечно;all=все;everyone=все;everybody=все;someone=кто-то;something=что-то;nothing=ничего;nobody=никто;more=больше;less=меньше;many=много;much=много;a lot=много;few=несколько;little=маленький;big=большой;small=маленький;new=новый;old=старый;good=хорошо;bad=плохо;best=лучший;better=лучше;worse=хуже;nice=классно;cool=круто;awesome=потрясающе;great=отлично;funny=смешно;boring=скучно;easy=легко;hard=сложно;fast=быстро;slow=медленно;hot=жарко;cold=холодно;happy=счастлив;sad=грустно;angry=злой;tired=устал;hungry=голоден;scared=страшно;beautiful=красивый;cute=милый;friend=друг;friends=друзья;brother=брат;sister=сестра;mom=мама;dad=папа;family=семья;people=люди;player=игрок;players=игроки;game=игра;games=игры;server=сервер;map=карта;house=дом;home=дом;school=школа;work=работа;money=деньги;cash=деньги;coins=монеты;robux=робуксы;shop=магазин;store=магазин;item=предмет;items=предметы;pet=питомец;pets=питомцы;car=машина;team=команда;admin=админ;owner=владелец;ban=бан;kick=кик;chat=чат;message=сообщение;name=имя;username=ник;level=уровень;quest=задание;mission=миссия;reward=награда;gift=подарок;free=бесплатно;price=цена;time=время;day=день;night=ночь;week=неделя;year=год;minute=минута;second=секунда;hour=час;food=еда;water=вода;eat=есть;drink=пить;sleep=спать;dance=танцевать;sing=петь;draw=рисовать;write=писать;read=читать;learn=учить;country=страна;language=язык;english=английский;russian=русский;world=мир;life=жизнь;thing=вещь;place=место;door=дверь;room=комната;sky=небо;sun=солнце;tree=дерево;color=цвет;red=красный;blue=синий;green=зелёный;yellow=жёлтый;black=чёрный;white=белый;pink=розовый;purple=фиолетовый;one=один;two=два;three=три;four=четыре;five=пять;ten=десять;first=первый;last=последний;next=следующий;left=налево;right=направо;up=вверх;down=вниз;back=назад;near=рядом;far=далеко;inside=внутри;outside=снаружи;with=с;without=без;for=для;from=из;to=;in=в;on=на;at=в;of=;about=о;the=;a=;an=;is=;are=;am=;was=был;were=были;be=быть;will=будет;would=бы;can=могу;can't=не могу;cant=не могу;cannot=не могу;could=мог;should=следует;must=должен;don't=не;dont=не;doesn't=не;not=не;do you=ты;did you=ты;are you=ты;you are=ты;i am=я;is it=это;do you want=хочешь;do you know=ты знаешь;do you like=тебе нравится;i=я;you=ты;he=он;she=она;it=это;we=мы;they=они;me=меня;him=его;her=её;us=нас;them=их;my=мой;your=твой;his=его;our=наш;their=их;this=это;that=то;these=эти;let's go=погнали;lets go=погнали;let's=давай;lets=давай;what are you doing=что ты делаешь;where are you=где ты;who are you=кто ты;how old are you=сколько тебе лет;see you=увидимся;see you later=увидимся позже;no problem=без проблем;np=без проблем;idk=не знаю;brb=сейчас вернусь;afk=отошёл;omg=боже мой;wow=вау;bruh=бро;bro=бро;dude=чувак;noob=нуб;hacker=хакер;cheater=читер;lag=лаг;laggy=лагает;bug=баг;glitch=глюк;update=обновление;event=ивент;round=раунд;lobby=лобби;health=здоровье;damage=урон;weapon=оружие;gun=пистолет;sword=меч;power=сила;speed=скорость;jump=прыгай;fly=летать;swim=плавать;walk=идти;hide=прятаться;catch=поймать;follow=следуй;me too=я тоже;thank=спасибо;thanks a lot=большое спасибо;i'm=я;im=я;you're=ты;youre=ты;it's=это;its=это;i'm fine=я в порядке;fine=хорошо;hello everyone=всем привет;guys=ребята;show me=покажи мне;come with me=пойдём со мной;equip=надеть;unlock=открыть;locked=закрыто;loading=загрузка;settings=настройки;menu=меню;inventory=инвентарь;close menu=закрыть меню;click=нажми;press=нажми;tap=нажми;select=выбрать;confirm=подтвердить;cancel=отмена;exit=выход;continue=продолжить;skip=пропустить;claim=забрать;rebirth=перерождение;upgrade=улучшить;daily=ежедневно;rewards=награды;leaderboard=таблица лидеров;points=очки;score=счёт;wins=победы;kills=убийства;deaths=смерти;teleport=телепорт;spin=крутить;luck=удача;rare=редкий;legendary=легендарный;epic=эпический;common=обычный;welcome to=добро пожаловать в;you have been=тебя;has joined=зашёл;has left=вышел;joined=зашёл;left the game=вышел из игры;server message=сообщение сервера;announcement=объявление;warning=предупреждение;error=ошибка;" .. BOOK.en
+
+BOOK.uk = "привіт=привет;дякую=спасибо;будь ласка=пожалуйста;так=да;ні=нет;добре=хорошо;погано=плохо;як=как;як справи=как дела;справи=дела;що=что;хто=кто;де=где;коли=когда;чому=почему;скільки=сколько;який=какой;яка=какая;яке=какое;мене звати=меня зовут;мене=меня;мені=мне;тебе=тебя;тобі=тебе;звати=зовут;я=я;ти=ты;він=он;вона=она;ми=мы;ви=вы;вони=они;мій=мой;моя=моя;твій=твой;це=это;цей=этот;там=там;тут=здесь;зараз=сейчас;потім=потом;завжди=всегда;ніколи=никогда;сьогодні=сегодня;завтра=завтра;вчора=вчера;друг=друг;друзі=друзья;гра=игра;грати=играть;гравець=игрок;допоможи=помоги;допомога=помощь;хочу=хочу;можна=можно;можу=могу;знаю=знаю;не знаю=не знаю;розумію=понимаю;не розумію=не понимаю;іди сюди=иди сюда;сюди=сюда;чекай=подожди;зачекай=подожди;дивись=смотри;скажи=скажи;говорити=говорить;бувай=пока;до побачення=до свидания;вибач=извини;вибачте=извините;дуже=очень;трохи=немного;багато=много;мало=мало;гарний=красивый;гарно=красиво;кльово=круто;круто=круто;весело=весело;сумно=грустно;нудно=скучно;швидко=быстро;повільно=медленно;гроші=деньги;будинок=дом;дім=дом;школа=школа;робота=работа;час=время;день=день;ніч=ночь;ранок=утро;вечір=вечер;добрий день=добрый день;доброго ранку=доброе утро;на добраніч=спокойной ночи;але=но;і=и;й=и;або=или;якщо=если;тому що=потому что;бо=потому что;теж=тоже;також=также;тільки=только;просто=просто;може=может;звичайно=конечно;звісно=конечно;все=всё;всі=все;нічого=ничего;ніхто=никто;щось=что-то;хтось=кто-то;новий=новый;старий=старый;великий=большой;маленький=маленький;кіт=кот;собака=собака;їсти=есть;пити=пить;спати=спать;йти=идти;іти=идти;бігти=бежать;купити=купить;дай=дай;візьми=возьми;разом=вместе;ласкаво просимо=добро пожаловать;привіт усім=всем привет;що робиш=что делаешь;де ти=где ты"
+
+local LANGS = {
+	{ "auto", "Auto" }, { "ru", "Русский" }, { "en", "English" }, { "uk", "Українська" }, { "es", "Español" },
+	{ "pt", "Português" }, { "de", "Deutsch" }, { "fr", "Français" }, { "it", "Italiano" }, { "pl", "Polski" },
+	{ "tr", "Türkçe" }, { "id", "Indonesia" }, { "ja", "日本語" }, { "ko", "한국어" }, { "zh", "中文" },
+}
+
+local SNIFF = {
+	en = { chars = "", words = { "the", "you", "what", "is", "are", "how", "hi", "hello", "thanks", "who", "your", "i", "my", "me", "can", "time", "do", "please", "and", "hey", "help", "to", "of", "it", "this", "that", "with", "for" } },
+	es = { chars = "ñ¿¡", words = { "hola", "que", "como", "estas", "eres", "gracias", "por", "favor", "el", "los", "las", "es", "quien", "donde", "tu", "te", "llamas", "hora", "adios", "bien", "muy", "cuantos", "ayuda", "puedes", "creo", "hizo", "soy", "mi", "estoy", "y", "una", "pero" } },
+	pt = { chars = "ãõ", words = { "oi", "ola", "voce", "vc", "obrigado", "obrigada", "nao", "tudo", "bem", "seu", "sua", "quem", "eu", "tchau", "valeu", "horas", "uma", "muito", "qual", "quantos", "ajuda", "criou", "fez", "sou", "meu", "isso", "estou", "obg", "mas", "tem" } },
+	de = { chars = "äöüß", words = { "hallo", "ich", "du", "bist", "wie", "was", "wer", "ist", "nicht", "und", "der", "die", "das", "danke", "heisst", "spat", "uhr", "ja", "nein", "kannst", "hilfe", "mich", "ein", "eine", "mit" } },
+	fr = { chars = "èêàùîôœ«»", words = { "bonjour", "salut", "je", "tu", "est", "comment", "merci", "oui", "non", "qui", "quoi", "le", "les", "et", "ca", "vous", "heure", "pas", "suis", "aide", "t", "une", "avec", "pour" } },
+	it = { chars = "", words = { "ciao", "grazie", "sono", "che", "non", "come", "perche", "bene", "io", "della", "il", "di", "per", "molto", "questo", "sei", "anche" } },
+	pl = { chars = "ąęłńśźżć", words = { "czesc", "dzieki", "jest", "nie", "tak", "jak", "sie", "co", "dobrze", "prosze", "jestem", "ty", "mam" } },
+	tr = { chars = "ğış", words = { "merhaba", "tesekkurler", "evet", "hayir", "nasilsin", "ve", "bir", "bu", "ne", "ben", "sen", "cok", "iyi", "var", "yok" } },
+	id = { chars = "", words = { "aku", "kamu", "apa", "tidak", "terima", "kasih", "ya", "dan", "yang", "ini", "itu", "saya", "bisa", "mau", "sudah" } },
+}
+
+local UKW = { "що", "це", "який", "яка", "скільки", "звати", "дякую", "чи", "мене", "вмієш", "бувай", "добре", "зараз", "трохи", "привіт", "ти", "він", "вона", "так", "ні" }
+
+local REGION = {
+	RU = "ru", BY = "ru", KZ = "ru", KG = "ru", UA = "uk", US = "en", GB = "en", CA = "en", AU = "en", NZ = "en", IE = "en",
+	BR = "pt", PT = "pt", ES = "es", MX = "es", AR = "es", CO = "es", CL = "es", PE = "es", VE = "es", EC = "es", UY = "es",
+	DE = "de", AT = "de", CH = "de", FR = "fr", BE = "fr",
+}
+
+local LOC = {
+	ru = {
+		["Chat Msg's+"] = "Сообщения+", ["Translator"] = "Переводчик", ["To:"] = "Кому:", ["Me"] = "Мне", ["Message…"] = "Сообщение…",
+		["Send"] = "Отправить", ["Call back"] = "Вернуть", ["Auto return"] = "Автовозврат", ["Read time"] = "Время чтения",
+		["Voice"] = "Голос", ["Animation"] = "Анимация", ["Guard"] = "Охрана", ["Idle glitch"] = "Глич в простое", ["Off"] = "Выкл",
+		["above head"] = "над головой", ["From"] = "С", ["To"] = "На", ["Auto"] = "Авто", ["Text to translate…"] = "Текст для перевода…",
+		["Translate"] = "Перевести", ["Translation"] = "Перевод", ["Copy"] = "Копировать", ["Chat"] = "Чат", ["Detect text"] = "Найденный текст",
+		["Tap to translate"] = "Перевод по клику", ["Typo match"] = "Опечатки", ["Interface"] = "Интерфейс", ["Log"] = "Лог", ["Clear"] = "Очистить",
+		["Selected — press Ctrl+C (phone: Copy)"] = "Выделено — жми Ctrl+C (на телефоне «Копировать»)",
+		["Chat is unavailable here — chat translate is off"] = "Чат тут недоступен — перевод чата выключен",
+		["Switched to \"%s\""] = "Вкладка «%s»", ["Read time: on"] = "Время чтения: вкл", ["Read time: off"] = "Время чтения: выкл",
+		["Guard: on"] = "Охрана: вкл", ["Guard: off"] = "Охрана: выкл", ["Building voice…"] = "Собираю голос…", ["Voice ready: %s"] = "Голос готов: %s",
+		["Voice bank failed — fallback mode"] = "Голос не собрался — запасной режим", ["Voice: %s"] = "Голос: %s", ["Voice off"] = "Голос выключен",
+		["F3X not found"] = "F3X не найден", ["No F3X — asking admin: %s"] = "Нет F3X — прошу у админки: %s",
+		["No admin remote found — give yourself F3X"] = "Админка не найдена — выдай себе F3X сам",
+		["Clone didn't appear — retrying…"] = "Клон не появился — пробую снова…", ["Parts failed to build"] = "Детали не собрались",
+		["Head ready"] = "Голова готова", ["Couldn't build the head"] = "Не удалось собрать голову", ["Text lines: %d"] = "Строк текста: %d",
+		["Lines failed — single-line mode"] = "Строки не собрались — одна строка",
+		["Guard: %s is acting inappropriately (strike %d)"] = "Охрана: %s ведёт себя неподобающе (раз %d)",
+		["Guard: warned %s"] = "Охрана: предупредила %s", ["Guard: zapped %s"] = "Охрана: лазер по %s",
+		["Head isn't ready yet"] = "Голова ещё не готова", ["Queue is full"] = "Очередь полна", ["%s is too far"] = "%s слишком далеко",
+		["Target lost — coming back"] = "Цель потеряна — возвращаюсь", ["Head lost — rebuilding"] = "Голова потеряна — пересобираю",
+		["Error: %s"] = "Ошибка: %s", ["Loading head…"] = "Загружаю голову…", ["Region %s → %s"] = "Регион %s → %s",
+		["Translate to: %s"] = "Перевод на: %s", ["Translate from: %s"] = "Перевод с: %s", ["Interface: %s"] = "Интерфейс: %s",
+		["No dictionary for %s"] = "Нет словаря для %s", ["Already in %s"] = "Уже на языке: %s", ["No match"] = "Не нашла совпадений",
+		["Log cleared"] = "Лог очищен", ["chat"] = "чат", ["screen"] = "экран", ["sign"] = "табличка", ["tap"] = "клик",
+		["Chat translate: on"] = "Перевод чата: вкл", ["Chat translate: off"] = "Перевод чата: выкл",
+		["Detect text: on"] = "Найденный текст: вкл", ["Detect text: off"] = "Найденный текст: выкл",
+		["Tap to translate: on — click any text"] = "Перевод по клику: вкл — жми на любой текст", ["Tap to translate: off"] = "Перевод по клику: выкл",
+		["Typo match: on"] = "Опечатки: вкл", ["Typo match: off"] = "Опечатки: выкл",
+	},
+}
+
+local UIL = { lang = "en" }
+
+local function L(k)
+	local t = LOC[UIL.lang]
+	return (t and t[k]) or k
+end
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local CollectionService = game:GetService("CollectionService")
+local TweenService = game:GetService("TweenService")
+local StarterGui = game:GetService("StarterGui")
+local TextChatService = game:GetService("TextChatService")
+local UIS = game:GetService("UserInputService")
+
+local LP = Players.LocalPlayer
+local PG = LP:WaitForChild("PlayerGui")
+
+do
+	local old = PG:FindFirstChild("MebsChat")
+	if old then
+		local beat = old:GetAttribute("Beat")
+		if typeof(beat) == "number" and os.clock() - beat < 3 then return end
+		old:Destroy()
+	end
+end
+
+local MARK = CFG.Mark .. "_" .. tostring(LP.UserId)
+local CF = CFrame.new
+local V3 = Vector3.new
+local SIDE = CFrame.Angles(0, math.pi / 2, 0)
+local LIMBS = { "Left Arm", "Right Arm", "Left Leg", "Right Leg" }
+local G = CFG.Gui
+
+local Power = { dead = false, links = {} }
+
+local Mem = _G.MebsMem
+if type(Mem) ~= "table" or Mem.v ~= 2 then
+	Mem = { v = 2, runs = 0, strikes = {}, sets = {} }
+end
+Mem.runs = Mem.runs + 1
+_G.MebsMem = Mem
+
+local function keep(k, def)
+	local v = Mem.sets[k]
+	if v == nil then return def end
+	return v
+end
+
+local Set = {
+	auto = true,
+	read = CFG.Read.On,
+	speed = CFG.Fly.Speed,
+	cps = CFG.Talk.Speed,
+	anim = CFG.Talk.Anim,
+	voice = CFG.Voice.Pick,
+	target = nil,
+	chat = keep("chat", CFG.Tr.Chat),
+	detect = keep("detect", CFG.Tr.Detect),
+	tap = keep("tap", CFG.Tr.Tap),
+	typo = keep("typo", CFG.Tr.Typo),
+	guard = true,
+	idle = CFG.Idle.On,
+}
+
+local U, Cmd, F3X, Ui, Boom, Voice, Net, Talk, Head, Fly, Eye, Flow, Glance, Act, Lines = {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}
+local Dict, Lng, Tr, Chat, Scan, Guard, Laser = {}, {}, {}, {}, {}, {}, {}
+
+local function make(class, props, parent)
+	local o = Instance.new(class)
+	for k, v in pairs(props) do o[k] = v end
+	if parent then o.Parent = parent end
+	return o
+end
+
+local function flat(v)
+	local f = V3(v.X, 0, v.Z)
+	if f.Magnitude < 1e-3 then return V3(0, 0, -1) end
+	return f.Unit
+end
+
+function U.chars(s)
+	local t = {}
+	local ok = pcall(function()
+		for _, c in utf8.codes(s) do t[#t + 1] = utf8.char(c) end
+	end)
+	if not ok then
+		t = {}
+		for i = 1, #s do t[i] = string.sub(s, i, i) end
+	end
+	return t
+end
+
+function U.len(s)
+	return utf8.len(s) or #s
+end
+
+function U.pick(pool)
+	return pool[math.random(1, #pool)]
+end
+
+function U.clean(s)
+	s = string.gsub(s or "", "%c", " ")
+	s = string.gsub(s, "%s+", " ")
+	s = string.match(s, "^%s*(.-)%s*$") or ""
+	local ch = U.chars(s)
+	if #ch > 300 then s = table.concat(ch, "", 1, 300) end
+	return s
+end
+
+local VOWEL = {}
+for _, c in ipairs(U.chars("aeiouyаеёиоуыэюяіїє")) do VOWEL[c] = true end
+local SOUND = {}
+for c, v in pairs({ a = "a", ["а"] = "a", ["я"] = "a", o = "o", ["о"] = "o", ["ё"] = "o", e = "e", ["е"] = "e", ["э"] = "e",
+	i = "i", y = "i", ["и"] = "i", ["ы"] = "i", ["й"] = "i", u = "u", ["у"] = "u", ["ю"] = "u",
+	["і"] = "i", ["ї"] = "i", ["є"] = "e" }) do SOUND[c] = v end
+local FOLD = {}
+for _, p in ipairs({ { "àáâãäåā", "a" }, { "çć", "c" }, { "èéêëē", "e" }, { "ìíîïī", "i" }, { "ñń", "n" }, { "òóôõöøō", "o" },
+	{ "ùúûüū", "u" }, { "ýÿ", "y" }, { "ß", "ss" }, { "œ", "oe" }, { "ё", "е" }, { "ґ", "г" } }) do
+	for _, c in ipairs(U.chars(p[1])) do FOLD[c] = p[2] end
+end
+local STOPS = { ["."] = true, ["!"] = true, ["?"] = true, ["…"] = true }
+local PAUSES = { [","] = true, [";"] = true, [":"] = true, ["—"] = true, ["-"] = true }
+
+function U.code(c)
+	local ok, cp = pcall(utf8.codepoint, c)
+	return ok and cp or 0
+end
+
+function U.lower(c)
+	local cp = U.code(c)
+	if (cp >= 65 and cp <= 90) or (cp >= 0x410 and cp <= 0x42F) or (cp >= 0xC0 and cp <= 0xDE and cp ~= 0xD7) then
+		return utf8.char(cp + 0x20)
+	end
+	if cp >= 0x400 and cp <= 0x40F then return utf8.char(cp + 0x50) end
+	if cp == 0x490 then return utf8.char(0x491) end
+	return c
+end
+
+function U.upper(c)
+	local cp = U.code(c)
+	if (cp >= 97 and cp <= 122) or (cp >= 0x430 and cp <= 0x44F) or (cp >= 0xE0 and cp <= 0xFE and cp ~= 0xF7) then
+		return utf8.char(cp - 0x20)
+	end
+	if cp >= 0x450 and cp <= 0x45F then return utf8.char(cp - 0x50) end
+	if cp == 0x491 then return utf8.char(0x490) end
+	return c
+end
+
+function U.class(c)
+	if c == nil then return "p" end
+	if c == " " then return " " end
+	local l = U.lower(c)
+	l = FOLD[l] or l
+	if VOWEL[l] or VOWEL[string.sub(l, 1, 1)] then return "v" end
+	local cp = U.code(c)
+	if cp >= 48 and cp <= 57 then return "d" end
+	if (cp >= 97 and cp <= 122) or (cp >= 65 and cp <= 90) or (cp >= 0x400 and cp <= 0x4FF) or (cp >= 0xC0 and cp <= 0x24F) then return "c" end
+	if cp > 0x2E80 then return "c" end
+	return "p"
+end
+
+function U.kind(text)
+	local t = string.match(text, "^(.-)[%s%.!]*$") or text
+	if string.sub(t, -1) == "?" then return "Q" end
+	local first = string.match(text, "^[%s%p]*([^%s%p]+)")
+	if first then
+		local w = {}
+		for _, c in ipairs(U.chars(first)) do w[#w + 1] = U.lower(c) end
+		first = table.concat(w)
+		for _, q in ipairs(CFG.Ask) do
+			if q == first then return "Q" end
+		end
+	end
+	return "M"
+end
+
+local KANJI = U.chars(CFG.Glyph.Kanji)
+local CYR = U.chars("абвгдежзийклмнопрстуфхцчшщъыьэюя")
+local LAT = U.chars("abcdefghijklmnopqrstuvwxyz")
+local DIG = U.chars("0123456789")
+local ASCII = U.chars(CFG.Glyph.Ascii)
+
+function U.noise(c)
+	local cp = U.code(c)
+	if cp >= 0x400 and cp <= 0x4FF then return U.pick(CYR) end
+	if cp >= 48 and cp <= 57 then return U.pick(DIG) end
+	if (cp >= 97 and cp <= 122) or (cp >= 65 and cp <= 90) then return U.pick(LAT) end
+	if c == " " then return " " end
+	return U.pick(ASCII)
+end
+
+local KANA = U.chars(CFG.Glyph.Kana)
+local GLITCH = U.chars("#$%&@*+=/\\|<>?!~^_")
+
+function U.glitch(c)
+	if c == " " then return " " end
+	local u = U.upper(c)
+	if u ~= c and math.random() < 0.5 then return u end
+	return U.pick(GLITCH)
+end
+
+Cmd.old, Cmd.new = nil, nil
+
+function Cmd.wire()
+	if not (Cmd.old and Cmd.old.Parent) then
+		local hit = ReplicatedStorage:FindFirstChild("RequestCommandSilent", true)
+		Cmd.old = (hit and hit:IsA("RemoteFunction")) and hit or nil
+	end
+	if not (Cmd.new and Cmd.new.Parent) then
+		Cmd.new = nil
+		pcall(function()
+			Cmd.new = ReplicatedStorage["HD Admin"].Core.MainModule.Value.Remotes.SendMessage
+		end)
+	end
+end
+
+function Cmd.fire(line)
+	Cmd.wire()
+	if Cmd.old then return (pcall(function() Cmd.old:InvokeServer(line) end)) end
+	if Cmd.new then return (pcall(function() Cmd.new:InvokeServer(line, "ChatCommand") end)) end
+	return false
+end
+
+F3X.ep = nil
+
+function F3X.find()
+	local best = nil
+	for _, base in ipairs({ LP.Character, LP:FindFirstChildOfClass("Backpack") }) do
+		if base then
+			for _, tool in ipairs(base:GetChildren()) do
+				if tool:IsA("Tool") then
+					local api = tool:FindFirstChild("SyncAPI")
+					local ep = api and api:FindFirstChild("ServerEndpoint")
+					if ep and ep:IsA("RemoteFunction") then
+						if tool.Name == "Building Tools" then return ep end
+						best = best or ep
+					end
+				end
+			end
+		end
+	end
+	return best
+end
+
+function F3X.live()
+	local ep = F3X.ep
+	if not (ep and ep:IsDescendantOf(game)) then return false end
+	local tool = ep.Parent and ep.Parent.Parent
+	local host = tool and tool.Parent
+	return (host and (host:IsA("Backpack") or host:IsA("Model"))) and true or false
+end
+
+function F3X.grab()
+	if F3X.live() then return F3X.ep end
+	F3X.ep = F3X.find()
+	if F3X.ep then return F3X.ep end
+	if Cmd.fire(CFG.Cmd.BTools) then
+		Ui.log("sys", string.format(L("No F3X — asking admin: %s"), CFG.Cmd.BTools))
+	else
+		Ui.log("warn", L("No admin remote found — give yourself F3X"))
+	end
+	local stop = os.clock() + CFG.Cmd.Wait
+	repeat
+		task.wait(0.25)
+		F3X.ep = F3X.find()
+	until F3X.ep or os.clock() > stop or Power.dead
+	return F3X.ep
+end
+
+function F3X.call(action, ...)
+	if not F3X.live() then F3X.ep = F3X.find() end
+	local ep = F3X.ep
+	if not ep then return nil end
+	local ok, a, b, c = pcall(ep.InvokeServer, ep, action, ...)
+	if not ok then return nil end
+	return a, b, c
+end
+
+function F3X.all(jobs)
+	local left = #jobs
+	for _, job in ipairs(jobs) do
+		task.spawn(function()
+			pcall(job)
+			left = left - 1
+		end)
+	end
+	local stop = os.clock() + CFG.Net.Make
+	while left > 0 and os.clock() < stop do task.wait() end
+end
+
+function F3X.make(specs, at, parent)
+	local job = { late = false, left = #specs, got = {} }
+	for _, s in ipairs(specs) do
+		task.spawn(function()
+			local p = F3X.call("CreatePart", s.shape, at, parent)
+			if typeof(p) == "Instance" and p:IsA("BasePart") then
+				if job.late then F3X.call("Remove", { p }) else job.got[s.key] = p end
+			end
+			job.left = job.left - 1
+		end)
+	end
+	local stop = os.clock() + CFG.Net.Make
+	while job.left > 0 and os.clock() < stop do task.wait() end
+	job.late = true
+	local all, short = {}, false
+	for _, s in ipairs(specs) do
+		local p = job.got[s.key]
+		if p and p.Parent then all[#all + 1] = p else short = true end
+	end
+	if short then
+		if #all > 0 then F3X.call("Remove", all) end
+		return nil
+	end
+	return job.got
+end
+
+function F3X.clone(items, parent)
+	local a, b, c = F3X.call("Clone", items, parent)
+	if type(a) == "table" then return a end
+	if a ~= nil or type(b) ~= "number" or type(c) ~= "number" then return {} end
+	local got = {}
+	local stop = os.clock() + 5
+	repeat
+		got = {}
+		for _, cl in ipairs(CollectionService:GetTagged("BTStreamingClone")) do
+			if cl:GetAttribute("BTStreamingCloneID") == b then got[#got + 1] = cl end
+		end
+		if #got >= c then break end
+		task.wait(0.05)
+	until os.clock() > stop
+	return got
+end
+
+Ui.gui, Ui.main, Ui.base, Ui.order, Ui.lines = nil, nil, setmetatable({}, { __mode = "k" }), 0, {}
+Ui.page, Ui.open, Ui.shown, Ui.confirm, Ui.tabs, Ui.acts, Ui.texts = 1, true, nil, 0, {}, {}, {}
+Ui.isReady, Ui.isAway = false, false
+Ui.tilt = { chat = -4, bot = 3, person = -2, clock = 6, home = -3, wave = 2, text = -5, ask = 4, lang = -3, shield = 3, sign = -4, screen = 2, star = 8, note = -6, spark = 0, trash = 3 }
+
+function Ui.tint(o, c, t)
+	TweenService:Create(o, TweenInfo.new(t or 0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundColor3 = c }):Play()
+end
+
+function Ui.paint(o, c)
+	Ui.base[o] = c
+	Ui.tint(o, c)
+end
+
+function Ui.hover(o)
+	o.MouseEnter:Connect(function()
+		local b = Ui.base[o] or G.Ctrl
+		Ui.tint(o, b:Lerp(Color3.new(1, 1, 1), 0.07))
+	end)
+	o.MouseLeave:Connect(function()
+		Ui.tint(o, Ui.base[o] or G.Ctrl)
+	end)
+end
+
+function Ui.button(parent, text, pos, size, bg, fg, font, ts)
+	local b = make("TextButton", {
+		AutoButtonColor = false, BorderSizePixel = 0, Position = pos, Size = size,
+		BackgroundColor3 = bg or G.Ctrl, Font = font or G.Font, Text = text,
+		TextColor3 = fg or G.Text, TextSize = ts or 13,
+	}, parent)
+	Ui.base[b] = bg or G.Ctrl
+	Ui.hover(b)
+	return b
+end
+
+function Ui.label(parent, text, pos, size, color, font, ts)
+	return make("TextLabel", {
+		BackgroundTransparency = 1, Position = pos, Size = size, Font = font or G.Font, Text = text,
+		TextColor3 = color or G.Text, TextSize = ts or 12, TextXAlignment = Enum.TextXAlignment.Left,
+	}, parent)
+end
+
+function Ui.pad(o, l, r)
+	make("UIPadding", { PaddingLeft = UDim.new(0, l or 8), PaddingRight = UDim.new(0, r or 8) }, o)
+end
+
+function Ui.chevron(parent)
+	local box = make("Frame", {
+		AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 2, 0.5, 0), Size = UDim2.fromOffset(13, 8),
+		BackgroundTransparency = 1,
+	}, parent)
+	for i, r in ipairs({ 40, -40 }) do
+		local f = make("Frame", {
+			Position = UDim2.fromOffset((i - 1) * 5, 3), Size = UDim2.fromOffset(8, 2), Rotation = r,
+			BackgroundColor3 = G.Dim, BorderSizePixel = 0,
+		}, box)
+		make("UICorner", { CornerRadius = UDim.new(0, 1) }, f)
+	end
+end
+
+function Ui.esc(s)
+	s = string.gsub(s, "&", "&amp;")
+	s = string.gsub(s, "<", "&lt;")
+	s = string.gsub(s, ">", "&gt;")
+	return s
+end
+
+function Ui.icon(parent, kind, c)
+	local box = make("Frame", {
+		BackgroundTransparency = 1, Size = UDim2.fromOffset(16, 16), Rotation = Ui.tilt[kind] or 0,
+	}, parent)
+	local function bar(x, y, w, h, r)
+		local f = make("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h),
+			Rotation = r or 0, BackgroundColor3 = c, BorderSizePixel = 0,
+		}, box)
+		make("UICorner", { CornerRadius = UDim.new(0, math.floor(math.min(w, h) / 2 + 0.5)) }, f)
+		return f
+	end
+	local function ring(x, y, w, h, rad)
+		local f = make("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h),
+			BackgroundTransparency = 1, BorderSizePixel = 0,
+		}, box)
+		make("UICorner", { CornerRadius = UDim.new(0, rad) }, f)
+		make("UIStroke", { Color = c, Thickness = 1.6, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, f)
+		return f
+	end
+	local function glyph(x, y, s, size)
+		return make("TextLabel", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(12, 12),
+			BackgroundTransparency = 1, Font = G.Bold, Text = s, TextSize = size, TextColor3 = c,
+		}, box)
+	end
+	if kind == "chat" then
+		ring(8, 7, 14, 10, 4)
+		bar(4.6, 12.4, 2.4, 4.6, 32)
+		bar(5, 7, 2, 2)
+		bar(8, 7, 2, 2)
+		bar(11, 7, 2, 2)
+	elseif kind == "bot" then
+		ring(8, 9.6, 13, 10, 3)
+		bar(5.6, 9.6, 2.2, 3.2)
+		bar(10.4, 9.6, 2.2, 3.2)
+		bar(8, 3.4, 1.6, 3.4)
+		bar(8, 1.8, 3.2, 3.2)
+	elseif kind == "person" then
+		bar(8, 4.6, 6, 6)
+		local b = make("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(8, 9), Size = UDim2.fromOffset(12, 7),
+			BackgroundColor3 = c, BorderSizePixel = 0,
+		}, box)
+		make("UICorner", { CornerRadius = UDim.new(0, 4) }, b)
+	elseif kind == "send" then
+		bar(7.4, 8, 11, 2)
+		bar(11.4, 5.9, 6, 2, 45)
+		bar(11.4, 10.1, 6, 2, -45)
+	elseif kind == "back" then
+		bar(8.6, 8, 11, 2)
+		bar(4.6, 5.9, 6, 2, -45)
+		bar(4.6, 10.1, 6, 2, 45)
+	elseif kind == "close" then
+		bar(8, 8, 13, 2, 45)
+		bar(8, 8, 13, 2, -45)
+	elseif kind == "mini" then
+		bar(8, 8, 11, 2)
+		local p = bar(8, 8, 2, 11)
+		p.Name = "Plus"
+		p.Visible = false
+	elseif kind == "clock" then
+		ring(8, 8, 14, 14, 7)
+		bar(8, 5.7, 1.8, 5.4)
+		bar(9.9, 8, 4.2, 1.8)
+	elseif kind == "home" then
+		bar(5.4, 5.6, 7.4, 2, -40)
+		bar(10.6, 5.6, 7.4, 2, 40)
+		ring(8, 11, 9, 7, 1)
+	elseif kind == "wave" then
+		for i, h in ipairs({ 5, 10, 14, 7 }) do bar(2.5 + (i - 1) * 3.6, 15 - h / 2, 2, h) end
+	elseif kind == "text" then
+		bar(8, 3, 12, 2.2)
+		bar(8, 9.2, 2.2, 12)
+	elseif kind == "ask" then
+		ring(8, 8, 14, 14, 7)
+		glyph(8, 8.4, "?", 11)
+	elseif kind == "lang" then
+		glyph(5, 5.4, "A", 10)
+		glyph(11.2, 11, "Я", 10)
+		bar(8.2, 8.2, 1.4, 9, 40)
+	elseif kind == "shield" then
+		ring(8, 7.6, 11, 12, 4)
+		bar(8, 7.4, 1.8, 6)
+		bar(8, 7.4, 6, 1.8)
+	elseif kind == "sign" then
+		ring(8, 5.8, 14, 8, 1)
+		bar(8, 13, 2, 6)
+		bar(8, 5.8, 7, 1.4)
+	elseif kind == "screen" then
+		ring(8, 6.6, 14, 10, 2)
+		bar(8, 12.6, 1.6, 3)
+		bar(8, 14.2, 7, 1.8)
+	elseif kind == "star" then
+		bar(8, 8, 9, 9)
+		bar(8, 8, 9, 9, 45)
+	elseif kind == "note" then
+		bar(10.6, 6.6, 1.8, 9.5)
+		bar(7.2, 11.6, 5.4, 4.2, -20)
+		bar(12.6, 3, 4.4, 1.8, 35)
+	elseif kind == "spark" then
+		bar(7, 3.6, 10, 2)
+		bar(9.6, 8, 10, 2)
+		bar(6, 12.4, 8, 2)
+	elseif kind == "trash" then
+		bar(8, 3.6, 12, 1.8)
+		bar(8, 2, 4, 1.6)
+		ring(8, 10, 9, 10, 2)
+	elseif kind == "tr" then
+		ring(8, 7.4, 15, 11, 3)
+		bar(4.4, 13.4, 2.2, 4.4, 32)
+		glyph(5.4, 7.6, "A", 8)
+		glyph(10.8, 7.4, "文", 8)
+	elseif kind == "copy" then
+		ring(6.2, 9.8, 9, 10, 2)
+		ring(9.8, 6.2, 9, 10, 2)
+	elseif kind == "tap" then
+		ring(8, 8, 14, 14, 7)
+		ring(8, 8, 7, 7, 4)
+		bar(8, 8, 2.4, 2.4)
+	elseif kind == "swap" then
+		bar(7.4, 5, 10, 1.8)
+		bar(10.8, 3.4, 4.6, 1.8, 40)
+		bar(8.6, 11, 10, 1.8)
+		bar(5.2, 12.6, 4.6, 1.8, 40)
+	elseif kind == "eye" then
+		ring(8, 8, 15, 9, 5)
+		bar(8, 8, 4.4, 4.4)
+	elseif kind == "globe" then
+		ring(8, 8, 14, 14, 7)
+		ring(8, 8, 6, 14, 3)
+		bar(8, 8, 13, 1.4)
+	elseif kind == "typo" then
+		glyph(8, 6.4, "Aa", 10)
+		bar(8, 13.4, 13, 1.6)
+	end
+	return box
+end
+
+function Ui.ink(box, c)
+	if not box then return end
+	for _, d in ipairs(box:GetDescendants()) do
+		if d:IsA("UIStroke") then
+			d.Color = c
+		elseif d:IsA("TextLabel") then
+			d.TextColor3 = c
+		elseif d:IsA("Frame") and d.BackgroundTransparency < 1 then
+			d.BackgroundColor3 = c
+		end
+	end
+end
+
+function Ui.row(parent, gap)
+	local hold = make("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, parent)
+	make("UIListLayout", {
+		FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, gap or 6), SortOrder = Enum.SortOrder.LayoutOrder,
+	}, hold)
+	return hold
+end
+
+function Ui.switch(parent, on, fn)
+	local box = make("TextButton", {
+		AutoButtonColor = false, Text = "", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 0, 0.5, 0),
+		Size = UDim2.fromOffset(32, 16), BackgroundColor3 = G.Ctrl, BorderSizePixel = 0,
+	}, parent)
+	local knob = make("Frame", {
+		AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 3, 0.5, 0), Size = UDim2.fromOffset(10, 10),
+		BackgroundColor3 = G.Dim, BorderSizePixel = 0,
+	}, box)
+	local state = on
+	local function draw(t)
+		local ti = TweenInfo.new(t, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+		TweenService:Create(box, ti, { BackgroundColor3 = state and G.Accent or G.Ctrl }):Play()
+		TweenService:Create(knob, ti, {
+			Position = state and UDim2.new(1, -13, 0.5, 0) or UDim2.new(0, 3, 0.5, 0),
+			BackgroundColor3 = state and G.Bg or G.Dim,
+		}):Play()
+	end
+	draw(0)
+	local locked = false
+	box.MouseButton1Click:Connect(function()
+		if locked then return end
+		state = not state
+		draw(0.14)
+		fn(state)
+	end)
+	return {
+		set = function(v)
+			state = v
+			draw(0.14)
+		end,
+		lock = function(v)
+			locked = v
+			if v then state = false end
+			draw(0)
+			box.BackgroundTransparency = v and 0.65 or 0
+			knob.BackgroundTransparency = v and 0.65 or 0
+		end,
+	}
+end
+
+function Ui.cycle(parent, names, idx, fn, show)
+	show = show or L
+	local b = Ui.button(parent, "", UDim2.new(1, -78, 0.5, -10), UDim2.fromOffset(78, 20), G.Ctrl, G.Text, G.Font, 12)
+	b.TextTruncate = Enum.TextTruncate.AtEnd
+	local function draw() b.Text = show(names[idx]) end
+	local function go(step)
+		idx = (idx - 1 + step) % #names + 1
+		draw()
+		fn(idx, names[idx])
+	end
+	draw()
+	Ui.reg(draw)
+	local lbl = parent:FindFirstChildOfClass("TextLabel")
+	if lbl then lbl.Size = UDim2.new(1, -105, 1, 0) end
+	b.MouseButton1Click:Connect(function() go(1) end)
+	b.MouseButton2Click:Connect(function() go(-1) end)
+	return b
+end
+
+function Ui.reg(fn)
+	Ui.texts[#Ui.texts + 1] = fn
+end
+
+function Ui.k(o, key, prop)
+	prop = prop or "Text"
+	o[prop] = L(key)
+	Ui.reg(function() o[prop] = L(key) end)
+	return o
+end
+
+function Ui.relabel()
+	for _, fn in ipairs(Ui.texts) do pcall(fn) end
+end
+
+function Ui.cell(page, row, col, kind, text, y0)
+	local AW = G.Size.X - 20
+	local cw = (AW - 12) / 2
+	local f = make("Frame", {
+		Position = UDim2.fromOffset((col - 1) * (cw + 12), (y0 or 72) + (row - 1) * 27), Size = UDim2.fromOffset(cw, 22),
+		BackgroundTransparency = 1,
+	}, page)
+	local ic = Ui.icon(f, kind, G.Dim)
+	ic.Position = UDim2.new(0, 0, 0.5, -8)
+	local l = Ui.k(Ui.label(f, "", UDim2.fromOffset(23, 0), UDim2.new(1, -60, 1, 0), G.Dim, G.Font, 12), text)
+	l.TextTruncate = Enum.TextTruncate.AtEnd
+	return f, l, ic
+end
+
+function Ui.log(kind, text)
+	local box = Ui.logF
+	if not box then return end
+	Ui.order = Ui.order + 1
+	local col = ({ warn = G.Warn, msg = G.Text, guard = G.Alt, tr = G.Tr })[kind] or G.Dim
+	local l = make("TextLabel", {
+		BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y,
+		Font = G.Mono, TextSize = 12, TextWrapped = true, RichText = true,
+		TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
+		TextColor3 = col, LayoutOrder = Ui.order,
+		Text = '<font color="#' .. G.Dim:ToHex() .. '">' .. os.date("%H:%M") .. "</font>  " .. Ui.esc(text),
+	}, box)
+	Ui.lines[#Ui.lines + 1] = l
+	while #Ui.lines > G.Log do
+		local o = table.remove(Ui.lines, 1)
+		o:Destroy()
+	end
+	task.defer(function()
+		if box.Parent then
+			box.CanvasPosition = Vector2.new(0, math.max(0, box.AbsoluteCanvasSize.Y - box.AbsoluteWindowSize.Y))
+		end
+	end)
+end
+
+function Ui.preview(text)
+	if text == Ui.shown or not Ui.prev then return end
+	Ui.shown = text
+	Ui.prev.Text = text
+end
+
+function Ui.dot(c)
+	if Ui.dotF then Ui.dotF.BackgroundColor3 = c end
+end
+
+function Ui.whoText()
+	if not Ui.who then return end
+	local t = Set.target
+	Ui.who.Text = L("To:") .. "  " .. ((t and t.Parent) and t.DisplayName or L("Me"))
+end
+
+function Ui.kind()
+	local b = Ui.badge
+	if not b then return end
+	local k = U.kind(U.clean(Ui.input.Text))
+	if b.Text == k then return end
+	b.Text = k
+	Ui.paint(b, (k == "Q") and G.Accent or G.Ctrl)
+	b.TextColor3 = (k == "Q") and G.Bg or G.Dim
+end
+
+function Ui.action(parent, pos, size, text)
+	local b = Ui.button(parent, "", pos, size, G.Ctrl, G.Dim, G.Bold, 13)
+	local hold = Ui.row(b, 7)
+	local go = Ui.icon(hold, "send", G.Dim)
+	go.LayoutOrder = 1
+	local back = Ui.icon(hold, "back", G.Dim)
+	back.LayoutOrder = 1
+	back.Visible = false
+	local l = make("TextLabel", {
+		BackgroundTransparency = 1, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 20),
+		Font = G.Bold, Text = "…", TextSize = 12, TextColor3 = G.Dim, LayoutOrder = 2,
+	}, hold)
+	local a = { b = b, go = go, back = back, l = l, text = text }
+	Ui.acts[#Ui.acts + 1] = a
+	return a
+end
+
+function Ui.sendLook()
+	for _, a in ipairs(Ui.acts) do
+		local fg, bg, txt = G.Bg, G.Accent, a.text
+		if not Ui.isReady then
+			fg, bg, txt = G.Dim, G.Ctrl, "…"
+		elseif Ui.isAway then
+			fg, bg, txt = G.Text, G.Ctrl, L("Call back")
+		end
+		a.l.Text = (txt == a.text) and L(txt) or txt
+		a.l.TextColor3 = fg
+		a.go.Visible = Ui.isReady and not Ui.isAway
+		a.back.Visible = Ui.isReady and Ui.isAway
+		Ui.ink(a.go, fg)
+		Ui.ink(a.back, fg)
+		Ui.paint(a.b, bg)
+	end
+end
+
+function Ui.setReady(ok)
+	Ui.isReady = ok
+	Ui.sendLook()
+end
+
+function Ui.away(on)
+	if Ui.isAway == on then return end
+	Ui.isAway = on
+	Ui.sendLook()
+end
+
+function Ui.tab(i, quiet)
+	if Ui.page == i and not quiet then return end
+	Ui.page = i
+	for k, t in ipairs(Ui.tabs) do
+		local on = k == i
+		t.bar.Visible = on
+		t.tl.TextColor3 = on and G.Text or G.Dim
+		Ui.ink(t.ic, on and ((k == 2) and G.Alt or G.Text) or G.Dim)
+		Ui.paint(t.b, on and G.Panel or G.Bg)
+		Ui.pages[k].Visible = on
+	end
+	Ui.dropdown(false)
+	if not quiet then
+		Ui.log("sys", string.format(L("Switched to \"%s\""), L(Ui.tabs[i].name)))
+	end
+end
+
+function Ui.dropdown(open)
+	local drop = Ui.drop
+	if not drop then return end
+	if not open then
+		drop.Visible = false
+		return
+	end
+	for _, c in ipairs(Ui.dropL:GetChildren()) do
+		if c:IsA("GuiButton") then c:Destroy() end
+	end
+	local items = { { nil, "Me" } }
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p ~= LP then items[#items + 1] = { p, p.DisplayName .. "  @" .. p.Name } end
+	end
+	for i, it in ipairs(items) do
+		local b = Ui.button(Ui.dropL, it[2], UDim2.new(), UDim2.new(1, 0, 0, 24), G.Panel,
+			(it[1] == Set.target) and G.Text or G.Dim, G.Font, 12)
+		b.ZIndex = 22
+		b.LayoutOrder = i
+		b.TextXAlignment = Enum.TextXAlignment.Left
+		b.TextTruncate = Enum.TextTruncate.AtEnd
+		Ui.pad(b, 30, 8)
+		b.MouseButton1Click:Connect(function()
+			Set.target = it[1]
+			Ui.whoText()
+			Ui.dropdown(false)
+		end)
+	end
+	drop.Size = UDim2.fromOffset(Ui.who.AbsoluteSize.X, math.min(#items, 5) * 24)
+	drop.Visible = true
+end
+
+function Ui.build()
+	local W, H = G.Size.X, G.Size.Y
+	local AW, BW = W - 20, 132
+	local gui = make("ScreenGui", {
+		Name = "MebsChat", ResetOnSpawn = false, ZIndexBehavior = Enum.ZIndexBehavior.Sibling, DisplayOrder = 40,
+	}, PG)
+	gui:SetAttribute("Beat", os.clock())
+	Ui.gui = gui
+	local main = make("Frame", {
+		Name = "Main", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -G.Pad, 1, -G.Pad),
+		Size = UDim2.fromOffset(W, H), BackgroundColor3 = G.Bg, BorderSizePixel = 0, ClipsDescendants = true,
+	}, gui)
+	Ui.main = main
+	make("UIStroke", { Color = G.Line, Thickness = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, main)
+
+	Ui.label(main, "MEBS CHAT", UDim2.fromOffset(12, 0), UDim2.fromOffset(84, 30), G.Text, G.Bold, 13)
+	Ui.byL = Ui.label(main, "by nyxes_hax", UDim2.fromOffset(94, 0), UDim2.fromOffset(140, 30), G.Dim, G.Font, 12)
+	Ui.dotF = make("Frame", {
+		Position = UDim2.fromOffset(W - 82, 11), Size = UDim2.fromOffset(8, 8),
+		BackgroundColor3 = CFG.Eye.Base, BorderSizePixel = 0,
+	}, main)
+	make("UICorner", { CornerRadius = UDim.new(0, 4) }, Ui.dotF)
+	local mini = Ui.button(main, "", UDim2.fromOffset(W - 64, 4), UDim2.fromOffset(26, 22), G.Bg, G.Dim, G.Bold, 14)
+	local miniI = Ui.icon(mini, "mini", G.Dim)
+	miniI.Position = UDim2.new(0.5, -8, 0.5, -8)
+	local plus = miniI:FindFirstChild("Plus")
+	local stop = Ui.button(main, "", UDim2.fromOffset(W - 34, 4), UDim2.fromOffset(26, 22), G.Bg, G.Dim, G.Font, 14)
+	local stopI = Ui.icon(stop, "close", G.Dim)
+	stopI.Position = UDim2.new(0.5, -8, 0.5, -8)
+
+	local half = W / 2
+	for i, name in ipairs(G.Tabs) do
+		local b = Ui.button(main, "", UDim2.fromOffset((i - 1) * half, 30), UDim2.fromOffset(half, 28), G.Bg, G.Dim, G.Font, 13)
+		local hold = Ui.row(b, 7)
+		local ic = Ui.icon(hold, G.TabIcons[i], G.Dim)
+		ic.LayoutOrder = 1
+		local tl = make("TextLabel", {
+			BackgroundTransparency = 1, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 28),
+			Font = G.Font, Text = name, TextSize = 13, TextColor3 = G.Dim, LayoutOrder = 2,
+		}, hold)
+		Ui.k(tl, name)
+		local bar = make("Frame", {
+			Position = UDim2.new(0, 0, 1, -2), Size = UDim2.new(1, 0, 0, 2),
+			BackgroundColor3 = (i == 2) and G.Alt or G.Accent, BorderSizePixel = 0, Visible = false,
+		}, b)
+		Ui.tabs[i] = { b = b, bar = bar, name = name, ic = ic, tl = tl }
+		b.MouseButton1Click:Connect(function() Ui.tab(i) end)
+	end
+	make("Frame", { Position = UDim2.fromOffset(0, 58), Size = UDim2.new(1, 0, 0, 1), BackgroundColor3 = G.Line, BorderSizePixel = 0 }, main)
+
+	local log = make("ScrollingFrame", {
+		Position = UDim2.fromOffset(10, 66), Size = UDim2.fromOffset(AW, 100), BackgroundColor3 = G.Panel,
+		BorderSizePixel = 0, ScrollBarThickness = 3, ScrollBarImageColor3 = G.Line, CanvasSize = UDim2.new(),
+		AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollingDirection = Enum.ScrollingDirection.Y,
+	}, main)
+	make("UIListLayout", { Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, log)
+	make("UIPadding", {
+		PaddingLeft = UDim.new(0, 7), PaddingRight = UDim.new(0, 7), PaddingTop = UDim.new(0, 5), PaddingBottom = UDim.new(0, 5),
+	}, log)
+	Ui.logF = log
+
+	local pv = make("Frame", {
+		Position = UDim2.fromOffset(10, 172), Size = UDim2.fromOffset(AW, 58), BackgroundColor3 = G.Panel,
+		BorderSizePixel = 0, ClipsDescendants = true,
+	}, main)
+	Ui.k(Ui.label(pv, "", UDim2.fromOffset(7, 3), UDim2.fromOffset(120, 11), G.Line, G.Font, 10), "above head")
+	Ui.prev = make("TextLabel", {
+		BackgroundTransparency = 1, Position = UDim2.fromOffset(8, 4), Size = UDim2.new(1, -16, 1, -8),
+		Font = G.Font, TextSize = 11, TextColor3 = G.Text, Text = CFG.Credits, TextWrapped = true,
+		TextXAlignment = Enum.TextXAlignment.Center, TextYAlignment = Enum.TextYAlignment.Bottom,
+	}, pv)
+
+	local area = make("Frame", { Position = UDim2.fromOffset(10, 238), Size = UDim2.fromOffset(AW, H - 246), BackgroundTransparency = 1 }, main)
+	local p1 = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, area)
+	local p2 = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Visible = false }, area)
+	Ui.pages = { p1, p2 }
+
+	Ui.who = Ui.button(p1, "", UDim2.fromOffset(0, 0), UDim2.fromOffset(AW, 26), G.Ctrl, G.Text, G.Font, 13)
+	Ui.who.TextXAlignment = Enum.TextXAlignment.Left
+	Ui.who.TextTruncate = Enum.TextTruncate.AtEnd
+	Ui.pad(Ui.who, 30, 20)
+	local wi = Ui.icon(Ui.who, "person", G.Dim)
+	wi.Position = UDim2.new(0, -22, 0.5, -8)
+	Ui.whoText()
+	Ui.chevron(Ui.who)
+	Ui.who.MouseButton1Click:Connect(function() Ui.dropdown(not Ui.drop.Visible) end)
+	Ui.reg(Ui.whoText)
+
+	Ui.input = make("TextBox", {
+		Position = UDim2.fromOffset(0, 32), Size = UDim2.fromOffset(AW - BW - 38, 30), BackgroundColor3 = G.Ctrl,
+		BorderSizePixel = 0, ClearTextOnFocus = false, Font = G.Font, PlaceholderText = L("Message…"),
+		PlaceholderColor3 = G.Dim, Text = "", TextColor3 = G.Text, TextSize = 13,
+		TextXAlignment = Enum.TextXAlignment.Left, ClipsDescendants = true,
+	}, p1)
+	Ui.pad(Ui.input, 9, 9)
+	Ui.k(Ui.input, "Message…", "PlaceholderText")
+	Ui.badge = make("TextLabel", {
+		Position = UDim2.fromOffset(AW - BW - 32, 32), Size = UDim2.fromOffset(26, 30), BackgroundColor3 = G.Ctrl,
+		BorderSizePixel = 0, Font = G.Bold, Text = "", TextColor3 = G.Dim, TextSize = 13,
+	}, p1)
+	Ui.kind()
+	Ui.input:GetPropertyChangedSignal("Text"):Connect(Ui.kind)
+	local sendA = Ui.action(p1, UDim2.fromOffset(AW - BW, 32), UDim2.fromOffset(BW, 30), "Send")
+	Ui.send = sendA.b
+	sendA.b.MouseButton1Click:Connect(function()
+		if not Ui.isReady then return end
+		if Ui.isAway then Flow.recall() else Flow.send(Ui.input.Text) end
+	end)
+	Ui.input.FocusLost:Connect(function(enter)
+		if enter then Flow.send(Ui.input.Text) end
+	end)
+
+	Ui.switch(Ui.cell(p1, 1, 1, "home", "Auto return"), Set.auto, function(on) Set.auto = on end)
+	Ui.switch(Ui.cell(p1, 1, 2, "clock", "Read time"), Set.read, function(on)
+		Set.read = on
+		Ui.log("sys", L(on and "Read time: on" or "Read time: off"))
+	end)
+	local vn = {}
+	for i, v in ipairs(CFG.Voice.List) do vn[i] = v.name end
+	vn[#vn + 1] = "Off"
+	local vi = (Set.voice >= 1 and Set.voice <= #CFG.Voice.List) and Set.voice or #vn
+	Ui.cycle(Ui.cell(p1, 2, 1, "wave", "Voice"), vn, vi, function(i)
+		Set.voice = (i <= #CFG.Voice.List) and i or 0
+		Voice.change()
+	end)
+	local ai = 1
+	for i, a in ipairs(CFG.Anims) do if a == Set.anim then ai = i end end
+	Ui.cycle(Ui.cell(p1, 2, 2, "text", "Animation"), CFG.Anims, ai, function(_, v) Set.anim = v end)
+	Ui.switch(Ui.cell(p1, 3, 1, "shield", "Guard"), Set.guard, function(on)
+		Set.guard = on
+		Ui.log("sys", L(on and "Guard: on" or "Guard: off"))
+	end)
+	Ui.switch(Ui.cell(p1, 3, 2, "spark", "Idle glitch"), Set.idle, function(on) Set.idle = on end)
+
+	local drop = make("Frame", {
+		Position = UDim2.fromOffset(0, 28), Size = UDim2.fromOffset(AW, 0), BackgroundColor3 = G.Panel,
+		BorderSizePixel = 0, Visible = false, ZIndex = 20, ClipsDescendants = true,
+	}, p1)
+	make("UIStroke", { Color = G.Line, Thickness = 1 }, drop)
+	Ui.dropL = make("ScrollingFrame", {
+		Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 3,
+		ScrollBarImageColor3 = G.Line, CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ZIndex = 21,
+	}, drop)
+	make("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder }, Ui.dropL)
+	Ui.drop = drop
+
+	local lw = (AW - 34) / 2
+	local fromB = Ui.button(p2, "", UDim2.fromOffset(0, 0), UDim2.fromOffset(lw, 26), G.Ctrl, G.Text, G.Font, 12)
+	local swapB = Ui.button(p2, "", UDim2.fromOffset(lw + 4, 0), UDim2.fromOffset(26, 26), G.Ctrl, G.Dim, G.Font, 12)
+	local toB = Ui.button(p2, "", UDim2.fromOffset(lw + 34, 0), UDim2.fromOffset(lw, 26), G.Ctrl, G.Text, G.Font, 12)
+	fromB.TextTruncate, toB.TextTruncate = Enum.TextTruncate.AtEnd, Enum.TextTruncate.AtEnd
+	local si = Ui.icon(swapB, "swap", G.Dim)
+	si.Position = UDim2.new(0.5, -8, 0.5, -8)
+	local fromList, toList = {}, {}
+	for _, l in ipairs(LANGS) do
+		if l[1] == "auto" or l[1] == "ru" or BOOK[l[1]] then
+			fromList[#fromList + 1] = l[1]
+			if l[1] ~= "auto" then toList[#toList + 1] = l[1] end
+		end
+	end
+	local function drawLangs()
+		fromB.Text = L("From") .. ":  " .. Lng.name(Tr.from)
+		toB.Text = L("To") .. ":  " .. Lng.name(Tr.to)
+	end
+	local function step(list, cur, d)
+		local idx = 1
+		for i, c in ipairs(list) do
+			if c == cur then idx = i end
+		end
+		return list[(idx - 1 + d) % #list + 1]
+	end
+	local function setFrom(code)
+		Tr.from, Mem.from = code, code
+		drawLangs()
+		Tr.go(Ui.inBox.Text)
+	end
+	local function setTo(code)
+		Tr.to, Mem.to = code, code
+		drawLangs()
+		Scan.seen, Scan.seenN = {}, 0
+		Ui.log("sys", string.format(L("Translate to: %s"), Lng.name(code)))
+		Tr.go(Ui.inBox.Text)
+	end
+	fromB.MouseButton1Click:Connect(function() setFrom(step(fromList, Tr.from, 1)) end)
+	fromB.MouseButton2Click:Connect(function() setFrom(step(fromList, Tr.from, -1)) end)
+	toB.MouseButton1Click:Connect(function() setTo(step(toList, Tr.to, 1)) end)
+	toB.MouseButton2Click:Connect(function() setTo(step(toList, Tr.to, -1)) end)
+	swapB.MouseButton1Click:Connect(function()
+		local a = Tr.from
+		if a == "auto" then a = Lng.detect(Ui.inBox.Text) or Tr.home end
+		if a == Tr.to or not (a == "ru" or BOOK[a]) then return end
+		local out = Ui.outBox.Text
+		Tr.from, Mem.from = Tr.to, Tr.to
+		if out ~= "" then Ui.inBox.Text = out end
+		setTo(a)
+	end)
+	Ui.reg(drawLangs)
+	drawLangs()
+
+	Ui.inBox = make("TextBox", {
+		Position = UDim2.fromOffset(0, 32), Size = UDim2.fromOffset(AW - BW - 6, 30), BackgroundColor3 = G.Ctrl,
+		BorderSizePixel = 0, ClearTextOnFocus = false, Font = G.Font, PlaceholderText = "",
+		PlaceholderColor3 = G.Dim, Text = "", TextColor3 = G.Text, TextSize = 13,
+		TextXAlignment = Enum.TextXAlignment.Left, ClipsDescendants = true,
+	}, p2)
+	Ui.pad(Ui.inBox, 9, 9)
+	Ui.k(Ui.inBox, "Text to translate…", "PlaceholderText")
+	local goB = Ui.button(p2, "", UDim2.fromOffset(AW - BW, 32), UDim2.fromOffset(BW, 30), G.Accent, G.Bg, G.Bold, 12)
+	local gh = Ui.row(goB, 7)
+	local gi = Ui.icon(gh, "tr", G.Bg)
+	gi.LayoutOrder = 1
+	Ui.k(make("TextLabel", {
+		BackgroundTransparency = 1, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 20),
+		Font = G.Bold, Text = "", TextSize = 12, TextColor3 = G.Bg, LayoutOrder = 2,
+	}, gh), "Translate")
+	goB.MouseButton1Click:Connect(function() Tr.go(Ui.inBox.Text) end)
+	Ui.inBox.FocusLost:Connect(function(enter)
+		if enter then Tr.go(Ui.inBox.Text) end
+	end)
+	local typed = 0
+	Ui.inBox:GetPropertyChangedSignal("Text"):Connect(function()
+		typed = typed + 1
+		local me = typed
+		task.delay(0.35, function()
+			if me == typed then Tr.go(Ui.inBox.Text) end
+		end)
+	end)
+
+	Ui.outBox = make("TextBox", {
+		Position = UDim2.fromOffset(0, 68), Size = UDim2.fromOffset(AW - BW - 6, 46), BackgroundColor3 = G.Panel,
+		BorderSizePixel = 0, ClearTextOnFocus = false, TextEditable = false, MultiLine = true, TextWrapped = true,
+		Font = G.Font, PlaceholderText = "", PlaceholderColor3 = G.Line, Text = "", TextColor3 = G.Tr, TextSize = 13,
+		TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, ClipsDescendants = true,
+	}, p2)
+	make("UIPadding", { PaddingLeft = UDim.new(0, 9), PaddingRight = UDim.new(0, 9), PaddingTop = UDim.new(0, 6) }, Ui.outBox)
+	Ui.k(Ui.outBox, "Translation", "PlaceholderText")
+	local cpB = Ui.button(p2, "", UDim2.fromOffset(AW - BW, 68), UDim2.fromOffset(BW, 22), G.Ctrl, G.Text, G.Font, 12)
+	local ch = Ui.row(cpB, 6)
+	local cpi = Ui.icon(ch, "copy", G.Dim)
+	cpi.LayoutOrder = 1
+	Ui.k(make("TextLabel", {
+		BackgroundTransparency = 1, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 20),
+		Font = G.Font, Text = "", TextSize = 12, TextColor3 = G.Text, LayoutOrder = 2,
+	}, ch), "Copy")
+	cpB.MouseButton1Click:Connect(Tr.copy)
+	Ui.infoL = Ui.label(p2, "", UDim2.fromOffset(AW - BW, 92), UDim2.fromOffset(BW, 24), G.Dim, G.Font, 10)
+	Ui.infoL.TextWrapped = true
+	Ui.infoL.TextYAlignment = Enum.TextYAlignment.Top
+
+	local y0 = 124
+	local cf, cl, ci = Ui.cell(p2, 1, 1, "chat", "Chat", y0)
+	Ui.chatL, Ui.chatI = cl, ci
+	Ui.chatSw = Ui.switch(cf, Set.chat, function(on)
+		Set.chat = on
+		Mem.sets.chat = on
+		Ui.log("sys", L(on and "Chat translate: on" or "Chat translate: off"))
+	end)
+	Ui.switch(Ui.cell(p2, 1, 2, "eye", "Detect text", y0), Set.detect, function(on)
+		Set.detect = on
+		Mem.sets.detect = on
+		Ui.log("sys", L(on and "Detect text: on" or "Detect text: off"))
+	end)
+	Ui.switch(Ui.cell(p2, 2, 1, "tap", "Tap to translate", y0), Set.tap, function(on)
+		Set.tap = on
+		Mem.sets.tap = on
+		Ui.log("sys", L(on and "Tap to translate: on — click any text" or "Tap to translate: off"))
+	end)
+	Ui.switch(Ui.cell(p2, 2, 2, "typo", "Typo match", y0), Set.typo, function(on)
+		Set.typo = on
+		Mem.sets.typo = on
+		Ui.log("sys", L(on and "Typo match: on" or "Typo match: off"))
+	end)
+	local uiNames, uiI = { "auto", "en", "ru" }, 1
+	for i, v in ipairs(uiNames) do
+		if v == Tr.uiPick then uiI = i end
+	end
+	Ui.cycle(Ui.cell(p2, 3, 1, "globe", "Interface", y0), uiNames, uiI, function(_, v)
+		Tr.uiPick, Mem.ui = v, v
+		Tr.uiApply()
+		Ui.relabel()
+		Ui.log("sys", string.format(L("Interface: %s"), Lng.name(v)))
+	end, function(v) return Lng.name(v) end)
+	Ui.cycle(Ui.cell(p2, 3, 2, "trash", "Log", y0), { "Clear" }, 1, function()
+		for _, l in ipairs(Ui.lines) do l:Destroy() end
+		Ui.lines = {}
+		Ui.log("sys", L("Log cleared"))
+	end)
+
+	mini.MouseButton1Click:Connect(function()
+		Ui.open = not Ui.open
+		if plus then plus.Visible = not Ui.open end
+		Ui.dropdown(false)
+		TweenService:Create(main, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ Size = UDim2.fromOffset(W, Ui.open and H or 59) }):Play()
+	end)
+	stop.MouseButton1Click:Connect(function()
+		local now = os.clock()
+		if now - Ui.confirm < 2 then
+			task.spawn(Power.stop)
+			return
+		end
+		Ui.confirm = now
+		Ui.ink(stopI, G.Warn)
+		task.delay(2, function()
+			if stop.Parent then Ui.ink(stopI, G.Dim) end
+		end)
+	end)
+
+	Ui.sendLook()
+	Ui.reg(Ui.sendLook)
+	Ui.tab(1, true)
+end
+
+Boom.tool, Boom.gutted, Boom.veiled, Boom.last, Boom.prev, Boom.links, Boom.hushed = nil, nil, nil, 0, nil, {}, false
+
+function Boom.mute()
+	if Boom.hushed then return end
+	Boom.hushed = true
+	if CFG.Boom.HideBar then
+		pcall(function() StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false) end)
+	end
+	local function drop(g)
+		local n = string.lower(g.Name)
+		if string.find(n, "boombox") or string.find(n, "superfly") or string.find(n, "songid") or string.find(n, "choosesong") then
+			pcall(function() g.Enabled = false end)
+			pcall(function() g:Destroy() end)
+		end
+	end
+	for _, g in ipairs(PG:GetChildren()) do drop(g) end
+	Boom.links[#Boom.links + 1] = PG.ChildAdded:Connect(drop)
+end
+
+function Boom.gut(tool)
+	if Boom.gutted == tool then return end
+	Boom.gutted = tool
+	for _, d in ipairs(tool:GetDescendants()) do
+		if d:IsA("LocalScript") then pcall(function() d.Disabled = true end) end
+	end
+	pcall(function()
+		tool.CanBeDropped = false
+		tool.ToolTip = ""
+		tool.TextureId = ""
+		tool.Name = CFG.Boom.Label
+	end)
+end
+
+function Boom.find()
+	for _, where in ipairs({ LP:FindFirstChildOfClass("Backpack"), LP.Character }) do
+		if where then
+			for _, v in ipairs(where:GetChildren()) do
+				if v:IsA("Tool") and v:FindFirstChild("Remote") and v:FindFirstChild("Handle")
+					and v.Handle:FindFirstChildOfClass("Sound") then
+					return v
+				end
+			end
+		end
+	end
+	return nil
+end
+
+function Boom.fetch()
+	if Boom.tool and Boom.tool.Parent then return Boom.tool end
+	Boom.tool = Boom.find()
+	if not Boom.tool then
+		Cmd.fire(CFG.Cmd.Gear)
+		local stop = os.clock() + CFG.Cmd.Wait
+		repeat
+			task.wait(0.3)
+			Boom.tool = Boom.find()
+		until Boom.tool or os.clock() > stop or Power.dead
+	end
+	if Boom.tool then
+		Boom.gut(Boom.tool)
+		Boom.mute()
+	end
+	return Boom.tool
+end
+
+function Boom.equip()
+	local t = Boom.fetch()
+	local char = LP.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if not (t and char and hum and hum.Health > 0) or Power.dead then return nil end
+	if t.Parent ~= char then
+		local cur = char:FindFirstChildOfClass("Tool")
+		Boom.prev = (cur and cur ~= t) and cur or nil
+		pcall(function() t.Parent = char end)
+		task.wait(0.12)
+	end
+	local h = t:FindFirstChild("Handle")
+	if h and h.Parent then
+		h.LocalTransparencyModifier = 1
+		if Boom.veiled ~= h then
+			Boom.veiled = h
+			task.spawn(F3X.call, "SyncMaterial", { { Part = h, Transparency = 1, Reflectance = 0 } })
+		end
+	end
+	return t
+end
+
+function Boom.play(id)
+	local t = Boom.tool
+	local r = t and t:FindFirstChild("Remote")
+	if not r then return false end
+	local gap = CFG.Boom.Flood - (os.clock() - Boom.last)
+	if gap > 0 then task.wait(gap) end
+	Boom.last = os.clock()
+	return (pcall(function() r:FireServer("PlaySong", id) end))
+end
+
+function Boom.unequip()
+	local t = Boom.tool
+	local bag = LP:FindFirstChildOfClass("Backpack")
+	if t and bag and t.Parent and t.Parent ~= bag then pcall(function() t.Parent = bag end) end
+	local p = Boom.prev
+	Boom.prev = nil
+	local char = LP.Character
+	if p and bag and char and p.Parent == bag then pcall(function() p.Parent = char end) end
+end
+
+function Boom.release()
+	for _, c in ipairs(Boom.links) do pcall(function() c:Disconnect() end) end
+	Boom.links = {}
+	Boom.unequip()
+	if CFG.Boom.HideBar and Boom.hushed then
+		pcall(function() StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, true) end)
+	end
+end
+
+Voice.token, Voice.part, Voice.clip, Voice.hand = 0, nil, nil, false
+Voice.bank, Voice.on, Voice.preset, Voice.building = {}, nil, 0, false
+
+function Voice.list()
+	return CFG.Voice.List[Set.voice]
+end
+
+function Voice.id()
+	local v = Voice.list()
+	return v and v.ids[1] or nil
+end
+
+function Voice.park(i)
+	return CF(CFG.Voice.Park + V3(i * 8, 0, 0))
+end
+
+function Voice.ready()
+	return CFG.Voice.Mode == "bank" and not Voice.building and Voice.preset == Set.voice and #Voice.bank > 0
+end
+
+function Voice.gate(i)
+	local bank = Voice.bank
+	local new = i and bank[i] or nil
+	if new == nil then i = nil end
+	if i == Voice.on then return end
+	local prev = Voice.on
+	Voice.on = i
+	Voice.part = new or Voice.clip
+	local ch = {}
+	if prev and bank[prev] then
+		local cf = Voice.park(prev)
+		ch[#ch + 1] = { Part = bank[prev], CFrame = cf }
+		Net.sent[bank[prev]] = cf
+	end
+	if new and Head.head then
+		local cf = Head.head.CFrame * CF(CFG.Rig.Voice)
+		ch[#ch + 1] = { Part = new, CFrame = cf }
+		Net.sent[new] = cf
+	end
+	if #ch > 0 then task.spawn(F3X.call, "SyncMove", ch) end
+end
+
+function Voice.stop()
+	Voice.token = Voice.token + 1
+	local p = Voice.clip
+	Voice.clip = nil
+	Voice.gate(nil)
+	Voice.part = nil
+	if p then task.spawn(F3X.call, "Remove", { p }) end
+	if Voice.hand then
+		Voice.hand = false
+		task.spawn(Boom.unequip)
+	end
+end
+
+function Voice.hold(id, tk)
+	if not Boom.equip() then return end
+	if tk ~= Voice.token then Boom.unequip() return end
+	Voice.hand = true
+	Boom.play(id)
+	if tk ~= Voice.token and Voice.hand then
+		Voice.hand = false
+		Boom.unequip()
+	end
+end
+
+function Voice.grab(model)
+	local h = Boom.tool and Boom.tool:FindFirstChild("Handle")
+	if not (h and h.Parent and model) then return nil end
+	local made = F3X.clone({ h }, model)
+	local c = made[1]
+	if not (c and c:IsA("BasePart")) then return nil end
+	F3X.call("SyncAnchor", { { Part = c, Anchored = true } })
+	pcall(function()
+		c.LocalTransparencyModifier = 1
+		c.CanQuery = false
+		c.CanTouch = false
+	end)
+	task.spawn(F3X.all, {
+		function() F3X.call("SetName", { c }, MARK) end,
+		function() F3X.call("SyncCollision", { { Part = c, CanCollide = false } }) end,
+		function() F3X.call("SyncMaterial", { { Part = c, Transparency = 1, Reflectance = 0 } }) end,
+	})
+	return c
+end
+
+function Voice.cut(id, tk)
+	if not Boom.equip() then return end
+	if not Boom.play(id) then Boom.unequip() return end
+	task.wait(CFG.Boom.Arm)
+	if tk ~= Voice.token then Boom.unequip() return end
+	local c = Voice.grab(Head.model)
+	Boom.unequip()
+	if not c then return end
+	if tk ~= Voice.token or Power.dead then
+		F3X.call("Remove", { c })
+		return
+	end
+	Voice.clip = c
+	Voice.part = c
+end
+
+function Voice.build()
+	if Voice.building or Power.dead or CFG.Voice.Mode ~= "bank" then return false end
+	Voice.building = true
+	local want = Set.voice
+	local preset = CFG.Voice.List[want]
+	Voice.gate(nil)
+	local old = Voice.bank
+	Voice.bank, Voice.preset = {}, 0
+	if #old > 0 then F3X.call("Remove", old) end
+	local made, full = {}, false
+	if preset and Head.ready then
+		full = true
+		for i, id in ipairs(preset.ids) do
+			if Power.dead or not Head.ready or Set.voice ~= want or not Boom.equip() then
+				full = false
+				break
+			end
+			local c = nil
+			if Boom.play(id) then
+				task.wait(CFG.Boom.Grab)
+				c = Voice.grab(Head.model)
+			end
+			Boom.unequip()
+			if not c then
+				full = false
+				break
+			end
+			local cf = Voice.park(i)
+			F3X.call("SyncMove", { { Part = c, CFrame = cf } })
+			Net.sent[c] = cf
+			made[i] = c
+		end
+	end
+	if full and Set.voice == want and Head.ready and not Power.dead then
+		Voice.bank, Voice.preset = made, want
+	else
+		local list = {}
+		for _, c in pairs(made) do list[#list + 1] = c end
+		if #list > 0 then F3X.call("Remove", list) end
+	end
+	Voice.building = false
+	if Set.voice ~= want and not Power.dead then return Voice.build() end
+	return Voice.ready()
+end
+
+function Voice.warm()
+	if not Boom.fetch() or Power.dead then return end
+	if CFG.Voice.Mode == "bank" and Set.voice ~= 0 and not Voice.ready() then
+		Ui.log("sys", L("Building voice…"))
+		if Voice.build() then
+			Ui.log("sys", string.format(L("Voice ready: %s"), Voice.list().name))
+		else
+			Ui.log("warn", L("Voice bank failed — fallback mode"))
+		end
+	end
+end
+
+function Voice.demo()
+	local n = #Voice.bank
+	if n == 0 or Flow.busy then return end
+	for k = 1, 5 do
+		if Flow.busy or Power.dead then break end
+		Voice.gate((k - 1) % n + 1)
+		Talk.puff = os.clock() + 0.16
+		task.wait(0.17)
+	end
+	Voice.gate(nil)
+end
+
+function Voice.start()
+	Voice.stop()
+	if Set.voice == 0 or not Voice.list() or Voice.ready() or Voice.building then return end
+	local id = Voice.id()
+	local tk = Voice.token
+	task.spawn(function()
+		if CFG.Voice.Mode ~= "hand" and Head.ready then Voice.cut(id, tk) else Voice.hold(id, tk) end
+	end)
+end
+
+function Voice.preview()
+	if Flow.busy then return end
+	Voice.stop()
+	local id = Voice.id()
+	if not id then return end
+	local tk = Voice.token
+	task.spawn(function()
+		Voice.hold(id, tk)
+		task.wait(CFG.Voice.Preview or 1.4)
+		if tk == Voice.token then Voice.stop() end
+	end)
+end
+
+function Voice.change()
+	Voice.stop()
+	if CFG.Voice.Mode ~= "bank" then
+		Voice.preview()
+		return
+	end
+	task.spawn(function()
+		if Voice.build() then
+			Ui.log("sys", string.format(L("Voice: %s"), Voice.list().name))
+			Voice.demo()
+		elseif Set.voice == 0 then
+			Ui.log("sys", L("Voice off"))
+		end
+	end)
+end
+
+Net.sent, Net.last, Net.fly = setmetatable({}, { __mode = "k" }), 0, 0
+Net.have, Net.nameAt, Net.nameFly = {}, 0, 0
+
+function Net.moved(p, cf)
+	local o = Net.sent[p]
+	if not o then return true end
+	if (o.Position - cf.Position).Magnitude > CFG.Net.Eps then return true end
+	return o.LookVector:Dot(cf.LookVector) < CFG.Net.Turn or o.UpVector:Dot(cf.UpVector) < CFG.Net.Turn
+end
+
+function Net.push(list, n, np, now)
+	local fast = Fly.speed > CFG.Net.Fast or Talk.open > 0.02 or Fly.mode ~= "home"
+	local rate = fast and CFG.Net.Move or CFG.Net.Idle
+	if now - Net.last < rate or Net.fly >= 2 then return end
+	local changes = {}
+	for q = 1, np do
+		local a, b = list[2 * q - 1], list[2 * q]
+		if a and b and a[1]:IsDescendantOf(workspace) and b[1]:IsDescendantOf(workspace)
+			and (Net.moved(a[1], a[2]) or Net.moved(b[1], b[2])) then
+			changes[#changes + 1] = { Part = a[1], CFrame = a[2] }
+			changes[#changes + 1] = { Part = b[1], CFrame = b[2] }
+		end
+	end
+	for i = 2 * np + 1, n do
+		local e = list[i]
+		local p = e[1]
+		if p:IsDescendantOf(workspace) and Net.moved(p, e[2]) then
+			changes[#changes + 1] = { Part = p, CFrame = e[2] }
+		end
+	end
+	if #changes == 0 then return end
+	for _, c in ipairs(changes) do Net.sent[c.Part] = c.CFrame end
+	Net.last = now
+	Net.fly = Net.fly + 1
+	task.spawn(function()
+		F3X.call("SyncMove", changes)
+		Net.fly = Net.fly - 1
+	end)
+end
+
+function Net.slot(j)
+	if j == 0 then return Head.model end
+	local e = Lines.list[j]
+	return e and e.model or nil
+end
+
+function Net.names()
+	while not Power.dead do
+		if Head.ready and Head.model and Net.nameFly < 2 and os.clock() - Net.nameAt >= CFG.Net.Name then
+			local items, names, have, S = {}, {}, Net.have, Talk.slots
+			for j = 0, Lines.count do
+				local m = Net.slot(j)
+				local w = S[j] or ""
+				if m and have[j] ~= w then
+					items[#items + 1] = m
+					names[#names + 1] = w
+					have[j] = w
+				end
+			end
+			if #items > 0 then
+				Net.nameAt = os.clock()
+				Net.nameFly = Net.nameFly + 1
+				task.spawn(function()
+					F3X.call("SetName", items, names)
+					Net.nameFly = Net.nameFly - 1
+				end)
+			end
+		end
+		task.wait()
+	end
+end
+
+Talk.cur, Talk.open, Talk.d, Talk.nod, Talk.cancel, Talk.base = nil, 0, CFG.Mouth.Idle, CFrame.identity, false, CFG.Credits
+Talk.units, Talk.unit, Talk.puff, Talk.hold, Talk.page = 0, 0, 0, nil, nil
+Talk.slots = { [0] = CFG.Credits }
+Talk.burst, Talk.burstNext = 0, 0
+
+function Talk.wrap(s, max, first)
+	local rows, cur, len = {}, {}, 0
+	local function lim() return (#rows == 0) and (first or max) or max end
+	for word in string.gmatch(s, "%S+") do
+		local wl = U.len(word)
+		if wl > lim() then
+			if len > 0 then
+				rows[#rows + 1] = table.concat(cur, " ")
+				cur, len = {}, 0
+			end
+			local ch = U.chars(word)
+			local i = 1
+			while i <= #ch do
+				local w = lim()
+				if #ch - i + 1 <= w then
+					cur, len = { table.concat(ch, "", i, #ch) }, #ch - i + 1
+					break
+				end
+				rows[#rows + 1] = table.concat(ch, "", i, i + w - 1)
+				i = i + w
+			end
+		elseif len > 0 and len + 1 + wl > lim() then
+			rows[#rows + 1] = table.concat(cur, " ")
+			cur, len = { word }, wl
+		else
+			cur[#cur + 1] = word
+			len = len + wl + ((len > 0) and 1 or 0)
+		end
+	end
+	if len > 0 then rows[#rows + 1] = table.concat(cur, " ") end
+	if #rows == 0 then rows[1] = s end
+	return rows
+end
+
+function Talk.pages(prefix, body, cap, width)
+	local first = math.max(12, width - math.floor(U.len(prefix) / 2))
+	local rows = Talk.wrap(body, width, first)
+	local m = #rows
+	local per = math.max(cap, 1)
+	local np = math.max(1, math.ceil(m / per))
+	local size = math.ceil(m / np)
+	local pages, i = {}, 1
+	while i <= m do
+		local pg = {}
+		for q = i, math.min(i + size - 1, m) do pg[#pg + 1] = rows[q] end
+		pages[#pages + 1] = pg
+		i = i + size
+	end
+	return pages
+end
+
+function Talk.locks(anim, n)
+	local t = {}
+	for i = 1, n do
+		if anim == "Matrix" then
+			t[i] = (i - 1) * 0.75 + math.random() * math.min(n, 20) * 0.35
+		elseif anim == "Glitch" then
+			t[i] = (i - 1) + math.random() * 5
+		else
+			t[i] = math.random() * n * 0.9
+		end
+	end
+	return t
+end
+
+function Talk.prep(cur)
+	local ch, n = cur.ch, cur.n
+	local C = CFG.Talk
+	local base = 1 / cur.cps
+	local cls, T = {}, {}
+	for i = 1, n do cls[i] = U.class(ch[i]) end
+	local t = 0
+	for i = 1, n do
+		T[i] = t
+		local c, k = ch[i], cls[i]
+		local dt = base
+		if k == " " then
+			dt = base * C.Space
+		elseif k == "p" then
+			dt = base + (STOPS[c] and C.Stop or (PAUSES[c] and C.Comma or 0))
+		end
+		t = t + dt
+	end
+	cur.cls, cur.T, cur.total, cur.k = cls, T, t, 0
+	local unit, spk, word = {}, {}, {}
+	local preset = Voice.list()
+	local nb = math.max(#Voice.bank, 1)
+	local vowelPick = preset and preset.pick == "vowel"
+	local u = 0
+	local i = 1
+	while i <= n do
+		local k = cls[i]
+		if k == "v" or k == "c" or k == "d" then
+			local j = i
+			while j < n and (cls[j + 1] == "v" or cls[j + 1] == "c" or cls[j + 1] == "d") do j = j + 1 end
+			local later = {}
+			local any = false
+			for q = j, i, -1 do
+				later[q] = any
+				if cls[q] == "v" then any = true end
+			end
+			local seen = false
+			for q = i, j do
+				local start = (q == i) or cls[q] == "d" or (cls[q - 1] == "d")
+					or (cls[q] == "c" and seen and later[q])
+				if start then
+					u = u + 1
+					seen = false
+					word[u] = (q == i)
+					Talk.units = Talk.units + 1
+					spk[u] = vowelPick and nb or ((Talk.units - 1) % nb + 1)
+				end
+				if cls[q] == "v" then
+					if not seen and vowelPick then
+						local l = U.lower(ch[q])
+						local idx = CFG.Voice.Vowel[SOUND[FOLD[l] or l] or ""] or nb
+						spk[u] = math.min(idx, nb)
+					end
+					seen = true
+				end
+				unit[q] = u
+			end
+			i = j + 1
+		else
+			unit[i] = 0
+			i = i + 1
+		end
+	end
+	cur.unit, cur.spk, cur.word = unit, spk, word
+end
+
+function Talk.progress(cur, now)
+	local e = now - cur.t0
+	local T, n = cur.T, cur.n
+	local k = cur.k
+	while k < n and T[k + 1] <= e do k = k + 1 end
+	cur.k = k
+	if e >= cur.total then return n + (e - cur.total) * cur.cps, n, e end
+	local prv = (k > 0) and T[k] or 0
+	local nxt = (k < n) and T[k + 1] or cur.total
+	local f = (nxt > prv) and (e - prv) / (nxt - prv) or 0
+	return k + f, k, e
+end
+
+function Talk.render(cur, now)
+	local p, k, e = Talk.progress(cur, now)
+	local ch, n, a, out = cur.ch, cur.n, cur.anim, cur.out
+	local done = e >= cur.total
+	if a == "Matrix" then
+		local all = true
+		for i = 1, n do
+			if p >= cur.lock[i] or ch[i] == " " then
+				out[i] = ch[i]
+			else
+				out[i] = U.pick(KANA)
+				all = false
+			end
+		end
+		return out, all and done, k
+	end
+	if a == "Glitch" then
+		local all = true
+		for i = 1, n do
+			local c = ch[i]
+			if c == " " then
+				out[i] = " "
+			else
+				local age = p - cur.lock[i]
+				if age >= 3 then
+					out[i] = c
+				elseif age >= 0 then
+					out[i] = (math.random() < 0.22) and U.glitch(c) or c
+					all = false
+				else
+					out[i] = (math.random() < 0.5) and U.noise(c) or U.pick(GLITCH)
+					all = false
+				end
+			end
+		end
+		if not all and n > 0 and math.random() < 0.07 then
+			local s0 = math.random(1, n)
+			for i = s0, math.min(n, s0 + math.random(2, 5)) do
+				if ch[i] ~= " " then out[i] = "_" end
+			end
+		end
+		return out, all and done, k
+	end
+	if done then
+		for i = 1, n do out[i] = ch[i] end
+		return out, true, n
+	end
+	for i = 1, k do out[i] = ch[i] end
+	for i = k + 1, n do out[i] = "" end
+	if a == "Type" then
+		local gap = e - ((k > 0) and cur.T[k] or 0)
+		local blink = gap > 1.6 / cur.cps and math.floor(now * 5) % 2 == 1
+		if k < n and not blink then out[k + 1] = CFG.Glyph.Cursor end
+	elseif a == "Glyph" then
+		for i = k + 1, math.min(k + 3, n) do out[i] = (ch[i] == " ") and " " or U.pick(KANJI) end
+	elseif a == "Decode" then
+		for i = k + 1, n do out[i] = U.noise(ch[i]) end
+	elseif a == "Pop" then
+		for i = 1, k do
+			if e - cur.T[i] < CFG.Talk.Pop then out[i] = U.upper(ch[i]) end
+		end
+	elseif a == "Scan" then
+		if k < n then out[k + 1] = CFG.Glyph.Beam end
+		for i = k + 2, n do out[i] = CFG.Glyph.Fill end
+	else
+		for i = 1, n do out[i] = ch[i] end
+		return out, true, n
+	end
+	return out, false, k
+end
+
+function Talk.row(cur, out, l)
+	local sp = cur.span[l]
+	local body = table.concat(out, "", sp[1], sp[2])
+	if l == 1 then return cur.prefix .. body end
+	return body
+end
+
+function Talk.status(now)
+	local F = CFG.Format
+	local pg = Talk.page
+	local tag = (pg and pg[2] > 1) and string.format(F.Page, pg[1], pg[2]) or ""
+	local h = Talk.hold
+	if not (h and h.show) then return tag end
+	local left = math.max(0, h.dur - (now - h.t0))
+	local on = math.clamp(math.ceil(left / h.dur * F.Cells), 0, F.Cells)
+	local s = string.format(F.Read, string.rep(F.On, on) .. string.rep(F.Off, F.Cells - on), math.ceil(left))
+	if tag ~= "" then s = s .. "  " .. tag end
+	return s
+end
+
+function Talk.play(prefix, rows, anim, cps, voiced, solo)
+	local ch, span = {}, {}
+	for l, r in ipairs(rows) do
+		if l > 1 then ch[#ch + 1] = " " end
+		local s = #ch + 1
+		for _, c in ipairs(U.chars(r)) do ch[#ch + 1] = c end
+		span[l] = { s, #ch }
+	end
+	local cur = {
+		prefix = prefix or "", rows = rows, span = span, ch = ch, n = #ch, anim = anim, cps = math.max(cps, 1),
+		t0 = os.clock(), voice = voiced, done = false, solo = solo, out = {},
+	}
+	Talk.prep(cur)
+	if anim == "Matrix" or anim == "Glitch" then cur.lock = Talk.locks(anim, cur.n) end
+	Talk.cur = cur
+	Talk.base = (prefix or "") .. table.concat(rows, " ")
+	if not voiced then return true end
+	while not cur.done do
+		if Talk.cancel or Power.dead then
+			cur.voice = false
+			cur.t0 = -1e6
+			Voice.gate(nil)
+			return false
+		end
+		task.wait(0.03)
+	end
+	Voice.gate(nil)
+	return true
+end
+
+function Talk.read(rows, last)
+	local n = 0
+	for _, r in ipairs(rows) do n = n + U.len(r) end
+	local R = CFG.Read
+	if Set.read then return math.clamp(R.Base + R.Per * n, R.Short, R.Max), true end
+	if last then return 0, false end
+	return CFG.Talk.PageHold + 0.02 * n, false
+end
+
+function Talk.wait(dur, show)
+	Talk.hold = { t0 = os.clock(), dur = math.max(dur, 0.05), show = show }
+	local stop = os.clock() + dur
+	while os.clock() < stop do
+		if Talk.cancel or Power.dead then
+			Talk.hold = nil
+			return false
+		end
+		task.wait(0.05)
+	end
+	Talk.hold = nil
+	return true
+end
+
+function Talk.say(prefix, body)
+	local cap = math.min(Lines.count, CFG.Lines.Max)
+	local solo = cap < 1
+	local pages = Talk.pages(prefix, body, cap, solo and CFG.Talk.Page or CFG.Lines.Width)
+	local anim = Set.anim
+	if anim == "Random" then anim = CFG.Anims[math.random(1, #CFG.Anims - 1)] end
+	Voice.start()
+	local ok = true
+	for i, rows in ipairs(pages) do
+		Talk.page = { i, #pages }
+		Talk.hold = nil
+		if i > 1 and not Voice.ready() then Voice.start() end
+		ok = Talk.play(prefix, rows, anim, Set.cps, true, solo)
+		if not ok then break end
+		if not Voice.ready() then Voice.stop() end
+		local dur, show = Talk.read(rows, i == #pages)
+		if dur > 0 then
+			ok = Talk.wait(dur, show)
+			if not ok then break end
+		end
+	end
+	Talk.page = nil
+	Talk.hold = nil
+	Voice.stop()
+	return ok
+end
+
+function Talk.typing(prefix)
+	Talk.page, Talk.hold = nil, nil
+	Talk.cur = { typing = true, prefix = prefix }
+end
+
+function Talk.show(text)
+	Talk.page, Talk.hold = nil, nil
+	Talk.play(nil, { text }, "Decode", CFG.Talk.Fast, false, true)
+end
+
+function Talk.flash(prefix, text)
+	Talk.page, Talk.hold = nil, nil
+	local cap = math.min(Lines.count, CFG.Lines.Max)
+	local rows = { text }
+	if cap >= 1 then rows = Talk.pages(prefix, text, cap, CFG.Lines.Width)[1] end
+	Talk.play(prefix, rows, "Pop", CFG.Talk.Fast, false, cap < 1)
+end
+
+function Talk.scramble(s, amount)
+	local ch = U.chars(s)
+	for i = 1, #ch do
+		if ch[i] ~= " " and math.random() < amount then
+			ch[i] = (math.random() < 0.5) and U.glitch(ch[i]) or U.noise(ch[i])
+		end
+	end
+	return table.concat(ch)
+end
+
+function Talk.idle(now, s)
+	local I = CFG.Idle
+	if now >= Talk.burst then
+		if now < Talk.burstNext then return s end
+		Talk.burst = now + I.Burst
+		Talk.burstNext = Talk.burst + Glance.span(I.Every)
+	end
+	local g = Talk.scramble(s, I.Amount)
+	if math.random() < 0.3 then g = string.rep(" ", math.random(1, 3)) .. g end
+	return g
+end
+
+function Talk.view()
+	local S, t = Talk.slots, {}
+	for j = CFG.Lines.Max, 0, -1 do
+		local s = S[j]
+		if s and s ~= "" then t[#t + 1] = s end
+	end
+	return table.concat(t, "\n")
+end
+
+function Talk.step(now, dt)
+	local cur = Talk.cur
+	local want = 0
+	local M = CFG.Mouth
+	local S = Talk.slots
+	for j = 0, CFG.Lines.Max do S[j] = "" end
+	if not cur then
+		S[0] = Talk.base
+	elseif cur.typing then
+		local dots = CFG.Format.Typing
+		S[0] = cur.prefix .. dots[math.floor(now * 3) % #dots + 1]
+	else
+		local out, done, k = Talk.render(cur, now)
+		local st = Talk.status(now)
+		local m = #cur.rows
+		if cur.solo then
+			S[0] = Talk.row(cur, out, 1) .. ((st ~= "") and ("  " .. st) or "")
+		else
+			for l = 1, m do S[m - l + 1] = Talk.row(cur, out, l) end
+			S[0] = st
+		end
+		if done then
+			cur.done = true
+		elseif cur.voice then
+			local u = (k >= 1 and cur.unit[k]) or 0
+			local live = Voice.ready() and Set.voice ~= 0
+			if live then Voice.gate((u > 0) and cur.spk[u] or nil) end
+			if u > 0 and u ~= Talk.unit then
+				Talk.unit = u
+				if cur.word[u] then Act.play("nod") end
+			end
+			local kc = cur.cls[k]
+			local base = M.Rest
+			if u > 0 then base = (kc == "v") and M.Vowel or M.Cons end
+			if u == 0 and not live then base = M.Rest end
+			want = base * (1 - M.Wobble + M.Wobble * math.sin(now * 31))
+		end
+	end
+	local idle = (not cur) or (cur.solo and cur.done and cur.rows and cur.rows[1] == CFG.Credits)
+	if idle and Set.idle then S[0] = Talk.idle(now, S[0]) end
+	if Ui.byL then
+		local b = (idle and Set.idle and now < Talk.burst) and Talk.scramble("by nyxes_hax", 0.4) or "by nyxes_hax"
+		if Ui.byL.Text ~= b then Ui.byL.Text = b end
+	end
+	Ui.preview(Talk.view())
+	if now < Talk.puff then want = M.Vowel * (0.8 + 0.2 * math.sin(now * 40)) end
+	Talk.open = Talk.open + (want - Talk.open) * (1 - math.exp(-M.Ease * dt))
+	Talk.d = M.Idle + (M.Max - M.Idle) * math.max(Talk.open, 0)
+	Talk.nod = CFrame.Angles(math.rad(M.Nod) * Talk.open * math.sin(now * 8), 0, 0)
+end
+
+Act.list = {}
+
+function Act.play(kind)
+	local dur = ({ bow = 0.7, hop = 0.55, nod = 0.22, tilt = 1.1, spin = 0.9, flip = 0.8, shake = 0.6, dance = 2.4 })[kind]
+	if not dur then return end
+	for i = #Act.list, 1, -1 do
+		if Act.list[i].kind == kind then table.remove(Act.list, i) end
+	end
+	Act.list[#Act.list + 1] = { kind = kind, t0 = os.clock(), dur = dur }
+end
+
+function Act.pose(now)
+	local A = CFG.Act
+	local y, pitch, roll, yaw = 0, 0, 0, 0
+	for i = #Act.list, 1, -1 do
+		local a = Act.list[i]
+		local p = (now - a.t0) / a.dur
+		if p >= 1 then
+			table.remove(Act.list, i)
+		else
+			local s = math.sin(p * math.pi)
+			local e = p * p * (3 - 2 * p)
+			if a.kind == "bow" then
+				pitch = pitch - math.rad(A.Bow) * s
+				y = y - 0.12 * s
+			elseif a.kind == "hop" then
+				y = y + A.Hop * s
+				pitch = pitch + math.rad(5) * math.sin(p * math.pi * 2)
+			elseif a.kind == "nod" then
+				pitch = pitch - math.rad(A.Nod) * s
+			elseif a.kind == "tilt" then
+				roll = roll + math.rad(A.Tilt) * math.min(1, s * 1.6)
+			elseif a.kind == "spin" then
+				yaw = yaw + math.pi * 2 * e
+			elseif a.kind == "flip" then
+				pitch = pitch - math.pi * 2 * e
+				y = y + 0.6 * s
+			elseif a.kind == "shake" then
+				roll = roll + math.rad(12) * math.sin(p * math.pi * 8) * (1 - p)
+			elseif a.kind == "dance" then
+				yaw = yaw + math.rad(28) * math.sin(p * math.pi * 6)
+				roll = roll + math.rad(10) * math.sin(p * math.pi * 12)
+				y = y + 0.25 * math.abs(math.sin(p * math.pi * 6))
+			end
+		end
+	end
+	if y == 0 and pitch == 0 and roll == 0 and yaw == 0 then return CFrame.identity end
+	return CF(0, y, 0) * CFrame.Angles(pitch, yaw, roll)
+end
+
+Head.model, Head.holder, Head.head, Head.torso, Head.hum = nil, nil, nil, nil, nil
+Head.deco, Head.ready, Head.building, Head.frame, Head.tpl = {}, false, false, {}, nil
+
+function Head.specs()
+	local L, R = CFG.Look, CFG.Rig
+	local metal = Enum.Material[L.MetalMat] or Enum.Material.Metal
+	local plain = Enum.Material.SmoothPlastic
+	local s = {}
+	local function add(key, shape, size, color, mat, tr)
+		s[#s + 1] = { key = key, shape = shape, size = size, color = color, mat = mat, tr = tr or 0 }
+	end
+	if CFG.Fire.On then add("Jet", "Normal", V3(0.2, 0.2, 0.2), L.Cavity, plain, 1) end
+	add("Plate", "Normal", R.Plate, L.Plate or L.Skin, Enum.Material[L.SkinMat] or plain)
+	add("Upper", "Normal", R.Bar, L.Metal, metal)
+	add("Lower", "Normal", R.Bar, L.Metal, metal)
+	add("Cavity", "Normal", R.Cavity, L.Cavity, plain)
+	for i = 1, #R.Teeth do
+		add("Top" .. i, "Normal", R.Tooth, L.Teeth, Enum.Material.Neon)
+		add("Low" .. i, "Normal", R.Tooth, L.Teeth, Enum.Material.Neon)
+	end
+	for i = 1, 2 do
+		add("BoltU" .. i, "Cylinder", R.Bolt, L.Bolt, metal)
+		add("BoltL" .. i, "Cylinder", R.Bolt, L.Bolt, metal)
+	end
+	add("Rim", "Cylinder", R.Rim, L.Metal, metal)
+	add("Lens", "Cylinder", R.Lens, CFG.Eye.Base, Enum.Material.Neon)
+	add("Beam", "Normal", V3(0.05, 0.05, 0.05), CFG.Guard.Red, Enum.Material.Neon, 1)
+	return s
+end
+
+function Head.layout(H, d)
+	local R = CFG.Rig
+	local z, s = R.Face, R.Seam
+	local hb, th = R.Bar.Y / 2, R.Tooth.Y / 2
+	local out, n = Head.frame, 0
+	local D = Head.deco
+	local function add(p, cf)
+		if not p then return end
+		n = n + 1
+		local e = out[n]
+		if e then
+			e[1], e[2] = p, cf
+		else
+			out[n] = { p, cf }
+		end
+	end
+	add(Head.head, H)
+	add(Head.torso, H * CF(R.Torso))
+	local np = 1
+	local base, gap = H.Position, CFG.Lines.Gap
+	for j = 1, Lines.count do
+		local e = Lines.list[j]
+		local at = CF(base + V3(0, j * gap, 0))
+		add(e.head, at)
+		add(e.torso, at * CF(R.Torso))
+		np = np + 1
+	end
+	add(D.Jet, H * CF(R.Jet))
+	add(D.Plate, H * CF(0, R.PlateY, z - 0.015))
+	add(D.Upper, H * CF(0, s + hb, z - 0.06))
+	add(D.Lower, H * CF(0, s - hb - d, z - 0.06))
+	add(D.Cavity, H * CF(0, s - d / 2, z - 0.035))
+	for i, x in ipairs(R.Teeth) do
+		add(D["Top" .. i], H * CF(x, s - th, z - 0.05))
+		add(D["Low" .. i], H * CF(x, s + th - d, z - 0.05))
+	end
+	for i, sx in ipairs({ -1, 1 }) do
+		add(D["BoltU" .. i], H * CF(sx * R.BoltX, s + hb, z - 0.105) * SIDE)
+		add(D["BoltL" .. i], H * CF(sx * R.BoltX, s - hb - d, z - 0.105) * SIDE)
+	end
+	add(D.Rim, H * CF(R.Eye.X, R.Eye.Y, z + 0.02) * SIDE)
+	add(D.Lens, H * CF(R.Eye.X, R.Eye.Y, z + 0.015) * SIDE)
+	if D.Beam then
+		if Laser.on and Laser.goal then
+			local a = (H * CF(R.Eye.X, R.Eye.Y, z + 0.015)).Position
+			local b = Laser.goal()
+			Laser.size = V3(CFG.Guard.Width, CFG.Guard.Width, math.max((b - a).Magnitude, 0.5))
+			D.Beam.Size = Laser.size
+			add(D.Beam, CFrame.lookAt((a + b) / 2, b))
+		else
+			add(D.Beam, H)
+		end
+	end
+	add(Voice.part, H * CF(R.Voice))
+	for i = n + 1, #out do out[i] = nil end
+	return out, n, np
+end
+
+function Head.holderOf(model)
+	local p = model and model.Parent
+	if p and p ~= workspace and p:IsA("Model") then return p end
+	return nil
+end
+
+function Head.purge()
+	local found, seen = {}, {}
+	local function take(model)
+		local h = Head.holderOf(model) or model
+		if not seen[h] then
+			seen[h] = true
+			found[#found + 1] = h
+		end
+	end
+	local hd = workspace:FindFirstChild("HDAdminWorkspaceFolder")
+	if hd then
+		for _, d in ipairs(hd:GetDescendants()) do
+			if d.Name == MARK and d:IsA("BasePart") and d.Parent and d.Parent:IsA("Model") then take(d.Parent) end
+		end
+	end
+	for _, m in ipairs(workspace:GetChildren()) do
+		if m:IsA("Model") and m:FindFirstChildOfClass("Humanoid") and m:FindFirstChild(MARK) then take(m) end
+	end
+	if #found > 0 then F3X.call("Remove", found) end
+end
+
+function Head.insert(wait)
+	local job = { found = nil, late = false }
+	local con
+	con = workspace.DescendantAdded:Connect(function(d)
+		if not (d:IsA("Model") and d.Name == "Clone") then return end
+		if not job.late then
+			if not job.found then job.found = d end
+			return
+		end
+		if Head.building or d == Head.model then return end
+		con:Disconnect()
+		task.wait(0.3)
+		local r = Fly.root(LP)
+		local h = d:FindFirstChild("Head")
+		if r and h and h:IsA("BasePart") and (h.Position - r.Position).Magnitude < CFG.Clone.Near then
+			F3X.call("Remove", { Head.holderOf(d) or d })
+		end
+	end)
+	Cmd.fire(CFG.Cmd.Insert)
+	local stop = os.clock() + (wait or CFG.Clone.Wait)
+	while not job.found and os.clock() < stop and not Power.dead do task.wait(0.1) end
+	if job.found then
+		con:Disconnect()
+		return job.found
+	end
+	job.late = true
+	task.delay(CFG.Clone.Late, function() con:Disconnect() end)
+	return nil
+end
+
+function Head.wipe()
+	local list = {}
+	local h = Head.holder or Head.model
+	if h and h.Parent then list[#list + 1] = h end
+	if Voice.part and Voice.part.Parent then list[#list + 1] = Voice.part end
+	Voice.part = nil
+	if #list > 0 then F3X.call("Remove", list) end
+	Head.model, Head.holder, Head.head, Head.torso, Head.hum = nil, nil, nil, nil, nil
+	Head.deco = {}
+	Head.ready = false
+	Voice.bank, Voice.on, Voice.part, Voice.clip, Voice.preset = {}, nil, nil, nil, 0
+	Net.sent = setmetatable({}, { __mode = "k" })
+	Net.have = {}
+	Lines.list, Lines.count, Head.tpl = {}, 0, nil
+end
+
+function Head.alive()
+	local h, t, m = Head.head, Head.torso, Head.hum
+	if not (h and t and m and Head.model) then return false end
+	if not m:IsDescendantOf(workspace) or m.Health <= 0 then return false end
+	local root = Fly.root(LP)
+	if root and Fly.pos and (Fly.pos - root.Position).Magnitude > 60 then return true end
+	if not (h:IsDescendantOf(workspace) and t:IsDescendantOf(workspace)) then return false end
+	for _, p in pairs(Head.deco) do
+		if not p:IsDescendantOf(workspace) then return false end
+	end
+	return true
+end
+
+function Head.make(try)
+	if not F3X.grab() then
+		Ui.log("warn", L("F3X not found"))
+		return false
+	end
+	Head.purge()
+	local model = Head.insert((try == 1) and CFG.Clone.First or CFG.Clone.Wait)
+	if not model then
+		Ui.log("sys", L("Clone didn't appear — retrying…"))
+		return false
+	end
+	local head = model:WaitForChild("Head", 5)
+	local torso = model:WaitForChild("Torso", 5)
+	local hum = model:FindFirstChildOfClass("Humanoid") or model:WaitForChild("Humanoid", 5)
+	Head.model, Head.holder = model, Head.holderOf(model)
+	if not (head and torso and hum) then
+		Head.wipe()
+		return false
+	end
+	Head.head, Head.torso, Head.hum = head, torso, hum
+	F3X.call("SyncAnchor", { { Part = head, Anchored = true }, { Part = torso, Anchored = true } })
+	local junk = {}
+	for _, n in ipairs(LIMBS) do
+		local p = model:FindFirstChild(n)
+		if p and p:IsA("BasePart") then junk[#junk + 1] = p end
+	end
+	if Head.holder then
+		for _, c in ipairs(Head.holder:GetChildren()) do
+			if c:IsA("BasePart") then junk[#junk + 1] = c end
+		end
+	end
+	F3X.all({
+		function() F3X.call("SyncCollision", { { Part = head, CanCollide = false }, { Part = torso, CanCollide = false } }) end,
+		function()
+			F3X.call("SyncMaterial", {
+				{ Part = torso, Transparency = 1, Reflectance = 0 },
+				{ Part = head, Material = Enum.Material[CFG.Look.SkinMat] or Enum.Material.SmoothPlastic, Transparency = 0, Reflectance = 0 },
+			})
+		end,
+		function() F3X.call("SyncColor", { { Part = head, Color = CFG.Look.Skin, UnionColoring = false } }) end,
+		function() F3X.call("SetName", { model }, CFG.Credits) end,
+		function() if #junk > 0 then F3X.call("Remove", junk) end end,
+	})
+	Net.have = { [0] = CFG.Credits }
+	Talk.cur, Talk.base = nil, CFG.Credits
+	Ui.preview(CFG.Credits)
+
+	Head.tpl = nil
+	if CFG.Lines.Max > 0 then
+		local tpl = F3X.clone({ model }, model)[1]
+		if tpl and tpl:IsA("Model") then
+			Head.tpl = tpl
+			Lines.hide(tpl)
+		end
+	end
+
+	local H = head.CFrame
+	local specs = Head.specs()
+	local got = F3X.make(specs, H, model)
+	if not got then
+		Ui.log("warn", L("Parts failed to build"))
+		Head.wipe()
+		return false
+	end
+	Head.deco = got
+	local list, n = Head.layout(H, CFG.Mouth.Idle)
+	local at = {}
+	for i = 1, n do at[list[i][1]] = list[i][2] end
+	local size, tint, coat, names, coll = {}, {}, {}, {}, {}
+	for _, s in ipairs(specs) do
+		local p = got[s.key]
+		size[#size + 1] = { Part = p, Size = s.size, CFrame = at[p] or H }
+		tint[#tint + 1] = { Part = p, Color = s.color, UnionColoring = false }
+		coat[#coat + 1] = { Part = p, Material = s.mat, Transparency = s.tr, Reflectance = 0 }
+		names[#names + 1] = p
+		coll[#coll + 1] = { Part = p, CanCollide = false }
+		Net.sent[p] = at[p]
+	end
+	F3X.all({
+		function() F3X.call("SyncResize", size) end,
+		function() F3X.call("SyncColor", tint) end,
+		function() F3X.call("SyncMaterial", coat) end,
+		function() F3X.call("SetName", names, MARK) end,
+		function() F3X.call("SyncCollision", coll) end,
+		function()
+			local jet = got.Jet
+			if not jet then return end
+			F3X.call("CreateDecorations", { { Part = jet, DecorationType = "Fire" } })
+			F3X.call("SyncDecorate", { {
+				Part = jet, DecorationType = "Fire", Size = CFG.Fire.Size, Heat = CFG.Fire.Heat,
+				Color = CFG.Fire.Color, SecondaryColor = CFG.Fire.Secondary,
+			} })
+		end,
+		function()
+			if not CFG.Eye.Light then return end
+			F3X.call("CreateLights", { { Part = got.Lens, LightType = "PointLight" } })
+			F3X.call("SyncLighting", { {
+				Part = got.Lens, LightType = "PointLight", Color = CFG.Eye.Base,
+				Brightness = CFG.Eye.Brightness, Range = CFG.Eye.Range, Shadows = false,
+			} })
+		end,
+	})
+	for _, p in pairs(got) do
+		pcall(function()
+			p.CanQuery = false
+			p.CanTouch = false
+			p.CastShadow = false
+		end)
+	end
+	pcall(function()
+		torso.LocalTransparencyModifier = 1
+		torso.CanQuery = false
+		head.CanQuery = false
+	end)
+	Fly.pos, Fly.rot, Fly.vel, Fly.mode, Fly.target = H.Position, H.Rotation, Vector3.zero, "home", nil
+	Eye.color = CFG.Eye.Base
+	return true
+end
+
+function Head.build(try)
+	if Head.building then return false end
+	Head.building = true
+	Head.ready = false
+	Ui.setReady(false)
+	local ok = Head.make(try or 2)
+	Head.building = false
+	Head.ready = ok and not Power.dead
+	Ui.setReady(Head.ready)
+	return Head.ready
+end
+
+function Head.boot()
+	for try = 1, CFG.Clone.Retry do
+		if Power.dead then return false end
+		if Head.build(try) then
+			Ui.log("sys", L("Head ready"))
+			task.spawn(Lines.build)
+			task.spawn(Voice.warm)
+			return true
+		end
+		task.wait(3)
+	end
+	Ui.log("warn", L("Couldn't build the head"))
+	return false
+end
+
+Fly.pos, Fly.vel, Fly.rot, Fly.mode, Fly.target = nil, Vector3.zero, CFrame.identity, "home", nil
+Fly.arrived, Fly.t, Fly.speed, Fly.point, Fly.orbit = false, 0, 0, nil, nil
+
+function Fly.root(plr)
+	if not plr then return nil end
+	local c = plr:IsA("Player") and plr.Character or plr
+	if not (c and c:IsA("Model")) then return nil end
+	local r = c:FindFirstChild("HumanoidRootPart") or c:FindFirstChild("Torso") or c:FindFirstChild("UpperTorso")
+	if r and r:IsA("BasePart") and r:IsDescendantOf(workspace) then return r, c end
+	return nil
+end
+
+function Fly.goal()
+	local F = CFG.Fly
+	if Fly.mode == "go" or Fly.mode == "stay" then
+		if Fly.point then
+			local pos = Fly.point + V3(math.sin(Fly.t * 0.7) * F.Sway, F.Above + 0.6, 0)
+			local me = Fly.root(LP)
+			return pos, CFrame.lookAt(Vector3.zero, me and flat(me.Position - pos) or V3(0, 0, -1))
+		end
+		local r, c = Fly.root(Fly.target)
+		if not r then return nil end
+		local h = c:FindFirstChild("Head")
+		local hp = (h and h:IsA("BasePart")) and h.Position or (r.Position + V3(0, 1.5, 0))
+		local o = Fly.orbit
+		if o then
+			local t = os.clock() - o.t0
+			if t < o.dur then
+				local th = t * 2.6
+				local pos = hp + V3(math.cos(th) * 3, 0.4 + math.sin(t * 5) * 0.3, math.sin(th) * 3)
+				return pos, CFrame.lookAt(Vector3.zero, flat(hp - pos))
+			end
+			Fly.orbit = nil
+		end
+		local look = flat(r.CFrame.LookVector)
+		local right = look:Cross(Vector3.yAxis)
+		local pos = hp + V3(0, F.Above, 0) + look * F.Front + right * (math.sin(Fly.t * 0.7) * F.Sway)
+		local dir = hp - pos
+		local pitch = math.clamp(math.asin(math.clamp(dir.Unit.Y, -1, 1)), math.rad(-28), math.rad(28))
+		return pos, CFrame.lookAt(Vector3.zero, flat(dir)) * CFrame.Angles(pitch, 0, 0)
+	end
+	local r = Fly.root(LP)
+	if not r then return nil end
+	local look = flat(r.CFrame.LookVector)
+	local base = CFrame.lookAt(r.Position, r.Position + look)
+	local pos = (base * CF(F.Home)).Position
+	local face = base.Rotation
+	local at = Glance.step(os.clock(), Fly.pos or pos)
+	if at then
+		local dir = at - (Fly.pos or pos)
+		if dir.Magnitude > 0.5 then
+			local lim = math.rad(CFG.Glance.Pitch)
+			local pitch = math.clamp(math.asin(math.clamp(dir.Unit.Y, -1, 1)), -lim, lim)
+			face = CFrame.lookAt(Vector3.zero, flat(dir)) * CFrame.Angles(pitch, 0, 0)
+		end
+	end
+	return pos, face
+end
+
+function Fly.go(target)
+	Fly.target = target
+	Fly.point = nil
+	Fly.mode = "go"
+	Fly.arrived = false
+end
+
+function Fly.back()
+	Fly.point, Fly.orbit = nil, nil
+	if Fly.mode == "home" then return end
+	Fly.target = nil
+	Fly.mode = "back"
+	Fly.arrived = false
+end
+
+function Fly.step(dt)
+	Fly.t = Fly.t + dt
+	if not Fly.pos then return nil end
+	local F = CFG.Fly
+	local goal, face = Fly.goal()
+	if not goal then
+		if Fly.mode == "go" or Fly.mode == "stay" then Flow.lost() end
+		goal, face = Fly.pos, Fly.rot
+	end
+	local aim = goal + V3(0, math.sin(Fly.t * F.BobRate * math.pi * 2) * F.Bob, 0)
+	local delta = aim - Fly.pos
+	if delta.Magnitude > F.Lost then
+		Fly.pos = aim
+		Fly.vel = Vector3.zero
+		delta = Vector3.zero
+	end
+	local top = math.max(Set.speed, 1)
+	local want = delta * F.Gain
+	if want.Magnitude > top then want = want.Unit * top end
+	local nv = Fly.vel:Lerp(want, 1 - math.exp(-F.Accel * dt))
+	local acc = (nv - Fly.vel) / math.max(dt, 1e-3)
+	Fly.vel = nv
+	Fly.pos = Fly.pos + nv * dt
+	local speed = nv.Magnitude
+	Fly.speed = speed
+	if speed > 6 then
+		face = face:Lerp(CFrame.lookAt(Vector3.zero, flat(nv)), math.clamp((speed - 6) / 20, 0, 0.85))
+	end
+	local tilt = math.rad(F.Tilt) * math.clamp(speed / top, 0, 1)
+	local bank = math.rad(F.Bank) * math.clamp(-face.RightVector:Dot(acc) / 40, -1, 1)
+	local sway = math.rad(3) * math.sin(Fly.t * 0.9)
+	Fly.rot = Fly.rot:Lerp(face * CFrame.Angles(-tilt, sway, bank), 1 - math.exp(-F.Turn * dt))
+	Fly.arrived = (goal - Fly.pos).Magnitude < F.Arrive
+	if Fly.mode == "back" and Fly.arrived then
+		Fly.mode = "home"
+		Flow.home()
+	end
+	return CF(Fly.pos) * Fly.rot
+end
+
+Glance.who, Glance.till, Glance.next, Glance.scan, Glance.seen = nil, 0, 0, 0, setmetatable({}, { __mode = "k" })
+
+function Glance.span(t)
+	return t[1] + math.random() * (t[2] - t[1])
+end
+
+function Glance.head(plr)
+	local r, c = Fly.root(plr)
+	if not r then return nil end
+	local h = c:FindFirstChild("Head")
+	return (h and h:IsA("BasePart")) and h.Position or (r.Position + V3(0, 1.5, 0)), r
+end
+
+function Glance.pick(pos, now, passing)
+	local C = CFG.Glance
+	local best, score = nil, math.huge
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p ~= LP then
+			local hp, r = Glance.head(p)
+			if hp then
+				local d = (hp - pos).Magnitude
+				local moving = r.AssemblyLinearVelocity.Magnitude > C.Pass
+				if d < C.Range and (not passing or (moving and now >= (Glance.seen[p] or 0))) then
+					local sc = d - (moving and 8 or 0)
+					if sc < score then best, score = p, sc end
+				end
+			end
+		end
+	end
+	return best
+end
+
+function Glance.step(now, pos)
+	local C = CFG.Glance
+	if not C.On or Fly.mode ~= "home" or Flow.busy or not pos then
+		Glance.who = nil
+		return nil
+	end
+	if now >= Glance.scan then
+		Glance.scan = now + 0.4
+		local p = Glance.pick(pos, now, true)
+		if p and p ~= Glance.who then
+			Glance.who, Glance.till = p, now + Glance.span(C.Hold)
+			Glance.seen[p] = now + C.Cool
+		elseif now >= Glance.next then
+			Glance.next = now + Glance.span(C.Every)
+			if not Glance.who then
+				local q = Glance.pick(pos, now, false)
+				if q then Glance.who, Glance.till = q, now + Glance.span(C.Hold) end
+			end
+		end
+	end
+	if Glance.who then
+		local hp = Glance.head(Glance.who)
+		if hp and now < Glance.till and (hp - pos).Magnitude < C.Range * 1.4 then return hp end
+		Glance.who = nil
+	end
+	return nil
+end
+
+Eye.color, Eye.partyT, Eye.angry = CFG.Eye.Base, 0, false
+
+function Eye.party(dur)
+	Eye.partyT = math.max(Eye.partyT, os.clock() + dur)
+end
+
+function Eye.set(c)
+	Eye.color = c
+	Ui.dot(c)
+	local lens = Head.deco.Lens
+	if not (Head.ready and lens) then return end
+	lens.Color = c
+	task.spawn(F3X.call, "SyncColor", { { Part = lens, Color = c, UnionColoring = false } })
+	if CFG.Eye.Light then
+		task.spawn(F3X.call, "SyncLighting", { { Part = lens, LightType = "PointLight", Color = c } })
+	end
+end
+
+function Eye.run()
+	local E = CFG.Eye
+	local blink = os.clock() + Glance.span(E.Every)
+	while not Power.dead do
+		local now = os.clock()
+		if not Head.ready then
+			task.wait(0.2)
+		elseif now < Eye.partyT then
+			Eye.set(Color3.fromHSV((now * 0.9) % 1, 0.85, 1))
+			task.wait(0.15)
+		elseif Eye.angry then
+			if Eye.color ~= E.Angry then Eye.set(E.Angry) end
+			task.wait(0.1)
+		elseif now >= blink then
+			for _ = 1, E.Count do
+				Eye.set(E.Blink)
+				task.wait(E.On)
+				Eye.set(E.Base)
+				task.wait(E.Off)
+			end
+			blink = os.clock() + Glance.span(E.Every)
+		else
+			if Eye.color ~= E.Base then Eye.set(E.Base) end
+			task.wait(0.1)
+		end
+	end
+end
+
+Lines.list, Lines.count, Lines.busy = {}, 0, false
+
+function Lines.parts(m)
+	if not (m and m:IsA("Model")) then return nil end
+	local h = m:FindFirstChild("Head") or m:WaitForChild("Head", 3)
+	local t = m:FindFirstChild("Torso") or m:WaitForChild("Torso", 3)
+	if not (h and t and h:IsA("BasePart") and t:IsA("BasePart")) then return nil end
+	pcall(function()
+		h.CanQuery = false
+		h.CanTouch = false
+		t.CanQuery = false
+		t.CanTouch = false
+		t.LocalTransparencyModifier = 1
+	end)
+	return { model = m, head = h, torso = t }
+end
+
+function Lines.hide(t)
+	local th = t:FindFirstChild("Head") or t:WaitForChild("Head", 3)
+	local jobs = { function() F3X.call("SetName", { t }, "") end }
+	if th then
+		if th:FindFirstChildOfClass("SpecialMesh") then
+			jobs[#jobs + 1] = function() F3X.call("SyncMesh", { { Part = th, Scale = CFG.Lines.Hide } }) end
+		else
+			jobs[#jobs + 1] = function() F3X.call("SyncMaterial", { { Part = th, Transparency = 1, Reflectance = 0 } }) end
+		end
+		local face = th:FindFirstChildOfClass("Decal")
+		if face then jobs[#jobs + 1] = function() F3X.call("Remove", { face }) end end
+	end
+	F3X.all(jobs)
+end
+
+function Lines.build()
+	local t, model = Head.tpl, Head.model
+	if Lines.busy or CFG.Lines.Max < 1 or not (t and t.Parent and model) then return end
+	Lines.busy = true
+	local list = {}
+	local first = Lines.parts(t)
+	if first then
+		list[1] = first
+		local need = CFG.Lines.Max - 1
+		if need > 0 then
+			local items = {}
+			for i = 1, need do items[i] = t end
+			for _, m in ipairs(F3X.clone(items, model)) do
+				local e = Lines.parts(m)
+				if e then list[#list + 1] = e end
+			end
+		end
+	end
+	Lines.busy = false
+	if Head.model ~= model or Power.dead then return end
+	Lines.list, Lines.count = list, #list
+	if #list > 0 then
+		Ui.log("sys", string.format(L("Text lines: %d"), #list))
+	else
+		Ui.log("warn", L("Lines failed — single-line mode"))
+	end
+end
+
+local UKR = { [0x456] = true, [0x457] = true, [0x454] = true, [0x491] = true, [0x406] = true, [0x407] = true, [0x404] = true, [0x490] = true }
+local RU_END = { "ями", "ами", "ого", "его", "ому", "ему", "ыми", "ими", "ешь", "ете", "ишь", "ите", "ала", "ила", "ой", "ей", "ий", "ый", "ая", "яя", "ое", "ее", "ые", "ие", "ом", "ем", "ам", "ям", "ах", "ях", "ть", "ла", "ли", "ло", "ы", "и", "а", "я", "у", "ю", "е", "о", "ь" }
+local LAT_END = { "ing", "ed", "es", "s", "ly", "en", "er", "e", "n" }
+
+Lng.uk = {}
+
+function Lng.fold(c)
+	local l = U.lower(c)
+	return FOLD[l] or l
+end
+
+function Lng.letter(cp)
+	return (cp >= 48 and cp <= 57) or (cp >= 97 and cp <= 122) or (cp >= 65 and cp <= 90)
+		or (cp >= 0xC0 and cp <= 0x24F and cp ~= 0xD7 and cp ~= 0xF7) or (cp >= 0x400 and cp <= 0x52F) or cp >= 0x2E80
+end
+
+function Lng.words(s)
+	local out, cur = {}, {}
+	for _, c in ipairs(U.chars(s)) do
+		if Lng.letter(U.code(c)) then
+			cur[#cur + 1] = Lng.fold(c)
+		elseif #cur > 0 then
+			out[#out + 1] = table.concat(cur)
+			cur = {}
+		end
+	end
+	if #cur > 0 then out[#out + 1] = table.concat(cur) end
+	return out
+end
+
+function Lng.letters(t)
+	local n = 0
+	for _, c in ipairs(U.chars(t)) do
+		local cp = U.code(c)
+		if Lng.letter(cp) and not (cp >= 48 and cp <= 57) then n = n + 1 end
+	end
+	return n
+end
+
+function Lng.cap(s)
+	local ch = U.chars(s)
+	if #ch == 0 then return s end
+	ch[1] = U.upper(ch[1])
+	return table.concat(ch)
+end
+
+function Lng.name(code)
+	for _, l in ipairs(LANGS) do
+		if l[1] == code then return (code == "auto") and L(l[2]) or l[2] end
+	end
+	return code or "?"
+end
+
+function Lng.prep()
+	for _, w in ipairs(UKW) do Lng.uk[table.concat(Lng.words(w))] = true end
+	for _, m in pairs(SNIFF) do
+		m.set, m.list = {}, U.chars(m.chars)
+		for _, w in ipairs(m.words) do m.set[w] = true end
+	end
+	Dict.prep()
+end
+
+function Lng.detect(text)
+	local cyr, lat, uk, low, kana, hangul, han = 0, 0, 0, {}, 0, 0, 0
+	for _, c in ipairs(U.chars(text)) do
+		local cp = U.code(c)
+		if cp >= 0x400 and cp <= 0x4FF then
+			cyr = cyr + 1
+			if UKR[cp] then uk = uk + 1 end
+		elseif (cp >= 65 and cp <= 90) or (cp >= 97 and cp <= 122) or (cp >= 0xC0 and cp <= 0x24F) then
+			lat = lat + 1
+		elseif cp >= 0x3040 and cp <= 0x30FF then
+			kana = kana + 1
+		elseif cp >= 0xAC00 and cp <= 0xD7AF then
+			hangul = hangul + 1
+		elseif cp >= 0x4E00 and cp <= 0x9FFF then
+			han = han + 1
+		end
+		low[#low + 1] = U.lower(c)
+	end
+	if kana > 0 then return "ja" end
+	if hangul > 0 then return "ko" end
+	if han > 0 then return "zh" end
+	if cyr == 0 and lat == 0 then return nil end
+	local words = Lng.words(text)
+	if cyr >= lat then
+		if uk > 0 then return "uk" end
+		for _, w in ipairs(words) do
+			if Lng.uk[w] then return "uk" end
+		end
+		return "ru"
+	end
+	local raw = table.concat(low)
+	local best, top = "en", 0.5
+	for code, m in pairs(SNIFF) do
+		local sc = (code == "en") and 0.5 or 0
+		for _, ch in ipairs(m.list) do
+			if string.find(raw, ch, 1, true) then sc = sc + 2 end
+		end
+		local map = Dict.maps[code]
+		for _, w in ipairs(words) do
+			if m.set[w] then
+				sc = sc + 1
+			elseif map and map[w] ~= nil then
+				sc = sc + 0.6
+			end
+		end
+		if sc > top then best, top = code, sc end
+	end
+	return best
+end
+
+Dict.maps, Dict.rev, Dict.stem, Dict.kstem = {}, {}, {}, {}
+Dict.idx = setmetatable({}, { __mode = "k" })
+
+function Dict.key(s)
+	return table.concat(Lng.words((string.gsub(s, "'", ""))), " ")
+end
+
+function Dict.root(w)
+	for _, e in ipairs(RU_END) do
+		if #w > #e + 3 and string.sub(w, -#e) == e then return string.sub(w, 1, -#e - 1) end
+	end
+	return w
+end
+
+function Dict.prep()
+	for lang, src in pairs(BOOK) do
+		local map, rev, stem, kst = {}, {}, {}, {}
+		for pair in string.gmatch(src, "[^;]+") do
+			local k, val = string.match(pair, "^(.-)=(.*)$")
+			if k then
+				local nk = Dict.key(k)
+				if nk ~= "" and map[nk] == nil then map[nk] = val end
+				if not string.find(nk, " ", 1, true) and kst[Dict.root(nk)] == nil then kst[Dict.root(nk)] = val end
+				if val ~= "" then
+					local nv = Dict.key(val)
+					if rev[nv] == nil then rev[nv] = k end
+					if not string.find(nv, " ", 1, true) and stem[Dict.root(nv)] == nil then stem[Dict.root(nv)] = k end
+				end
+			end
+		end
+		Dict.maps[lang], Dict.rev[lang], Dict.stem[lang], Dict.kstem[lang] = map, rev, stem, kst
+	end
+end
+
+function Dict.sim(a, b)
+	local n, m = #a, #b
+	if n == 0 or m == 0 then return 0 end
+	local r0, r1, r2 = {}, {}, {}
+	for j = 0, m do r1[j] = j end
+	for i = 1, n do
+		r2[0] = i
+		for j = 1, m do
+			local cost = (a[i] == b[j]) and 0 or 1
+			local v = math.min(r1[j] + 1, r2[j - 1] + 1, r1[j - 1] + cost)
+			if i > 1 and j > 1 and a[i] == b[j - 1] and a[i - 1] == b[j] and r0[j - 2] then v = math.min(v, r0[j - 2] + 1) end
+			r2[j] = v
+		end
+		r0, r1, r2 = r1, r2, r0
+	end
+	return 1 - r1[m] / math.max(n, m)
+end
+
+function Dict.near(w, map)
+	local by = Dict.idx[map]
+	if not by then
+		by = {}
+		for k in pairs(map) do
+			if not string.find(k, " ", 1, true) then
+				local ch = U.chars(k)
+				by[#ch] = by[#ch] or {}
+				table.insert(by[#ch], { k, ch })
+			end
+		end
+		Dict.idx[map] = by
+	end
+	local a = U.chars(w)
+	local n = #a
+	if n < 3 then return nil end
+	local best, bs = nil, 0
+	for m = math.max(2, n - 2), n + 2 do
+		for _, e in ipairs(by[m] or {}) do
+			local s = Dict.sim(a, e[2])
+			if s > bs then best, bs = e[1], s end
+		end
+	end
+	if best and bs >= CFG.Tr.Fuzzy and bs < 1 then return best, bs end
+	return nil
+end
+
+function Dict.find(k, map, stem, latin)
+	local v = map[k]
+	if v ~= nil then return v end
+	if stem then
+		v = stem[Dict.root(k)]
+		if v ~= nil then return v end
+	end
+	if latin then
+		for _, e in ipairs(LAT_END) do
+			if #k > #e + 2 and string.sub(k, -#e) == e then
+				v = map[string.sub(k, 1, -#e - 1)]
+				if v ~= nil then return v end
+			end
+		end
+	end
+	return nil
+end
+
+function Dict.run(words, map, stem, latin, fixes)
+	local out, hits, i = {}, 0, 1
+	while i <= #words do
+		local done = false
+		for n = 4, 1, -1 do
+			if i + n - 1 <= #words then
+				local k = table.concat(words, " ", i, i + n - 1)
+				local val
+				if n == 1 then val = Dict.find(k, map, stem, latin) else val = map[k] end
+				if val == nil and n == 1 and fixes and Set.typo and not tonumber(k) and not Tr.names()[k] then
+					local near, sc = Dict.near(k, map)
+					if near then
+						val = map[near]
+						fixes[#fixes + 1] = { k, near, sc }
+					end
+				end
+				if val ~= nil then
+					if val ~= "" then out[#out + 1] = val end
+					hits = hits + n
+					i = i + n
+					done = true
+					break
+				end
+			end
+		end
+		if not done then
+			out[#out + 1] = words[i]
+			i = i + 1
+		end
+	end
+	return out, hits
+end
+
+function Dict.chunks(text)
+	local out, buf = {}, {}
+	for _, c in ipairs(U.chars(text)) do
+		if STOPS[c] or PAUSES[c] or c == "\n" then
+			out[#out + 1] = { table.concat(buf), c }
+			buf = {}
+		else
+			buf[#buf + 1] = c
+		end
+	end
+	out[#out + 1] = { table.concat(buf), "" }
+	return out
+end
+
+function Dict.pass(text, map, stem, latin, fixes)
+	local parts, hits, total, cap = {}, 0, 0, false
+	for _, ch in ipairs(Dict.chunks(text)) do
+		local ws = Lng.words((string.gsub(ch[1], "'", "")))
+		total = total + #ws
+		local out, h = Dict.run(ws, map, stem, latin, fixes)
+		hits = hits + h
+		local s = table.concat(out, " ")
+		if cap and s ~= "" then s = Lng.cap(s) end
+		if s ~= "" then cap = false end
+		if STOPS[ch[2]] then cap = true end
+		if s ~= "" or ch[2] ~= "" then parts[#parts + 1] = s .. ch[2] end
+	end
+	local res = table.concat(parts, " ")
+	res = string.gsub(res, "%s+([%.,!%?;:…])", "%1")
+	res = string.gsub(res, "%s+", " ")
+	res = string.match(res, "^%s*(.-)%s*$") or res
+	return Lng.cap(res), hits, total
+end
+
+function Dict.translate(text, from, to)
+	if not text or from == to then return nil end
+	local fixes = {}
+	local lat = from ~= "ru" and from ~= "uk"
+	local res, hits, total
+	if to == "ru" and Dict.maps[from] then
+		res, hits, total = Dict.pass(text, Dict.maps[from], (from == "uk") and Dict.kstem.uk or nil, lat, fixes)
+	elseif from == "ru" and Dict.rev[to] then
+		res, hits, total = Dict.pass(text, Dict.rev[to], Dict.stem[to], false, fixes)
+	elseif Dict.maps[from] and Dict.rev[to] then
+		local mid
+		mid, hits, total = Dict.pass(text, Dict.maps[from], (from == "uk") and Dict.kstem.uk or nil, lat, fixes)
+		res = Dict.pass(mid, Dict.rev[to], Dict.stem[to], false, nil)
+	else
+		return nil
+	end
+	if total == 0 or hits == 0 then return nil, { hits = 0, total = total, fixes = fixes } end
+	return res, { hits = hits, total = total, fixes = fixes }
+end
+
+Tr.to, Tr.from, Tr.home, Tr.region, Tr.uiPick, Tr.nameSet, Tr.nameAt = "en", "auto", "en", nil, "auto", {}, 0
+
+function Tr.names()
+	local now = os.clock()
+	if now - Tr.nameAt > 5 then
+		Tr.nameAt = now
+		local t = {}
+		for _, p in ipairs(Players:GetPlayers()) do
+			for _, n in ipairs({ p.Name, p.DisplayName }) do
+				for _, w in ipairs(Lng.words(n)) do t[w] = true end
+			end
+		end
+		Tr.nameSet = t
+	end
+	return Tr.nameSet
+end
+
+function Tr.pick()
+	local region = nil
+	pcall(function() region = game:GetService("LocalizationService"):GetCountryRegionForPlayerAsync(LP) end)
+	Tr.region = region
+	local guess = region and REGION[string.upper(region)]
+	if not guess then
+		local ok, loc = pcall(function() return LP.LocaleId end)
+		local l = (ok and type(loc) == "string") and string.lower(string.sub(loc, 1, 2)) or "en"
+		guess = (BOOK[l] or l == "ru") and l or "en"
+	end
+	Tr.home = CFG.Tr.To or guess
+	Tr.to = Mem.to or Tr.home
+	Tr.from = Mem.from or "auto"
+	Tr.uiPick = Mem.ui or CFG.Tr.Gui or "auto"
+	Tr.uiApply()
+end
+
+function Tr.uiApply()
+	local want = (Tr.uiPick == "auto") and Tr.home or Tr.uiPick
+	UIL.lang = LOC[want] and want or "en"
+end
+
+function Tr.run(text, from, to)
+	text = U.clean(text or "")
+	to = to or Tr.to
+	if text == "" or Lng.letters(text) == 0 then return nil, "empty" end
+	local src = (from and from ~= "auto") and from or Lng.detect(text)
+	if not src then return nil, "empty" end
+	if src == to then return nil, "same", src end
+	local res, info = Dict.translate(text, src, to)
+	if not res then return nil, (Dict.maps[src] or src == "ru") and "nomatch" or "nodict", src end
+	return res, info, src
+end
+
+function Tr.note(info)
+	if type(info) ~= "table" then return "" end
+	local bits = {}
+	if info.total > 0 then bits[#bits + 1] = string.format("%d%%", math.floor(math.min(info.hits, info.total) / info.total * 100 + 0.5)) end
+	for i, f in ipairs(info.fixes or {}) do
+		if i > 3 then break end
+		bits[#bits + 1] = string.format("%s→%s %d%%", f[1], f[2], math.floor(f[3] * 100 + 0.5))
+	end
+	return table.concat(bits, " · ")
+end
+
+function Tr.line(tag, who, src, res, note, orig)
+	local head = "[" .. L(tag) .. (who and (" · " .. who) or "") .. "  " .. src .. "→" .. Tr.to
+	if note and note ~= "" then head = head .. "  " .. note end
+	return head .. "]  " .. res .. "   ‹ " .. orig
+end
+
+function Tr.feed(tag, text, who, from, strict)
+	local res, info, src = Tr.run(text, from)
+	if not res then return false, info, src end
+	if strict and info.hits * 3 < info.total then return false end
+	Ui.log("tr", Tr.line(tag, who, src, res, Tr.note(info), U.clean(text)))
+	return true, res, info, src
+end
+
+function Tr.go(text)
+	text = U.clean(text or "")
+	if text == "" or not Ui.outBox then return end
+	local res, info, src = Tr.run(text, Tr.from, Tr.to)
+	if res then
+		Ui.outBox.Text = res
+		Ui.infoL.Text = (src or "?") .. "→" .. Tr.to .. "  " .. Tr.note(info)
+	elseif info == "same" then
+		Ui.outBox.Text = text
+		Ui.infoL.Text = string.format(L("Already in %s"), Lng.name(src))
+	elseif info == "nodict" then
+		Ui.outBox.Text = text
+		Ui.infoL.Text = string.format(L("No dictionary for %s"), Lng.name(src))
+	else
+		Ui.outBox.Text = text
+		Ui.infoL.Text = L("No match")
+	end
+end
+
+function Tr.copy()
+	local box = Ui.outBox
+	if not box or box.Text == "" then return end
+	pcall(function()
+		box:CaptureFocus()
+		box.SelectionStart = 1
+		box.CursorPosition = U.len(box.Text) + 1
+	end)
+	Ui.infoL.Text = L("Selected — press Ctrl+C (phone: Copy)")
+end
+
+Chat.ok, Chat.kind = false, nil
+
+function Chat.unesc(s)
+	s = string.gsub(s, "<[^>]+>", "")
+	s = string.gsub(s, "&lt;", "<")
+	s = string.gsub(s, "&gt;", ">")
+	s = string.gsub(s, "&quot;", "\"")
+	s = string.gsub(s, "&apos;", "'")
+	s = string.gsub(s, "&amp;", "&")
+	return s
+end
+
+function Chat.check()
+	local kind = nil
+	pcall(function()
+		if TextChatService.ChatVersion == Enum.ChatVersion.TextChatService then kind = "new" end
+	end)
+	if not kind then
+		local ev = ReplicatedStorage:FindFirstChild("DefaultChatSystemChatEvents")
+		if ev and ev:FindFirstChild("OnMessageDoneFiltering") then kind = "old" end
+	end
+	local can = kind ~= nil
+	if kind then
+		pcall(function()
+			local ok, res = pcall(TextChatService.CanUserChatAsync, TextChatService, LP.UserId)
+			if ok and res == false then can = false end
+		end)
+	end
+	return can, kind
+end
+
+function Chat.got(name, plr, raw, exact)
+	if not Set.chat or not Chat.ok or plr == LP then return end
+	local text = U.clean(Chat.unesc(raw or ""))
+	if text == "" then return end
+	local who = plr and plr.DisplayName or name
+	local src = Lng.detect(text)
+	if not src or src == Tr.to then return end
+	exact = exact and U.clean(Chat.unesc(exact)) or ""
+	local mine = string.lower(string.sub(tostring(LP.LocaleId or ""), 1, 2))
+	if exact ~= "" and exact ~= text and mine == Tr.to then
+		Ui.log("tr", Tr.line("chat", who, src, exact, "✓ Roblox", text))
+		return
+	end
+	local done = Tr.feed("chat", text, who, src, false)
+	if not done and exact ~= "" and exact ~= text then
+		Ui.log("tr", Tr.line("chat", who, src, exact, "✓ Roblox → " .. mine, text))
+	end
+end
+
+function Chat.lock(on)
+	local sw = Ui.chatSw
+	if not sw then return end
+	sw.lock(on)
+	Ui.ink(Ui.chatI, on and G.Line or G.Dim)
+	Ui.chatL.TextColor3 = on and G.Line or G.Dim
+end
+
+function Chat.wire()
+	local ok, kind = Chat.check()
+	Chat.ok, Chat.kind = ok, kind
+	if not ok then
+		Set.chat = false
+		Chat.lock(true)
+		Ui.log("warn", L("Chat is unavailable here — chat translate is off"))
+		return
+	end
+	Chat.lock(false)
+	if kind == "new" then
+		Power.links[#Power.links + 1] = TextChatService.MessageReceived:Connect(function(m)
+			local src = m.TextSource
+			local plr = src and Players:GetPlayerByUserId(src.UserId) or nil
+			local tr = nil
+			pcall(function() tr = m.Translation end)
+			Chat.got(src and src.Name or nil, plr, m.Text, tr)
+		end)
+	else
+		local ev = ReplicatedStorage.DefaultChatSystemChatEvents.OnMessageDoneFiltering
+		Power.links[#Power.links + 1] = ev.OnClientEvent:Connect(function(data)
+			if type(data) ~= "table" then return end
+			local name = tostring(data.FromSpeaker or "?")
+			Chat.got(name, Players:FindFirstChild(name), tostring(data.Message or ""), nil)
+		end)
+	end
+end
+
+Scan.objs, Scan.last = setmetatable({}, { __mode = "k" }), setmetatable({}, { __mode = "k" })
+Scan.seen, Scan.seenN, Scan.tapT = {}, 0, {}
+
+function Scan.add(d)
+	if not (d:IsA("TextLabel") or d:IsA("TextButton") or d:IsA("TextBox")) then return end
+	if Ui.gui and d:IsDescendantOf(Ui.gui) then return end
+	local g = d:FindFirstAncestorWhichIsA("LayerCollector")
+	if g then Scan.objs[d] = g end
+end
+
+function Scan.part(g)
+	local ok, a = pcall(function() return g.Adornee end)
+	a = (ok and a) or g.Parent
+	if a and a:IsA("Attachment") then a = a.Parent end
+	if a and a:IsA("BasePart") then return a end
+	return nil
+end
+
+function Scan.shown(d, g)
+	if not g.Enabled then return false end
+	if g:IsA("ScreenGui") and g.Parent ~= PG then return false end
+	local o = d
+	while o and o ~= g do
+		if o:IsA("GuiObject") and not o.Visible then return false end
+		o = o.Parent
+	end
+	return o == g
+end
+
+function Scan.text(d)
+	local ok, raw = pcall(function() return d.ContentText end)
+	local t = ok and raw or ""
+	if t == "" and d:IsA("TextBox") then t = d.Text end
+	return U.clean(t)
+end
+
+function Scan.owner(d, g)
+	if g:IsA("ScreenGui") then return nil end
+	local tool = d:FindFirstAncestorWhichIsA("Tool")
+	local model = tool and tool.Parent or d:FindFirstAncestorWhichIsA("Model")
+	while model do
+		local p = Players:GetPlayerFromCharacter(model)
+		if p then return p.DisplayName end
+		model = model.Parent and model.Parent:FindFirstAncestorWhichIsA("Model")
+	end
+	return nil
+end
+
+function Scan.fresh(t)
+	local key = string.gsub(t, "%d+", "#")
+	if U.len(t) < CFG.Tr.Min or Lng.letters(t) < 3 or Scan.seen[key] then return false end
+	Scan.seenN = Scan.seenN + 1
+	if Scan.seenN > CFG.Tr.Seen then Scan.seen, Scan.seenN = {}, 1 end
+	Scan.seen[key] = true
+	return true
+end
+
+function Scan.tick()
+	local me = Fly.root(LP)
+	local budget = CFG.Tr.Per
+	for d, g in pairs(Scan.objs) do
+		if not (d.Parent and g.Parent) then
+			Scan.objs[d] = nil
+		elseif budget > 0 and not d:IsA("TextBox") and Scan.shown(d, g) then
+			local kind = g:IsA("ScreenGui") and "screen" or "sign"
+			local ok = true
+			if kind == "sign" then
+				local p = Scan.part(g)
+				ok = (p and me and (p.Position - me.Position).Magnitude <= CFG.Tr.Range) and true or false
+			end
+			if ok then
+				local t = Scan.text(d)
+				if t ~= Scan.last[d] then
+					Scan.last[d] = t
+					if Scan.fresh(t) and Tr.feed(kind, t, Scan.owner(d, g), nil, true) then budget = budget - 1 end
+				end
+			end
+		end
+	end
+end
+
+function Scan.mine(o)
+	return Ui.gui and o:IsDescendantOf(Ui.gui)
+end
+
+function Scan.pick2d(x, y)
+	local list = {}
+	pcall(function() list = PG:GetGuiObjectsAtPosition(x, y) end)
+	if list[1] and Scan.mine(list[1]) then return nil, nil, true end
+	for _, o in ipairs(list) do
+		if not Scan.mine(o) then
+			local t = Scan.text(o)
+			if Lng.letters(t) > 0 then return o, t end
+		end
+	end
+	local best, bt, bz = nil, nil, -math.huge
+	for d, g in pairs(Scan.objs) do
+		if d.Parent and (g:IsA("ScreenGui") or g:IsA("BillboardGui")) and Scan.shown(d, g) then
+			local p, s = d.AbsolutePosition, d.AbsoluteSize
+			if x >= p.X and x <= p.X + s.X and y >= p.Y and y <= p.Y + s.Y then
+				local t = Scan.text(d)
+				if Lng.letters(t) > 0 then
+					local z = (g:IsA("ScreenGui") and g.DisplayOrder or -1) * 10000 + d.ZIndex
+					if z > bz then best, bt, bz = d, t, z end
+				end
+			end
+		end
+	end
+	return best, bt
+end
+
+function Scan.onFace(d, g, part, hit)
+	local face = g.Face
+	local n = part.CFrame:VectorToObjectSpace(hit.Normal)
+	if n:Dot(Vector3.FromNormalId(face)) < 0.9 then return false end
+	local p = part.CFrame:PointToObjectSpace(hit.Position)
+	local s = part.Size
+	local u, v
+	if face == Enum.NormalId.Front then
+		u = (s.X / 2 - p.X) / s.X
+	elseif face == Enum.NormalId.Back then
+		u = (p.X + s.X / 2) / s.X
+	elseif face == Enum.NormalId.Right then
+		u = (s.Z / 2 - p.Z) / s.Z
+	elseif face == Enum.NormalId.Left then
+		u = (p.Z + s.Z / 2) / s.Z
+	else
+		return false
+	end
+	v = (s.Y / 2 - p.Y) / s.Y
+	local c = g.AbsoluteSize
+	local cx, cy = u * c.X, v * c.Y
+	local a, z = d.AbsolutePosition, d.AbsoluteSize
+	return cx >= a.X and cx <= a.X + z.X and cy >= a.Y and cy <= a.Y + z.Y
+end
+
+function Scan.pick3d(x, y)
+	local cam = workspace.CurrentCamera
+	if not cam then return nil end
+	local ray = cam:ScreenPointToRay(x, y)
+	local skip = {}
+	if LP.Character then skip[#skip + 1] = LP.Character end
+	if Head.model then skip[#skip + 1] = Head.model end
+	for _ = 1, 5 do
+		local rp = RaycastParams.new()
+		rp.FilterType = Enum.RaycastFilterType.Exclude
+		rp.FilterDescendantsInstances = skip
+		local hit = workspace:Raycast(ray.Origin, ray.Direction * 800, rp)
+		if not hit then return nil end
+		local part = hit.Instance
+		local best, bt, bs = nil, nil, -1
+		for d, g in pairs(Scan.objs) do
+			if g:IsA("SurfaceGui") and d.Parent and Scan.part(g) == part and Scan.shown(d, g) then
+				local t = Scan.text(d)
+				if Lng.letters(t) > 0 then
+					local sc = (Scan.onFace(d, g, part, hit) and 100000 or 0) + U.len(t)
+					if sc > bs then best, bt, bs = d, t, sc end
+				end
+			end
+		end
+		if best then return best, bt, part end
+		if part.Transparency < 0.9 then return nil end
+		skip[#skip + 1] = part
+	end
+	return nil
+end
+
+function Scan.flash(d, part)
+	if not Ui.gui then return end
+	if part then
+		local box = make("SelectionBox", { Adornee = part, Color3 = G.Tr, LineThickness = 0.04, SurfaceTransparency = 1 }, Ui.gui)
+		task.delay(0.7, function() box:Destroy() end)
+		return
+	end
+	local p, s = d.AbsolutePosition, d.AbsoluteSize
+	local f = make("Frame", {
+		Position = UDim2.fromOffset(p.X - 2, p.Y - 2), Size = UDim2.fromOffset(s.X + 4, s.Y + 4),
+		BackgroundTransparency = 1, ZIndex = 50,
+	}, Ui.gui)
+	local st = make("UIStroke", { Color = G.Tr, Thickness = 2 }, f)
+	TweenService:Create(st, TweenInfo.new(0.7), { Transparency = 1 }):Play()
+	task.delay(0.7, function() f:Destroy() end)
+end
+
+function Scan.tapAt(x, y)
+	local d, t, mine = Scan.pick2d(x, y)
+	if mine then return end
+	local part = nil
+	if not d then d, t, part = Scan.pick3d(x, y) end
+	if not d or not t then return end
+	local now = os.clock()
+	if Scan.tapT[t] and now - Scan.tapT[t] < 2.5 then return end
+	Scan.tapT[t] = now
+	Scan.flash(d, part)
+	if Ui.inBox then Ui.inBox.Text = t end
+	Tr.go(t)
+	local res, info, src = Tr.run(t, nil)
+	if res then
+		Ui.log("tr", Tr.line("tap", nil, src, res, Tr.note(info), t))
+	elseif info == "nodict" then
+		Ui.log("tr", "[" .. L("tap") .. "  " .. tostring(src) .. "] " .. string.format(L("No dictionary for %s"), Lng.name(src)) .. "   ‹ " .. t)
+	elseif info == "nomatch" then
+		Ui.log("tr", "[" .. L("tap") .. "  " .. tostring(src) .. "→" .. Tr.to .. "] " .. L("No match") .. "   ‹ " .. t)
+	end
+end
+
+function Scan.inside(x, y)
+	local m = Ui.main
+	if not m then return false end
+	local p, s = m.AbsolutePosition, m.AbsoluteSize
+	return x >= p.X and x <= p.X + s.X and y >= p.Y and y <= p.Y + s.Y
+end
+
+function Scan.wire()
+	task.spawn(function()
+		for _, root in ipairs({ PG, workspace }) do
+			for i, d in ipairs(root:GetDescendants()) do
+				Scan.add(d)
+				if i % 2500 == 0 then task.wait() end
+			end
+		end
+	end)
+	Power.links[#Power.links + 1] = workspace.DescendantAdded:Connect(Scan.add)
+	Power.links[#Power.links + 1] = PG.DescendantAdded:Connect(Scan.add)
+	Power.links[#Power.links + 1] = UIS.InputBegan:Connect(function(input)
+		if not Set.tap then return end
+		local k = input.UserInputType
+		if k ~= Enum.UserInputType.MouseButton1 and k ~= Enum.UserInputType.Touch then return end
+		local x, y = input.Position.X, input.Position.Y
+		if Scan.inside(x, y) then return end
+		task.spawn(function() pcall(Scan.tapAt, x, y) end)
+	end)
+end
+
+function Scan.run()
+	while not Power.dead do
+		if Set.detect then pcall(Scan.tick) end
+		task.wait(CFG.Tr.Every)
+	end
+end
+
+Laser.on, Laser.cf, Laser.size, Laser.goal = false, nil, nil, nil
+
+function Laser.fire(goal, dur)
+	local beam, lens = Head.deco.Beam, Head.deco.Lens
+	if not (beam and lens) then return end
+	Laser.goal = goal
+	local a = lens.Position
+	local b = goal()
+	local d = math.max((b - a).Magnitude, 0.5)
+	Laser.size = V3(CFG.Guard.Width, CFG.Guard.Width, d)
+	Laser.cf = CFrame.lookAt((a + b) / 2, b)
+	Laser.on = true
+	beam.Size = Laser.size
+	beam.Transparency = 0.1
+	F3X.all({
+		function() F3X.call("SyncResize", { { Part = beam, Size = Laser.size, CFrame = Laser.cf } }) end,
+		function() F3X.call("SyncMaterial", { { Part = beam, Transparency = 0.1, Material = Enum.Material.Neon } }) end,
+	})
+	task.wait(dur)
+	Laser.on = false
+	beam.Transparency = 1
+	F3X.all({
+		function() F3X.call("SyncMaterial", { { Part = beam, Transparency = 1 } }) end,
+		function() F3X.call("SyncResize", { { Part = beam, Size = V3(0.05, 0.05, 0.05), CFrame = Head.head.CFrame } }) end,
+	})
+	beam.Size = V3(0.05, 0.05, 0.05)
+end
+
+function Laser.melt(plr)
+	local char = plr:IsA("Player") and plr.Character or plr
+	if not char then return end
+	local parts, junk = {}, {}
+	for _, d in ipairs(char:GetDescendants()) do
+		if d:IsA("BasePart") then
+			parts[#parts + 1] = d
+		elseif d:IsA("Decal") or d:IsA("Texture") or d:IsA("Clothing") or d:IsA("ShirtGraphic") then
+			junk[#junk + 1] = d
+		end
+	end
+	if #parts == 0 then return end
+	local G_ = CFG.Guard
+	local anc, col, mat = {}, {}, {}
+	for i, p in ipairs(parts) do
+		anc[i] = { Part = p, Anchored = true }
+		col[i] = { Part = p, Color = G_.Red, UnionColoring = false }
+		mat[i] = { Part = p, Material = Enum.Material.Neon, Reflectance = 0 }
+		pcall(function()
+			p.Anchored = true
+			p.Color = G_.Red
+			p.Material = Enum.Material.Neon
+		end)
+	end
+	for _, j in ipairs(junk) do pcall(function() if j:IsA("Decal") or j:IsA("Texture") then j.Transparency = 1 end end) end
+	F3X.all({
+		function() F3X.call("SyncAnchor", anc) end,
+		function() F3X.call("SyncColor", col) end,
+		function() F3X.call("SyncMaterial", mat) end,
+		function() if #junk > 0 then F3X.call("Remove", junk) end end,
+	})
+	if plr:IsA("Player") and G_.Kill ~= "" then task.spawn(Cmd.fire, string.format(G_.Kill, plr.Name)) end
+	local root = char:FindFirstChild("HumanoidRootPart") or parts[1]
+	local center = root.Position
+	local plan = {}
+	for i, p in ipairs(parts) do
+		local off = p.Position - center
+		local dir = V3(off.X, 0, off.Z)
+		if dir.Magnitude < 0.2 then dir = V3(math.random() - 0.5, 0, math.random() - 0.5) end
+		dir = dir.Unit * (1 + math.random() * 2.5) + V3(0, -(G_.Drop + math.random() * 2.5), 0)
+		local spin = CFrame.Angles((math.random() - 0.5) * 4, (math.random() - 0.5) * 4, (math.random() - 0.5) * 4)
+		plan[i] = { p = p, pos = p.Position, rot = p.CFrame.Rotation, spin = spin, size = p.Size, dir = dir }
+	end
+	local t0 = os.clock()
+	while true do
+		local t = math.min((os.clock() - t0) / G_.Melt, 1)
+		local e = 1 - (1 - t) * (1 - t)
+		local rs, ms = {}, {}
+		for i, q in ipairs(plan) do
+			local cf = CF(q.pos + q.dir * e) * q.rot:Lerp(q.rot * q.spin, e)
+			local sz = q.size * math.max(1 - e, 0.04)
+			rs[i] = { Part = q.p, Size = sz, CFrame = cf }
+			ms[i] = { Part = q.p, Transparency = e }
+			pcall(function()
+				q.p.CFrame = cf
+				q.p.Size = sz
+				q.p.LocalTransparencyModifier = e
+			end)
+		end
+		task.spawn(F3X.call, "SyncResize", rs)
+		task.spawn(F3X.call, "SyncMaterial", ms)
+		if t >= 1 then break end
+		task.wait(1 / 12)
+	end
+	F3X.call("Remove", parts)
+end
+
+Guard.hist, Guard.next, Guard.eval, Guard.grace = {}, 0, 0, {}
+
+function Guard.lang(plr)
+	if not plr:IsA("Player") then return CFG.Guard.Say[Tr.to] and Tr.to or "en" end
+	local ok, loc = pcall(function() return plr.LocaleId end)
+	local l = (ok and type(loc) == "string") and string.sub(loc, 1, 2) or "en"
+	return CFG.Guard.Say[l] and l or "en"
+end
+
+function Guard.say(lang, key, vals)
+	local t = (CFG.Guard.Say[lang] or CFG.Guard.Say.en)[key] or ""
+	return (string.gsub(t, "{(%w+)}", function(k) return vals[k] or "" end))
+end
+
+function Guard.subjects(me)
+	local G_ = CFG.Guard
+	local list = {}
+	local function take(who, char)
+		local hip = char and (char:FindFirstChild("LowerTorso") or char:FindFirstChild("Torso") or char:FindFirstChild("HumanoidRootPart"))
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		if hip and hip:IsA("BasePart") and hum and hum.Health > 0 and (hip.Position - me.Position).Magnitude < G_.Range then
+			list[#list + 1] = { who = who, hip = hip, key = who:IsA("Player") and who.UserId or who.Name }
+		end
+	end
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p ~= LP and not G_.Safe[p.UserId] then take(p, p.Character) end
+	end
+	if G_.Bots then
+		for _, m in ipairs(workspace:GetChildren()) do
+			if m:IsA("Model") and m ~= LP.Character and m:FindFirstChildOfClass("Humanoid") and not Players:GetPlayerFromCharacter(m) then take(m, m) end
+		end
+	end
+	return list
+end
+
+function Guard.swings(s, idx, amp)
+	local n, dir, ext = 0, 0, s[1][idx]
+	for i = 2, #s do
+		local v = s[i][idx]
+		if dir >= 0 and v <= ext - amp then
+			if dir > 0 then n = n + 1 end
+			dir, ext = -1, v
+		elseif dir <= 0 and v >= ext + amp then
+			if dir < 0 then n = n + 1 end
+			dir, ext = 1, v
+		elseif (dir > 0 and v > ext) or (dir < 0 and v < ext) then
+			ext = v
+		end
+	end
+	return n
+end
+
+function Guard.judge(h, A, B)
+	local G_ = CFG.Guard
+	local s = h.s
+	local last = s[#s]
+	local flatAB = V3(last[5].X - last[4].X, 0, last[5].Z - last[4].Z)
+	local dist = flatAB.Magnitude
+	local u = dist > 0.05 and flatAB.Unit or V3(0, 0, 1)
+	local la = flat(A.hip.CFrame.LookVector)
+	local lb = flat(B.hip.CFrame.LookVector)
+	local behindA = la:Dot(u) > G_.Behind and lb:Dot(u) > G_.Behind
+	local behindB = lb:Dot(-u) > G_.Behind and la:Dot(-u) > G_.Behind
+	local stacked = dist < G_.Stack and math.abs(last[3]) > 0.8
+	local sw = math.max(Guard.swings(s, 2, G_.Amp), stacked and Guard.swings(s, 3, G_.Amp) or 0)
+	if sw < G_.Swings or not (behindA or behindB or stacked) then return nil end
+	local ea, eb = 0, 0
+	for i = 2, #s do
+		ea = ea + (s[i][4] - s[i - 1][4]).Magnitude
+		eb = eb + (s[i][5] - s[i - 1][5]).Magnitude
+	end
+	if behindA and not behindB then return A, B end
+	if behindB and not behindA then return B, A end
+	if stacked then
+		if last[3] > 0 then return B, A end
+		return A, B
+	end
+	if ea >= eb then return A, B end
+	return B, A
+end
+
+function Guard.scan(now)
+	local G_ = CFG.Guard
+	local me = Fly.root(LP)
+	if not me then return end
+	local list = Guard.subjects(me)
+	local alive = {}
+	local judge = now >= Guard.eval
+	if judge then Guard.eval = now + G_.Judge end
+	for i = 1, #list do
+		for j = i + 1, #list do
+			local A, B = list[i], list[j]
+			local pa, pb = A.hip.Position, B.hip.Position
+			local d = V3(pb.X - pa.X, 0, pb.Z - pa.Z).Magnitude
+			local dy = pb.Y - pa.Y
+			if d < G_.Close and math.abs(dy) < 3.5 then
+				local key = tostring(A.key) .. ":" .. tostring(B.key)
+				alive[key] = true
+				local h = Guard.hist[key]
+				if not h then
+					h = { s = {}, hits = 0, cool = 0 }
+					Guard.hist[key] = h
+				end
+				h.s[#h.s + 1] = { now, d, dy, pa, pb }
+				while #h.s > 0 and now - h.s[1][1] > G_.Window do table.remove(h.s, 1) end
+				if judge and now >= h.cool and #h.s >= (G_.Window / G_.Rate) * 0.7 then
+					local doer, other = Guard.judge(h, A, B)
+					if doer then
+						h.hits = h.hits + 1
+						if h.hits >= G_.Hits then
+							h.hits, h.cool, h.s = 0, now + G_.Cool, {}
+							Guard.catch(doer.who, other.who)
+						end
+					else
+						h.hits = math.max(h.hits - 1, 0)
+					end
+				end
+			end
+		end
+	end
+	for k in pairs(Guard.hist) do
+		if not alive[k] then Guard.hist[k] = nil end
+	end
+end
+
+function Guard.catch(who, other)
+	local key = who:IsA("Player") and who.UserId or who.Name
+	local now = os.clock()
+	if now < (Guard.grace[key] or 0) then return end
+	Guard.grace[key] = now + CFG.Guard.Grace
+	local n = (Mem.strikes[key] or 0) + 1
+	Mem.strikes[key] = n
+	local name = who:IsA("Player") and who.DisplayName or who.Name
+	Ui.log("warn", string.format(L("Guard: %s is acting inappropriately (strike %d)"), name, n))
+	for _, j in ipairs(Flow.queue) do
+		if j.guard and j.plr == who then return end
+	end
+	local cur = Flow.cur
+	if cur and not cur.guard then
+		Flow.abort = true
+		Talk.cancel = true
+		Voice.stop()
+	end
+	table.insert(Flow.queue, 1, { guard = true, plr = who, strike = n })
+end
+
+function Guard.serve(job)
+	local G_ = CFG.Guard
+	local pre = G_.Head
+	local who = job.plr
+	if not (who and who.Parent and Fly.root(who)) then return end
+	local lang = Guard.lang(who)
+	local old = Set.speed
+	Set.speed = G_.Speed
+	Eye.angry = true
+	Fly.go(who)
+	Ui.away(true)
+	Flow.wait(function() return Fly.arrived end, 4)
+	Set.speed = old
+	if Flow.abort then
+		Eye.angry = false
+		return
+	end
+	local vals = { name = who:IsA("Player") and who.DisplayName or who.Name }
+	if job.strike <= 1 then
+		Act.play("shake")
+		Talk.say(pre, Guard.say(lang, "warn", vals))
+		Ui.log("guard", string.format(L("Guard: warned %s"), vals.name))
+		local key = who:IsA("Player") and who.UserId or who.Name
+		Guard.grace[key] = math.max(Guard.grace[key] or 0, os.clock() + G_.After)
+	else
+		Act.play("shake")
+		Talk.flash(pre, Guard.say(lang, "zap", vals))
+		Flow.wait(function() return false end, 0.6)
+		local char = who:IsA("Player") and who.Character or who
+		local hip = char and (char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso") or char:FindFirstChild("HumanoidRootPart"))
+		if hip then
+			local goal = function() return hip.Position end
+			task.spawn(Laser.fire, goal, G_.Beam)
+			task.wait(0.15)
+			Laser.melt(who)
+			Ui.log("guard", string.format(L("Guard: zapped %s"), vals.name))
+		end
+	end
+	Eye.angry = false
+	Flow.wait(function() return false end, 0.8)
+	Fly.back()
+end
+
+function Guard.run()
+	while not Power.dead do
+		if Set.guard and Head.ready then pcall(Guard.scan, os.clock()) end
+		task.wait(CFG.Guard.Rate)
+	end
+end
+
+Flow.queue, Flow.abort, Flow.busy, Flow.until_, Flow.said, Flow.checked, Flow.dirty = {}, false, false, 0, 0, 0, false
+Flow.cur, Flow.hold = nil, false
+
+function Flow.prefix(kind, name)
+	local F = CFG.Format
+	return string.format(F.Head, kind, name) .. F.Gap .. F.Mark
+end
+
+function Flow.send(text)
+	text = U.clean(text)
+	if text == "" then return end
+	if not Head.ready then
+		Ui.log("warn", L("Head isn't ready yet"))
+		return
+	end
+	if #Flow.queue >= 6 then
+		Ui.log("warn", L("Queue is full"))
+		return
+	end
+	local target = Set.target
+	if target and target.Parent ~= Players then
+		target = nil
+		Set.target = nil
+		Ui.whoText()
+	end
+	if target then
+		local a, b = Fly.root(target), Fly.root(LP)
+		if a and b and (a.Position - b.Position).Magnitude > CFG.Clone.Far then
+			Ui.log("warn", string.format(L("%s is too far"), target.DisplayName))
+			return
+		end
+	end
+	local msg = { body = text, kind = U.kind(text), target = target, name = LP.DisplayName }
+	Flow.queue[#Flow.queue + 1] = msg
+	Ui.input.Text = ""
+	Ui.log("msg", "→ " .. (target and target.DisplayName or L("Me")) .. "   " .. Flow.prefix(msg.kind, msg.name) .. text)
+	if target then Ui.away(true) end
+end
+
+function Flow.recall()
+	Flow.queue = {}
+	Flow.abort = true
+	Talk.cancel = true
+	Flow.dirty = true
+	Flow.hold = false
+	Eye.angry = false
+	Voice.stop()
+	Fly.back()
+	Ui.away(false)
+end
+
+function Flow.lost()
+	if Fly.mode ~= "go" and Fly.mode ~= "stay" then return end
+	Ui.log("warn", L("Target lost — coming back"))
+	Flow.recall()
+end
+
+function Flow.home()
+	Ui.away(false)
+	Act.play("hop")
+	if not Flow.busy then
+		Flow.dirty = false
+		Talk.show(CFG.Credits)
+	end
+end
+
+function Flow.wait(cond, limit)
+	local stop = os.clock() + limit
+	while not cond() do
+		if Flow.abort or Power.dead then return false end
+		if os.clock() > stop then return true end
+		task.wait(0.05)
+	end
+	return not Flow.abort
+end
+
+function Flow.deliver(msg)
+	local prefix = Flow.prefix(msg.kind, msg.name)
+	local away = msg.target ~= nil and Fly.root(msg.target) ~= nil
+	if away then
+		Fly.go(msg.target)
+		Ui.away(true)
+		Talk.typing(prefix)
+		if not Flow.wait(function() return Fly.arrived end, CFG.Fly.Reach) then return end
+	elseif Fly.mode ~= "home" then
+		Fly.back()
+		Talk.typing(prefix)
+		if not Flow.wait(function() return Fly.mode == "home" end, CFG.Fly.Reach) then return end
+	end
+	if Flow.abort or not Head.ready then return end
+	if away then Act.play("bow") end
+	Talk.say(prefix, msg.body)
+	Flow.said = os.clock()
+	if msg.kind == "Q" and not Flow.abort then Act.play("tilt") end
+	if away and not Flow.abort and (Fly.mode == "go" or Fly.mode == "stay") then
+		Fly.mode = "stay"
+		Flow.hold = false
+		Flow.until_ = os.clock() + (Set.read and CFG.Fly.Hover or CFG.Fly.Stay)
+	end
+end
+
+function Flow.rebuild()
+	if Head.building or Power.dead then return end
+	Ui.log("warn", L("Head lost — rebuilding"))
+	Flow.queue = {}
+	Talk.cancel = true
+	Voice.stop()
+	Head.wipe()
+	Ui.setReady(false)
+	Ui.away(false)
+	Head.boot()
+end
+
+function Flow.idle()
+	local now = os.clock()
+	if Fly.mode == "stay" and (Set.auto or Flow.hold) and now >= Flow.until_ and #Flow.queue == 0 then
+		Flow.recall()
+	end
+	if Fly.mode == "home" and not Flow.busy then
+		local keep = Set.read and CFG.Read.After or CFG.Talk.Keep
+		if Flow.dirty or (Talk.base ~= CFG.Credits and now - Flow.said > keep) then
+			Flow.dirty = false
+			Talk.show(CFG.Credits)
+		end
+	end
+	if Head.ready and not Head.building and now - Flow.checked > CFG.Clone.Check then
+		Flow.checked = now
+		if not Head.alive() then task.spawn(Flow.rebuild) end
+	end
+end
+
+function Flow.run()
+	while not Power.dead do
+		local job = table.remove(Flow.queue, 1)
+		if job and Head.ready then
+			Flow.busy = true
+			Flow.cur = job
+			Flow.abort = false
+			Talk.cancel = false
+			local fn = Flow.deliver
+			if job.guard then fn = Guard.serve end
+			local ok, err = pcall(fn, job)
+			if not ok then Ui.log("warn", string.format(L("Error: %s"), tostring(err))) end
+			Flow.cur = nil
+			Flow.busy = false
+			Eye.angry = false
+		else
+			Flow.idle()
+			task.wait(0.05)
+		end
+	end
+end
+
+function Power.stop()
+	if Power.dead then return end
+	Power.dead = true
+	Flow.queue = {}
+	Talk.cancel = true
+	for _, c in ipairs(Power.links) do pcall(function() c:Disconnect() end) end
+	Power.links = {}
+	Voice.stop()
+	pcall(Boom.release)
+	pcall(Head.wipe)
+	if Ui.gui then Ui.gui:Destroy() end
+end
+
+Tr.pick()
+Lng.prep()
+Ui.build()
+pcall(function() script.Parent = Ui.gui end)
+Ui.log("sys", CFG.Credits)
+Ui.log("sys", string.format(L("Region %s → %s"), tostring(Tr.region or "?"), Lng.name(Tr.to)))
+Ui.log("sys", L("Loading head…"))
+Scan.wire()
+task.spawn(Chat.wire)
+
+Power.links[#Power.links + 1] = RunService.RenderStepped:Connect(function(dt)
+	if Power.dead then return end
+	local now = os.clock()
+	Talk.step(now, dt)
+	local cf = Fly.step(dt)
+	if Head.ready and cf then
+		local list, n, np = Head.layout(cf * Act.pose(now) * Talk.nod, Talk.d)
+		for i = 1, n do
+			local e = list[i]
+			e[1].CFrame = e[2]
+		end
+		Net.push(list, n, np, now)
+	end
+end)
+
+Power.links[#Power.links + 1] = Players.PlayerRemoving:Connect(function(p)
+	if Set.target == p then
+		Set.target = nil
+		Ui.whoText()
+	end
+	if Fly.target == p then Flow.lost() end
+end)
+
+task.spawn(Net.names)
+task.spawn(Eye.run)
+task.spawn(Flow.run)
+task.spawn(Guard.run)
+task.spawn(Scan.run)
+task.spawn(function()
+	while not Power.dead and Ui.gui and Ui.gui.Parent do
+		Ui.gui:SetAttribute("Beat", os.clock())
+		task.wait(1)
+	end
+end)
+task.spawn(function()
+	while not Fly.root(LP) and not Power.dead do task.wait(0.25) end
+	local stop = os.clock() + CFG.Cmd.Wait
+	repeat
+		Cmd.wire()
+		task.wait(0.25)
+	until Cmd.old or Cmd.new or os.clock() > stop or Power.dead
+	task.wait(CFG.Clone.Delay)
+	if not Power.dead then Head.boot() end
+end)
