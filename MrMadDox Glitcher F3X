@@ -1,0 +1,2942 @@
+--original by MrMaddox32
+--F3X By nyxes_VD/nyxes_hax
+local MGSHADOW = "rbxassetid://4904532191"
+local MGVUVU = "rbxassetid://11948210713"
+local MGTORSO = "rbxassetid://12800536037"
+local MGLIMB = "rbxassetid://5062992824"
+local MGSIZE = {
+	head = Vector3.new(2, 1, 1),
+	torso = Vector3.new(2, 2, 1),
+	larm = Vector3.new(1, 2, 1),
+	rarm = Vector3.new(1, 2, 1),
+	lleg = Vector3.new(1, 2, 1),
+	rleg = Vector3.new(1, 2, 1),
+}
+local MGTHEME = { 7023635858, 5410086218, 1837678419, 5409360995, 9043887091, 6828176320, 6889574376, 1846368080 }
+local MGTAUNT = 1837573177
+local MGSWAP1 = "rbxassetid://847061203"
+local MGSWAP2 = "rbxassetid://3199238931"
+local MGSWAP3 = "rbxassetid://763717897"
+local MGGRIP = CFrame.new(0, -1, 0)
+local MGHAMMERREST = math.rad(5)
+local MGHAMMERFIT = CFrame.new(0.00245, -0.82182, -0.00222,
+	0.16185, -0.00106, 0.98681,
+	-0.00011, -1.00000, -0.00106,
+	0.98682, 0.00006, -0.16185)
+local MGWAVE = "rbxassetid://20329976"
+local MGFLAKE = "rbxassetid://2585301027"
+local MGWAVEBASE = Vector3.new(1.86637, 1.42067, 2.154985)
+local MGFLAKEBASE = Vector3.new(4.263088, 0.0224018, 4.925779)
+
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local CollectionService = game:GetService("CollectionService")
+local Debris = game:GetService("Debris")
+
+local LP = Players.LocalPlayer
+
+local CFG = {
+	Mark = "MG_" .. tostring(LP.UserId),
+	Rate = 1 / 40,
+	Boot = 90,
+	Nudge = 8,
+	Wait = 10,
+	Cap = 600,
+	Batch = 100,
+	Drop = 500,
+	Keys = {
+		Next = Enum.KeyCode.M,
+		Prev = Enum.KeyCode.N,
+		Swap = Enum.KeyCode.P,
+		Fly = Enum.KeyCode.F,
+		Taunt = Enum.KeyCode.T,
+		Hit = Enum.KeyCode.Z,
+		Insta = Enum.KeyCode.K,
+		Off = Enum.KeyCode.L,
+	},
+	Cmd = { R6 = ";r6 me", BTools = ";btools me", Gear = ";gear me 212641536", Gap = 0.1,
+		Kill = ";kill %s", Hurt = ";damage %s %d" },
+	Hurt = { On = true, Gap = 0.3 },
+	Tool = { Name = "MG" },
+	Sound = { On = true, Gap = 0.5, Off = 0, Far = 250, Near = 12 },
+	Fly = { Speed = 50 },
+	Body = { Hats = true, HatMax = 12, Gap = 0, Shirt = { on = true, size = Vector3.new(1.9, 1.9, 0.08), offset = CFrame.new(0, 0, -0.56) } },
+}
+
+local VIEWKEY = "MG_View_" .. tostring(math.random(1, 1000000000))
+
+local PI = math.pi
+local HALF = PI / 2
+local LIMBS = { "Head", "Torso", "Left Arm", "Right Arm", "Left Leg", "Right Leg" }
+local BONES = { "head", "torso", "larm", "rarm", "lleg", "rleg" }
+local BONEOF = { Head = "head", Torso = "torso", ["Left Arm"] = "larm",
+	["Right Arm"] = "rarm", ["Left Leg"] = "lleg", ["Right Leg"] = "rleg" }
+
+local DJ = {
+	Neck = CFrame.new(0, 1, 0) * CFrame.Angles(-HALF, 0, PI),
+	Root = CFrame.Angles(-HALF, 0, PI),
+	RS = CFrame.new(-0.5, 0, 0) * CFrame.Angles(0, HALF, 0),
+	LS = CFrame.new(0.5, 0, 0) * CFrame.Angles(0, -HALF, 0),
+}
+
+local C1 = {
+	Root = CFrame.Angles(-HALF, 0, PI),
+	Neck = CFrame.new(0, -0.5, 0) * CFrame.Angles(-HALF, 0, PI),
+	RS = CFrame.new(-0.5, 0.5, 0) * CFrame.Angles(0, HALF, 0),
+	LS = CFrame.new(0.5, 0.5, 0) * CFrame.Angles(0, -HALF, 0),
+	RH = CFrame.new(0.5, 1, 0) * CFrame.Angles(0, HALF, 0),
+	LH = CFrame.new(-0.5, 1, 0) * CFrame.Angles(0, -HALF, 0),
+}
+
+local SMOOTH = {
+	Top = Enum.SurfaceType.Smooth, Bottom = Enum.SurfaceType.Smooth,
+	Front = Enum.SurfaceType.Smooth, Back = Enum.SurfaceType.Smooth,
+	Left = Enum.SurfaceType.Smooth, Right = Enum.SurfaceType.Smooth,
+}
+
+local function rad(n)
+	return math.rad(n)
+end
+
+local function V(x, y, z) return Vector3.new(x, y, z) end
+local function C(r, g, b) return Color3.new(r, g, b) end
+local function Q(x, y, z, a1, a2, a3, b1, b2, b3, c1, c2, c3)
+	return CFrame.new(x, y, z, a1, a2, a3, b1, b2, b3, c1, c2, c3)
+end
+
+local MAT = {
+	Plastic = Enum.Material.Plastic,
+	SmoothPlastic = Enum.Material.SmoothPlastic,
+	Neon = Enum.Material.Neon,
+	Marble = Enum.Material.Marble,
+	Glass = Enum.Material.Glass,
+	Wood = Enum.Material.Wood,
+	Metal = Enum.Material.Metal,
+}
+
+local SHAPE = {
+	CORE = { span = V(1.6860, 1.6860, 0.0342), parts = {
+		{ s = V(1.6860, 1.6860, 0.0100), c = Q(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1), k = "Normal", tone = 1, mat = "Plastic", tr = 0 },
+		{ s = V(1.5380, 1.5380, 0.0342), c = Q(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1), k = "Normal", tone = 2, mat = "Plastic", tr = 0.5 },
+	} },
+	WING = { span = V(2.2627, 5.8571, 0.2500), grow = 0.5358, parts = {
+		{ s = V(2.150, 0.050, 0.150), c = Q(0, -0.450, 0, 0, 0, -1, 1, 0, 0, 0, -1, 0), k = "Normal", tone = 1, mat = "Plastic", tr = 0 },
+		{ s = V(2.800, 0.050, 0.050), c = Q(0, -0.775, 0, 0, 0, -1, 1, 0, 0, 0, -1, 0), k = "Normal", tone = 1, mat = "Plastic", tr = 0 },
+		{ s = V(1.400, 0.050, 0.100), c = Q(-0.247, -0.406, 0, 0.7071, 0, -0.7071, -0.7071, 0, -0.7071, 0, 1, 0), k = "Normal", tone = 1, mat = "Plastic", tr = 0 },
+		{ s = V(1.400, 0.050, 0.100), c = Q(0.247, -0.406, 0, 0.7071, 0, 0.7071, 0.7071, 0, -0.7071, 0, 1, 0), k = "Normal", tone = 1, mat = "Plastic", tr = 0 },
+		{ s = V(1.200, 0.050, 0.100), c = Q(-0.247, 0.372, 0, 0.7071, 0, -0.7071, 0.7071, 0, 0.7071, 0, -1, 0), k = "Normal", tone = 1, mat = "Plastic", tr = 0 },
+		{ s = V(1.200, 0.050, 0.100), c = Q(0.247, 0.372, 0, -0.7071, 0, -0.7071, 0.7071, 0, -0.7071, 0, -1, 0), k = "Normal", tone = 1, mat = "Plastic", tr = 0 },
+		{ s = V(1.200, 0.050, 0.100), c = Q(-0.601, 0.938, 0, -0.7071, 0, -0.7071, 0.7071, 0, -0.7071, 0, -1, 0), k = "Normal", tone = 1, mat = "Plastic", tr = 0 },
+		{ s = V(1.200, 0.050, 0.100), c = Q(0.601, 0.938, 0, 0.7071, 0, 0.7071, 0.7071, 0, -0.7071, 0, 1, 0), k = "Normal", tone = 1, mat = "Plastic", tr = 0 },
+		{ s = V(1.200, 0.050, 0.100), c = Q(-0.672, 1.645, 0, 0.7071, 0, 0.7071, 0.7071, 0, -0.7071, 0, 1, 0), k = "Normal", tone = 1, mat = "Plastic", tr = 0 },
+		{ s = V(1.200, 0.050, 0.100), c = Q(0.672, 1.645, 0, -0.7071, 0, -0.7071, 0.7071, 0, -0.7071, 0, -1, 0), k = "Normal", tone = 1, mat = "Plastic", tr = 0 },
+		{ s = V(0.800, 0.050, 0.100), c = Q(-0.106, -0.123, 0, -0.7071, 0, 0.7071, 0.7071, 0, 0.7071, 0, 1, 0), k = "Normal", tone = 1, mat = "Plastic", tr = 0 },
+		{ s = V(0.800, 0.050, 0.100), c = Q(0.106, -0.123, 0, -0.7071, 0, 0.7071, -0.7071, 0, -0.7071, 0, -1, 0), k = "Normal", tone = 1, mat = "Plastic", tr = 0 },
+		{ s = V(0.500, 0.050, 0.500), c = Q(0, 2.575, 0, 0.7071, 0, -0.7071, -0.7071, 0, -0.7071, 0, 1, 0), k = "Normal", tone = 1, mat = "Plastic", tr = 0 },
+		{ s = V(0.500, 0.050, 0.500), c = Q(0, -2.575, 0, 0.7071, 0, 0.7071, 0.7071, 0, -0.7071, 0, 1, 0), k = "Normal", tone = 1, mat = "Plastic", tr = 0 },
+	} },
+	CUFF = { span = V(1.0237, 0.1500, 1.0237), parts = {
+		{ s = V(0.1500, 1.0237, 1.0237), c = Q(0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0, 1), k = "Cylinder", tone = 2, mat = "Metal", tr = 0 },
+		{ s = V(0.0700, 1.0250, 1.0250), c = Q(0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0, 1), k = "Cylinder", tone = 1, mat = "Neon", tr = 0 },
+	} },
+	HAMMER = { span = V(1.5000, 5.1000, 3.2000), parts = {
+		{ s = V(1.0000, 1.0000, 1.5000), c = Q(0, 1.800, 0, 1, 0, 0, 0, -1, 0, 0, 0, -1), k = "Normal", tone = 1, mat = "Neon", tr = 0 },
+		{ s = V(1.3000, 1.3000, 0.6000), c = Q(0, 1.800, 0, 1, 0, 0, 0, -1, 0, 0, 0, -1), k = "Normal", tone = 1, mat = "Marble", tr = 0 },
+		{ s = V(0.4000, 1.1000, 2.0000), c = Q(0, 1.800, 0, 1, 0, 0, 0, -1, 0, 0, 0, -1), k = "Normal", tone = 1, mat = "Marble", tr = 0 },
+		{ s = V(1.1500, 1.1500, 0.6000), c = Q(0, 1.800, -1.000, 1, 0, 0, 0, -1, 0, 0, 0, -1), k = "Normal", tone = 1, mat = "Marble", tr = 0 },
+		{ s = V(1.1500, 1.1500, 0.6000), c = Q(0, 1.800, 1.000, 1, 0, 0, 0, -1, 0, 0, 0, -1), k = "Normal", tone = 1, mat = "Marble", tr = 0 },
+		{ s = V(1.0000, 1.0000, 0.5000), c = Q(0, 1.800, -1.300, 1, 0, 0, 0, -1, 0, 0, 0, -1), k = "Normal", tone = 1, mat = "Neon", tr = 0 },
+		{ s = V(1.0000, 1.0000, 0.5000), c = Q(0, 1.800, 1.300, 1, 0, 0, 0, -1, 0, 0, 0, -1), k = "Normal", tone = 1, mat = "Neon", tr = 0 },
+		{ s = V(0.3500, 2.2000, 0.3500), c = Q(0, 1.200, 0, 1, 0, 0, 0, -1, 0, 0, 0, -1), k = "Normal", tone = 1, mat = "Marble", tr = 0 },
+		{ s = V(0.2000, 3.0000, 0.2000), c = Q(0, 0.300, 0, 1, 0, 0, 0, -1, 0, 0, 0, -1), k = "Normal", tone = 1, mat = "Neon", tr = 0 },
+		{ s = V(0.2500, 1.5000, 0.2500), c = Q(0, -1.700, 0, 1, 0, 0, 0, -1, 0, 0, 0, -1), k = "Normal", tone = 1, mat = "Marble", tr = 0 },
+	} },
+	CLOCK = { span = V(1.5025, 1.2284, 1.2534), parts = {
+		{ s = V(0.8122, 0.8122, 0.8122), c = Q(0, 0.307, 0.035, 0, 0.5, -0.866, -1, 0, 0, 0, 0.866, 0.5), k = "Ball", tone = 1, mat = "Glass", tr = 0.5 },
+		{ s = V(0.8122, 0.8122, 0.8122), c = Q(0, -0.344, 0.037, 0, 0.5, -0.866, 1, 0, 0, 0, -0.866, -0.5), k = "Ball", tone = 1, mat = "Glass", tr = 0.5 },
+		{ s = V(0.6485, 0.6460, 0.6453), c = Q(0, 0.248, 0.035, 0, 0.5, -0.866, -1, 0, 0, 0, 0.866, 0.5), k = "Ball", tone = 2, mat = "Glass", tr = 0.5 },
+		{ s = V(0.6485, 0.6460, 0.6453), c = Q(0, -0.285, 0.036, 0, 0.5, -0.866, 1, 0, 0, 0, -0.866, -0.5), k = "Ball", tone = 2, mat = "Glass", tr = 0.5 },
+		{ s = V(0.3249, 0.8122, 0.8122), c = Q(0, 0.449, 0.035, 0, 0.5, -0.866, -1, 0, 0, 0, 0.866, 0.5), k = "Cylinder", tone = 1, mat = "Glass", tr = 0.5 },
+		{ s = V(0.3249, 0.8122, 0.8122), c = Q(0, -0.486, 0.037, 0, 0.5, -0.866, 1, 0, 0, 0, -0.866, -0.5), k = "Cylinder", tone = 1, mat = "Glass", tr = 0.5 },
+	} },
+	NOTE = { span = V(2.2012, 0.0592, 1.8860), parts = {
+		{ s = V(1.0092, 0.0122, 0.6487), c = Q(-0.058, 0, 0.599, 1, 0, 0, 0, 1, 0, 0, 0, 1), k = "Normal", tone = 1, mat = "Neon", tr = 0 },
+		{ s = V(0.7331, 0.0089, 0.4712), c = Q(-0.734, 0, 0.707, 1, 0, 0, 0, 1, 0, 0, 0, 1), k = "Normal", tone = 1, mat = "Neon", tr = 0 },
+		{ s = V(0.7331, 0.0072, 0.4712), c = Q(0.437, 0, 0.262, 1, 0, 0, 0, 1, 0, 0, 0, 1), k = "Normal", tone = 1, mat = "Neon", tr = 0 },
+		{ s = V(0.2477, 0.0038, 1.5191), c = Q(0.307, 0, -0.167, 1, 0, 0, 0, 1, 0, 0, 0, 1), k = "Normal", tone = 1, mat = "Neon", tr = 0 },
+	} },
+}
+
+local Admin = { queue = {}, v1 = nil, v2 = nil, swept = false, off = false }
+
+function Admin.deep(name)
+	for _, d in ipairs(game:GetDescendants()) do
+		if d.Name == name and d:IsA("RemoteFunction") then return d end
+	end
+	return nil
+end
+
+function Admin.wire()
+	if Admin.v1 and Admin.v1.Parent and Admin.v2 and Admin.v2.Parent then return end
+	if not (Admin.v1 and Admin.v1.Parent) then
+		local hit = RS:FindFirstChild("RequestCommandSilent", true)
+		Admin.v1 = (hit and hit:IsA("RemoteFunction")) and hit or nil
+	end
+	if not (Admin.v2 and Admin.v2.Parent) then
+		Admin.v2 = nil
+		pcall(function()
+			Admin.v2 = RS["HD Admin"].Core.MainModule.Value.Remotes.SendMessage
+		end)
+	end
+	if not (Admin.v1 and Admin.v2) and not Admin.swept then
+		Admin.swept = true
+		Admin.v1 = Admin.v1 or Admin.deep("RequestCommandSilent")
+		Admin.v2 = Admin.v2 or Admin.deep("SendMessage")
+	end
+end
+
+function Admin.send(line)
+	for piece in string.gmatch(line, "[^,]+") do
+		piece = string.match(piece, "^%s*(.-)%s*$")
+		if piece ~= "" then
+			if string.lower(piece) == ";btools" then piece = ";btools me" end
+			Admin.queue[#Admin.queue + 1] = piece
+		end
+	end
+end
+
+task.spawn(function()
+	while not Admin.off do
+		if #Admin.queue > 0 then
+			Admin.wire()
+			if Admin.v1 or Admin.v2 then
+				local cmd = table.remove(Admin.queue, 1)
+				if Admin.v1 then pcall(function() Admin.v1:InvokeServer(cmd) end) end
+				if Admin.v2 then pcall(function() Admin.v2:InvokeServer(cmd, "ChatCommand") end) end
+				task.wait(CFG.Cmd.Gap)
+			else
+				task.wait(0.25)
+			end
+		else
+			task.wait(0.05)
+		end
+	end
+end)
+
+local F3X = { ep = nil, mine = {}, born = 0 }
+
+function F3X.find()
+	for _, base in ipairs({ LP, LP.Character }) do
+		if base then
+			for _, v in ipairs(base:GetDescendants()) do
+				if v.Name == "SyncAPI" then
+					local ep = v:FindFirstChild("ServerEndpoint")
+					local tool = v.Parent
+					local host = tool and tool.Parent
+					if ep and host and (host:IsA("Backpack") or host:IsA("Model")) then
+						local flag = tool:FindFirstChild("Loaded")
+						if not (flag and flag:IsA("BoolValue") and flag.Value ~= true) then
+							return ep
+						end
+					end
+				end
+			end
+		end
+	end
+	return nil
+end
+
+function F3X.live()
+	local ep = F3X.ep
+	if not (ep and ep:IsDescendantOf(game)) then return false end
+	local tool = ep.Parent and ep.Parent.Parent
+	local host = tool and tool.Parent
+	return (host and (host:IsA("Backpack") or host:IsA("Model"))) and true or false
+end
+
+function F3X.grab()
+	if F3X.live() then return F3X.ep end
+	local stop = os.clock() + CFG.Boot
+	local nudge = 0
+	repeat
+		F3X.ep = F3X.find()
+		if F3X.ep then return F3X.ep end
+		if os.clock() >= nudge then
+			nudge = os.clock() + CFG.Nudge
+			Admin.send(CFG.Cmd.BTools)
+		end
+		task.wait(0.25)
+	until os.clock() > stop
+	return F3X.ep
+end
+
+function F3X.call(action, ...)
+	local ep = F3X.ep
+	if not (ep and ep:IsDescendantOf(game)) then
+		ep = F3X.find()
+		F3X.ep = ep
+	end
+	if not ep then return nil end
+	local ok, a, b, c = pcall(ep.InvokeServer, ep, action, ...)
+	if not ok then return nil end
+	return a, b, c
+end
+
+function F3X.unlock(list)
+	if not list or #list == 0 then return end
+	F3X.call("SetLocked", list, false)
+end
+
+function F3X.clone(items, parent)
+	local a, b, c = F3X.call("Clone", items, parent)
+	if type(a) == "table" then
+		F3X.unlock(a)
+		return a
+	end
+	if b == nil or type(c) ~= "number" then return {} end
+	F3X.mine[b] = true
+	local got, seen = {}, {}
+	local stop = os.clock() + CFG.Wait
+	repeat
+		for _, cl in ipairs(CollectionService:GetTagged("BTStreamingClone")) do
+			if not seen[cl] and cl:GetAttribute("BTStreamingCloneID") == b then
+				seen[cl] = true
+				got[#got + 1] = cl
+			end
+		end
+		if #got >= c then break end
+		task.wait(0.05)
+	until os.clock() > stop
+	F3X.unlock(got)
+	return got
+end
+
+function F3X.settle(parts)
+	local anchor, collide, faces = {}, {}, {}
+	for _, p in ipairs(parts) do
+		if p and p.Parent then
+			anchor[#anchor + 1] = { Part = p, Anchored = true }
+			collide[#collide + 1] = { Part = p, CanCollide = false }
+			faces[#faces + 1] = { Part = p, Surfaces = SMOOTH }
+		end
+	end
+	if #anchor == 0 then return end
+	F3X.call("SyncAnchor", anchor)
+	F3X.call("SyncCollision", collide)
+	F3X.call("SyncSurface", faces)
+end
+
+function F3X.purge(keep)
+	local dead, seen = {}, {}
+	for _, v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") and v.Name == CFG.Mark and not keep[v] then
+			seen[v] = true
+			dead[#dead + 1] = v
+		end
+	end
+	for _, v in ipairs(CollectionService:GetTagged("BTStreamingClone")) do
+		if v:IsA("BasePart") and not seen[v] and not keep[v]
+			and F3X.mine[v:GetAttribute("BTStreamingCloneID")] then
+			seen[v] = true
+			dead[#dead + 1] = v
+		end
+	end
+	while #dead > 0 do
+		local cut = {}
+		for _ = 1, math.min(80, #dead) do
+			cut[#cut + 1] = table.remove(dead)
+		end
+		F3X.call("SetLocked", cut, false)
+		F3X.call("Remove", cut)
+	end
+end
+
+local Rig = { last = 0 }
+
+function Rig.body()
+	local c = LP.Character
+	if not (c and c:IsDescendantOf(workspace)) then return nil end
+	return c
+end
+
+function Rig.root()
+	local c = Rig.body()
+	local p = c and c:FindFirstChild("HumanoidRootPart")
+	return (p and p:IsA("BasePart")) and p or nil
+end
+
+function Rig.hum()
+	local c = Rig.body()
+	return c and c:FindFirstChildOfClass("Humanoid") or nil
+end
+
+function Rig.limbs()
+	local c = Rig.body()
+	if not c then return nil end
+	local out = {}
+	for _, n in ipairs(LIMBS) do
+		local p = c:FindFirstChild(n)
+		if not (p and p:IsA("BasePart")) then return nil end
+		out[n] = p
+	end
+	return out
+end
+
+function Rig.alive()
+	local h = Rig.hum()
+	return (h and h.Health > 0 and Rig.limbs() ~= nil) and true or false
+end
+
+function Rig.force6()
+	local h = Rig.hum()
+	if h and h.RigType == Enum.HumanoidRigType.R6 then return end
+	local now = os.clock()
+	if now - Rig.last < 6 then return end
+	Rig.last = now
+	Admin.send(CFG.Cmd.R6)
+end
+
+local Audio = {
+	tool = nil, was = nil, hooks = {}, gutted = nil, masked = false,
+	id = 0, at = 0, want = nil, locked = false, seat = nil,
+}
+
+function Audio.scan()
+	if Audio.tool and Audio.tool.Parent then return Audio.tool end
+	Audio.tool = nil
+	Audio.masked = false
+	Audio.gutted = nil
+	for _, base in ipairs({ LP:FindFirstChildOfClass("Backpack"), LP.Character }) do
+		if base then
+			for _, v in ipairs(base:GetChildren()) do
+				if v:IsA("Tool") and v:FindFirstChild("Remote") and v:FindFirstChild("Handle")
+					and v.Handle:FindFirstChildOfClass("Sound") then
+					Audio.tool = v
+					return v
+				end
+			end
+		end
+	end
+	return nil
+end
+
+function Audio.ready()
+	if Audio.scan() then return true end
+	local stop = os.clock() + CFG.Boot
+	local nudge = 0
+	repeat
+		if os.clock() >= nudge then
+			nudge = os.clock() + CFG.Nudge
+			Admin.send(CFG.Cmd.Gear)
+		end
+		task.wait(0.4)
+	until Audio.scan() or os.clock() > stop
+	return Audio.tool ~= nil
+end
+
+function Audio.gut()
+	local t = Audio.tool
+	if not t or Audio.gutted == t then return end
+	Audio.gutted = t
+	for _, v in ipairs(t:GetChildren()) do
+		if v:IsA("LocalScript") then pcall(function() v:Destroy() end) end
+	end
+	local gui = LP:FindFirstChild("PlayerGui")
+	if gui then
+		for _, g in ipairs(gui:GetChildren()) do
+			if g.Name == "ChooseSongGui" then g:Destroy() end
+		end
+	end
+end
+
+function Audio.lock(on)
+	if Audio.locked == on then return end
+	Audio.locked = on
+	pcall(function()
+		game:GetService("StarterGui"):SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, not on)
+	end)
+end
+
+function Audio.wear()
+	local t = Audio.tool
+	local hum = Rig.hum()
+	if not (t and hum and t.Parent) then return end
+	if t.Parent ~= LP.Character then
+		pcall(function() hum:EquipTool(t) end)
+	end
+end
+
+function Audio.held()
+	local t = Audio.tool
+	return t ~= nil and t.Parent == LP.Character
+end
+
+function Audio.mask(on)
+	local t = Audio.tool
+	local h = t and t:FindFirstChild("Handle")
+	if not (h and h:IsDescendantOf(workspace)) then return end
+	if on == Audio.masked then return end
+	Audio.masked = on
+	F3X.call("SyncMaterial", { { Part = h, Material = h.Material,
+		Transparency = on and 1 or 0, Reflectance = 0 } })
+end
+
+function Audio.veil()
+	local t = Audio.tool
+	local h = t and t:FindFirstChild("Handle")
+	if h and h.Parent then
+		if h.LocalTransparencyModifier ~= 1 then h.LocalTransparencyModifier = 1 end
+		h.CanCollide = false
+		h.CanTouch = false
+		h.CanQuery = false
+	end
+end
+
+function Audio.dress()
+	local t = Audio.scan()
+	if not t or Audio.was then return end
+	Audio.gut()
+	Audio.was = { name = t.Name, tip = t.ToolTip, image = t.TextureId, drop = t.CanBeDropped }
+	pcall(function()
+		t.Name = CFG.Tool.Name
+		t.ToolTip = ""
+		t.TextureId = ""
+		t.CanBeDropped = false
+	end)
+	Audio.hooks[#Audio.hooks + 1] = t.Equipped:Connect(function()
+		Audio.gut()
+		Audio.mask(true)
+		Audio.veil()
+	end)
+	Audio.hooks[#Audio.hooks + 1] = t.Unequipped:Connect(function()
+		task.defer(Audio.wear)
+	end)
+	Audio.lock(true)
+	Audio.wear()
+	Audio.mask(true)
+	Audio.veil()
+end
+
+function Audio.undress()
+	for _, c in ipairs(Audio.hooks) do pcall(function() c:Disconnect() end) end
+	Audio.hooks = {}
+	Audio.lock(false)
+	Audio.mask(false)
+	local t, was = Audio.tool, Audio.was
+	if t and t.Parent and was then
+		pcall(function()
+			t.Name = was.name
+			t.ToolTip = was.tip
+			t.TextureId = was.image
+			t.CanBeDropped = was.drop
+		end)
+		local h = t:FindFirstChild("Handle")
+		if h then h.LocalTransparencyModifier = 0 end
+	end
+	Audio.was = nil
+end
+
+function Audio.fire(id)
+	local t = Audio.tool
+	if not (t and t:FindFirstChild("Remote") and Audio.held()) then return false end
+	local now = os.clock()
+	if now - Audio.at < CFG.Sound.Gap then return false end
+	Audio.at = now
+	return pcall(function() t.Remote:FireServer("PlaySong", id) end)
+end
+
+function Audio.song(id)
+	if Audio.id == id then return end
+	Audio.id = id
+	Audio.want = id
+end
+
+function Audio.restart()
+	Audio.want = Audio.id
+end
+
+function Audio.loud()
+	local t = Audio.tool
+	local h = t and t:FindFirstChild("Handle")
+	local s = h and h:FindFirstChildOfClass("Sound")
+	return (s and s.PlaybackLoudness) or 0
+end
+
+function Audio.pump()
+	if not CFG.Sound.On then return end
+	Audio.wear()
+	Audio.veil()
+	local req = Audio.want
+	if req == nil then return end
+	if Audio.fire(req) then Audio.want = nil end
+end
+
+function Audio.warm()
+	if not CFG.Sound.On then return end
+	Audio.ready()
+	Audio.dress()
+end
+
+function Audio.follow(at)
+	Audio.here = at
+end
+
+function Audio.pop(at, id, pitch, vol, len)
+	if not CFG.Sound.On then return end
+	local seat = Instance.new("Part")
+	seat.Name = "MG_Shot"
+	seat.Anchored = true
+	seat.CanCollide = false
+	seat.CanQuery = false
+	seat.CanTouch = false
+	seat.CastShadow = false
+	seat.Transparency = 1
+	seat.Size = Vector3.new(0.2, 0.2, 0.2)
+	seat.CFrame = CFrame.new(at)
+	seat.Parent = workspace
+	local note = Instance.new("Sound")
+	note.SoundId = id
+	note.Volume = vol or 1
+	note.PlaybackSpeed = pitch or 1
+	note.RollOffMaxDistance = CFG.Sound.Far
+	note.RollOffMinDistance = CFG.Sound.Near
+	note.Parent = seat
+	note:Play()
+	Debris:AddItem(seat, (len or 4) + 0.5)
+end
+
+function Audio.hush()
+	Audio.want = nil
+	local t = Audio.tool
+	if t and t:FindFirstChild("Remote") and Audio.held() then
+		pcall(function() t.Remote:FireServer("PlaySong", CFG.Sound.Off) end)
+	end
+	Audio.undress()
+	Audio.id = 0
+end
+
+
+local Paint = {
+	one = Color3.new(1, 1, 1),
+	two = Color3.new(),
+	mat = Enum.Material.Neon,
+	fade = 0,
+	wings = true,
+	ws = 16,
+	jp = 50,
+	hh = 0,
+	flip = false,
+	gray1 = math.random(0, 255),
+	gray2 = math.random(0, 255),
+	sine = 0,
+	vis = 0,
+	vis2 = 0,
+}
+
+function Paint.roll()
+	if math.random(1, 5) == 1 then
+		Paint.flip = not Paint.flip
+		Paint.gray1 = math.random(0, 255)
+		Paint.gray2 = math.random(0, 255)
+	end
+end
+
+function Paint.normal(n)
+	local loud = Audio.loud()
+	Paint.mat = Enum.Material.Neon
+	Paint.fade = 0
+	Paint.wings = true
+	Paint.ws, Paint.jp, Paint.hh = 16, 50, 0
+	if n == 1 then
+		Paint.one, Paint.two = Color3.new(1, 1, 1), Color3.new(0.5, 0.5, 0.5)
+	elseif n == 2 then
+		Paint.one, Paint.two = Color3.fromRGB(218, 133, 65), Color3.fromRGB(109, 66, 32)
+	elseif n == 3 then
+		Paint.one, Paint.two = Color3.new(0.25, 0.25, 0.25), Color3.new()
+	elseif n == 4 then
+		Paint.one, Paint.two = Color3.new(1, 0, 0), Color3.new(0.5, 0, 0)
+	elseif n == 5 then
+		Paint.ws, Paint.jp, Paint.hh = 35, 100, 0
+		local a = math.clamp(loud / 2, 0, 255) / 255
+		local b = math.clamp(loud / 4, 0, 255) / 255
+		Paint.one, Paint.two = Color3.new(0, a, a), Color3.new(0, b, b)
+	elseif n == 6 then
+		Paint.ws, Paint.jp, Paint.hh = 300, 200, 5
+		Paint.one, Paint.two = Color3.new(1, 1, 1), Color3.new(0.5, 0.5, 0.5)
+	elseif n == 7 then
+		Paint.wings = false
+		local k = math.clamp(loud, 0, 255) / 255
+		Paint.one = Color3.fromRGB(255 * k, 148 * k, 148 * k)
+		Paint.two = Color3.fromRGB(255 * k / 2, 148 * k / 2, 148 * k / 2)
+	elseif n == 8 then
+		Paint.one = Color3.new(Paint.gray1 / 255, Paint.gray1 / 255, Paint.gray1 / 255)
+		Paint.two = Color3.new(Paint.gray2 / 255, Paint.gray2 / 255, Paint.gray2 / 255)
+	end
+end
+
+function Paint.extra(n)
+	local loud = Audio.loud()
+	Paint.mat = Enum.Material.Neon
+	Paint.fade = 0
+	Paint.wings = true
+	Paint.ws, Paint.jp, Paint.hh = 16, 50, 0
+	if n == 1 then
+		Paint.mat = Enum.Material.Ice
+		Paint.fade = 0.5
+		Paint.one, Paint.two = Color3.fromRGB(149, 218, 255), Color3.fromRGB(92, 135, 157)
+	elseif n == 2 then
+		Paint.ws, Paint.jp, Paint.hh = 300, 200, 5
+		Paint.one, Paint.two = Color3.fromRGB(82, 124, 174), Color3.fromRGB(41, 62, 87)
+	elseif n == 3 then
+		Paint.ws, Paint.jp, Paint.hh = 8, 50, 0
+		local g = Paint.gray1
+		Paint.one = Color3.new(0.8352941 * g / 255, 0.4509804 * g / 255, 0.2392157 * g / 255)
+		Paint.two = Color3.new(0.8352941 * g / 500, 0.4509804 * g / 500, 0.2392157 * g / 500)
+	elseif n == 4 then
+		local h = tick() % 2 / 2
+		Paint.one = Color3.fromHSV(h, 1, math.clamp(loud / 2, 0, 255) / 255)
+		Paint.two = Color3.fromHSV(h, 1, math.clamp(loud / 4, 0, 255) / 255)
+	elseif n == 5 then
+		Paint.ws, Paint.jp, Paint.hh = 35, 100, 0
+		local h = tick() % 2 / 2
+		Paint.one, Paint.two = Color3.fromHSV(h, 1, 1), Color3.fromHSV(h, 1, 0.5)
+	elseif n == 6 then
+		Paint.ws, Paint.jp, Paint.hh = 35, 200, 5
+		Paint.one = Color3.new(Paint.gray1 / 255, Paint.gray1 / 255, Paint.gray1 / 255)
+		Paint.two = Color3.new(Paint.gray2 / 255, Paint.gray2 / 255, Paint.gray2 / 255)
+	elseif n == 7 then
+		Paint.ws, Paint.jp, Paint.hh = 16, 200, 5
+		local w = math.cos(Paint.sine / 50)
+		Paint.one = Color3.fromRGB(math.clamp(98 * w, 0, 255), math.clamp(37 * w, 0, 255), math.clamp(209 * w, 0, 255))
+		Paint.two = Color3.fromRGB(math.clamp(-98 * w, 0, 255), math.clamp(-37 * w, 0, 255), math.clamp(-209 * w, 0, 255))
+	elseif n == 8 then
+		Paint.ws, Paint.jp, Paint.hh = 35, 100, 5
+		Paint.one, Paint.two = Color3.new(1, 1, 1), Color3.new()
+	elseif n == 9 then
+		Paint.ws, Paint.jp, Paint.hh = 300, 500, 5
+		Paint.one, Paint.two = Color3.new(1, 0, 0), Color3.new()
+	end
+end
+
+local Mode = { tab = "Normal", num = 1, taunt = false, flying = false }
+
+function Mode.cap()
+	return Mode.tab == "Normal" and 8 or 9
+end
+
+function Mode.tint()
+	Paint.roll()
+	if Mode.tab == "Normal" then
+		Paint.normal(Mode.num)
+	else
+		Paint.extra(Mode.num)
+	end
+end
+
+function Mode.song()
+	if Mode.taunt then
+		Audio.song(MGTAUNT)
+		return
+	end
+	if Mode.tab == "Normal" then
+		Audio.song(MGTHEME[Mode.num] or MGTHEME[1])
+	else
+		Audio.song(MGTHEME[((Mode.num - 1) % #MGTHEME) + 1])
+	end
+end
+
+local Sig = {
+	sine = 0,
+	speed = 0,
+	vis = 0,
+	vis2 = 0,
+	xnum = 0,
+	znum = 0,
+	xz = 0,
+	revx = 0,
+	revz = 0,
+	vely = 0,
+	roty = 0,
+	flat = 0,
+}
+
+function Sig.step()
+	local root = Rig.root()
+	local hum = Rig.hum()
+	if not (root and hum) then return end
+	local vel = root.AssemblyLinearVelocity
+	local dir = hum.MoveDirection
+	local cf = root.CFrame
+	Sig.sine = Sig.sine + 1
+	Sig.flat = (vel * Vector3.new(1, 0, 1)).Magnitude
+	Sig.speed = Sig.speed + Sig.flat / 16
+	local loud = Audio.loud()
+	Sig.vis = Sig.vis + 1 + math.clamp(loud / 2.5, 0, 360) / 255
+	Sig.vis2 = Sig.vis2 + math.clamp(loud / 2.5, 0, 360) / 100
+	Paint.sine = Sig.sine
+	Paint.vis = Sig.vis
+	Paint.vis2 = Sig.vis2
+	local fwd = dir * cf.LookVector
+	local rig = dir * cf.RightVector
+	local vx = rig.X + rig.Z
+	local vz = fwd.X + fwd.Z
+	Sig.xz = Sig.flat / 16
+	Sig.xnum = vx * Sig.xz
+	Sig.znum = vz * Sig.xz
+	Sig.revx = Sig.xnum >= 0 and Sig.xnum or -Sig.xnum
+	Sig.revz = Sig.znum >= 0 and Sig.znum or -Sig.znum
+	Sig.vely = vel.Y
+	Sig.roty = root.AssemblyAngularVelocity.Y
+end
+
+local Act = { busy = false, job = nil }
+
+local Pose = { cur = {}, kind = "Idle" }
+
+function Pose.reset()
+	Pose.cur = {
+		Root = DJ.Root,
+		Neck = DJ.Neck,
+		RS = CFrame.new(1.5, 0.5, 0) * DJ.RS,
+		LS = CFrame.new(-1.5, 0.5, 0) * DJ.LS,
+		RH = CFrame.new(1, -1, 0) * CFrame.Angles(0, HALF, 0),
+		LH = CFrame.new(-1, -1, 0) * CFrame.Angles(0, -HALF, 0),
+		Hammer = CFrame.new(0, -1.9, 0) * CFrame.Angles(HALF, 0, 0),
+		Vuvu = CFrame.new(0.108, 0, 0) * CFrame.Angles(HALF, 0, 0),
+	}
+end
+
+function Pose.set(key, b, a)
+	local cur = Pose.cur[key]
+	if not cur then return end
+	local target
+	if key == "Root" then
+		target = DJ.Root * b
+	elseif key == "Neck" then
+		target = DJ.Neck * b
+	elseif key == "RS" then
+		target = CFrame.new(1.5, 0.5, 0) * b * DJ.RS
+	elseif key == "LS" then
+		target = CFrame.new(-1.5, 0.5, 0) * b * DJ.LS
+	elseif key == "RH" then
+		target = CFrame.new(1, -1, 0) * b * CFrame.Angles(0, HALF, 0)
+	elseif key == "LH" then
+		target = CFrame.new(-1, -1, 0) * b * CFrame.Angles(0, -HALF, 0)
+	else
+		target = b
+	end
+	Pose.cur[key] = cur:Lerp(target, a)
+end
+
+function Pose.world(root)
+	local torso = root * Pose.cur.Root * C1.Root:Inverse()
+	return torso,
+		torso * Pose.cur.Neck * C1.Neck:Inverse(),
+		torso * Pose.cur.RS * C1.RS:Inverse(),
+		torso * Pose.cur.LS * C1.LS:Inverse(),
+		torso * Pose.cur.RH * C1.RH:Inverse(),
+		torso * Pose.cur.LH * C1.LH:Inverse()
+end
+
+function Pose.air()
+	local s = Sig.sine
+	local cy = math.clamp(Sig.vely * 0.1, -1, 1)
+	Pose.set("Root", CFrame.Angles(rad(15 * cy), rad(math.clamp(Sig.roty, -45, 45)), 0), 0.10)
+	Pose.set("Neck", CFrame.Angles(rad(15 - 5 * math.sin(s / 25)), 0, 0), 0.10)
+	Pose.set("RS", CFrame.Angles(rad(15 * cy + 5 * math.cos(s / 25)), 0, rad(45)), 0.10)
+	Pose.set("LS", CFrame.Angles(rad(15 * cy + 5 * math.cos(s / 25)), 0, rad(-45)), 0.10)
+	Pose.set("RH", CFrame.Angles(rad(-15 * cy * 1.5), rad(-15), rad(2 * math.cos(s / 25))), 0.10)
+	Pose.set("LH", CFrame.Angles(rad(-15 * cy * 1.5), rad(15), rad(2 * math.cos(s / 25))), 0.10)
+	Pose.set("Hammer", CFrame.new(0, -1.9, 0) * CFrame.Angles(HALF, 0, 0), 0.25)
+	Pose.set("Vuvu", CFrame.new(0.108, 0, 0) * CFrame.Angles(HALF, 0, 0), 0.25)
+end
+
+function Pose.fly()
+	local s = Sig.sine
+	local z, x = Sig.znum, Sig.xnum
+	Pose.set("Root", CFrame.new(0, 0, 0.25 * math.sin(s / 25)) * CFrame.Angles(rad(z * 10), rad(-x * 10), 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(-z * 5 + 2 * math.cos(s / 25)), 0, rad(-x * 10)), 0.25)
+	Pose.set("RS", CFrame.Angles(rad(-z * 10), rad(5 * math.cos(s / 25)), rad(math.clamp(-x * 10, 0, 1e6) + 15 - 5 * math.sin(s / 25))), 0.25)
+	Pose.set("LS", CFrame.Angles(rad(-z * 10), rad(-5 * math.cos(s / 25)), rad(-math.clamp(x * 10, 0, 1e6) - 15 + 5 * math.sin(s / 25))), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.5, -0.5) * CFrame.Angles(rad(-z * 10 - 15 + 5 * math.cos(s / 25)), rad(-5), rad(-x * 10)), 0.25)
+	Pose.set("LH", CFrame.new(0, 0.25, -0.25) * CFrame.Angles(rad(-z * 10 - 5 + 5 * math.cos(s / 25)), rad(5), rad(-x * 10)), 0.25)
+	Pose.set("Hammer", CFrame.new(0, -1.9, 0) * CFrame.Angles(HALF, 0, 0), 0.25)
+	Pose.set("Vuvu", CFrame.new(0.108, 0, 0) * CFrame.Angles(HALF, 0, 0), 0.25)
+end
+
+function Pose.taunt()
+	local s = Sig.sine
+	Pose.set("Root", CFrame.new(0, -1 * math.cos(s / 3 * 0.5), 0.5 * math.cos(s / 3)) * CFrame.Angles(rad(15 * math.cos(s / 3 * 0.5)), 0, 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(-15 + 15 * math.cos(s / 3 * 0.5)), 0, 0), 0.25)
+	Pose.set("RS", CFrame.new(-1, -0.1 + 0.175 - 0.175 * math.cos(s / 3 * 0.5), -1) * CFrame.Angles(rad(135 - 15 * math.cos(s / 3 * 0.5)), 0, rad(-15)), 0.25)
+	Pose.set("LS", CFrame.new(1, -0.1 + 0.175 - 0.175 * math.cos(s / 3 * 0.5), -1) * CFrame.Angles(rad(135 - 15 * math.cos(s / 3 * 0.5)), 0, rad(15)), 0.25)
+	Pose.set("RH", CFrame.new(0, -0.5 * math.cos(s / 3), -0.5 + 0.5 * math.cos(s / 3)) * CFrame.Angles(rad(-15 + 15 * math.cos(s / 3)), rad(-5), 0), 0.25)
+	Pose.set("LH", CFrame.new(0, -0.5 * math.cos(s / 3), -0.5 + 0.5 * math.cos(s / 3)) * CFrame.Angles(rad(-15 + 15 * math.cos(s / 3)), rad(5), 0), 0.25)
+	Pose.set("Vuvu", CFrame.new(0.108, 0.2 - 0.125 * math.cos(s / 3 * 0.5), 0) * CFrame.Angles(rad(35 - 2 * math.cos(s / 3 * 0.5)), 0, rad(-15)), 0.25)
+end
+
+function Pose.stride()
+	local p, z, x, xz, rx = Sig.speed, Sig.znum, Sig.xnum, Sig.xz, Sig.revx
+	Pose.set("Root", CFrame.new(0, (0.05 * math.cos(p / 5)) * z, -(0.05 * math.cos(p / 5)) * xz) * CFrame.Angles(rad((z * 10) + ((2 * math.sin(p / 5)) * z)), rad(-x * 5), 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(-(2 * math.cos(p / 5)) * z), 0, rad(-math.clamp(x, -1, 1) * 25)), 0.25)
+	Pose.set("RS", CFrame.new(0, -0.2, -(0.5 * math.cos(p / 10)) * z) * CFrame.Angles(rad((z * 45) * math.cos(p / 10)), 0, rad(rx * 25)), 0.25)
+	Pose.set("LS", CFrame.new(0, -0.2, (0.5 * math.cos(p / 10)) * z) * CFrame.Angles(rad(-(z * 45) * math.cos(p / 10)), 0, rad(-rx * 25)), 0.25)
+	Pose.set("RH", CFrame.new(0, (0.25 * math.sin(p / 10)) * xz, -0.25 + (0.25 * math.cos(p / 10)) * z) * CFrame.Angles(rad(-(z * 45) * math.cos(p / 10)), 0, rad(-(x * 45) * math.cos(p / 10))), 0.25)
+	Pose.set("LH", CFrame.new(0, (-0.25 * math.sin(p / 10)) * xz, -0.25 - (0.25 * math.cos(p / 10)) * z) * CFrame.Angles(rad((z * 45) * math.cos(p / 10)), 0, rad((x * 45) * math.cos(p / 10))), 0.25)
+end
+
+function Pose.glide()
+	local s, z, x = Sig.sine, Sig.znum, Sig.xnum
+	Pose.set("Root", CFrame.new(0, 0, 0.5 * math.cos(s / 35)) * CFrame.Angles(rad(math.clamp(z * 0.1, -16, 16) * 25), rad(-math.clamp(x * 0.1, -16, 16) * 25), 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(-(z * 0.1) * 10 + 1 * math.cos(s / 50)), 0, rad(-math.clamp(x, -45, 45))), 0.25)
+	Pose.set("RS", CFrame.new(0, -0.2 + 0.1 * math.sin(s / 50), 0) * CFrame.Angles(rad(-((z * 0.1) * 10) + 2 * math.cos(s / 54)), rad(-5), rad(15 + 2 * math.sin(s / 54))), 0.25)
+	Pose.set("LS", CFrame.new(0, -0.2 + 0.1 * math.sin(s / 50), 0) * CFrame.Angles(rad(-((z * 0.1) * 10) + 2 * math.cos(s / 54)), rad(-5), rad(-15 - 2 * math.sin(s / 54))), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.5, -0.5 + 0.05 * math.cos(s / 35)) * CFrame.Angles(rad(-((z * 0.1) * 25) + 5 * math.sin(s / 35)), rad(-10), rad(-math.clamp(x, -16, 16))), 0.25)
+	Pose.set("LH", CFrame.new(0, 0.1, -0.25 + 0.05 * math.cos(s / 35)) * CFrame.Angles(rad(-((z * 0.1) * 25) + 5 * math.cos(s / 35)), rad(10), rad(-math.clamp(x, -16, 16))), 0.25)
+end
+
+Pose.idleN = {}
+Pose.idleE = {}
+Pose.walkE = {}
+
+Pose.idleN[1] = function()
+	local s = Sig.sine
+	Pose.set("Root", CFrame.new(0, 0, -0.1 + 0.1 * math.cos(s / 35)) * CFrame.Angles(0, 0, rad(15)), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(1 - 1 * math.sin(s / 35)), 0, rad(-15)), 0.25)
+	Pose.set("RS", CFrame.new(-0.5, -0.05 + 0.1 * math.cos(s / 35), -0.7) * CFrame.Angles(rad(90 + 5 * math.cos(s / 35)), rad(-5), rad(-80 + 2 * math.sin(s / 35))), 0.25)
+	Pose.set("LS", CFrame.new(0.5, -0.05 + 0.1 * math.cos(s / 35), -0.7) * CFrame.Angles(rad(90 + 5 * math.cos(s / 35)), rad(-5), rad(80 - 2 * math.sin(s / 35))), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.1 - 0.1 * math.cos(s / 35), -0.1) * CFrame.Angles(rad(-2), rad(-5), rad(2)), 0.25)
+	Pose.set("LH", CFrame.new(0, 0.1 - 0.1 * math.cos(s / 35), 0) * CFrame.Angles(0, rad(5), rad(-2)), 0.25)
+end
+
+Pose.idleN[2] = function()
+	local s = Sig.sine
+	Pose.set("Root", CFrame.new(0, 0.25, -0.15 + 0.1 * math.cos(s / 35)) * CFrame.Angles(rad(-5), 0, rad(15)), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(5 + 1 * math.cos(s / 50)), rad(1), rad(-15)), 0.25)
+	Pose.set("RS", CFrame.new(0, -0.2 + 0.1 * math.cos(s / 50), 0.2) * CFrame.Angles(rad(-5 + 2 * math.cos(s / 54)), rad(-15), rad(5 + 2 * math.sin(s / 54))), 0.25)
+	Pose.set("LS", CFrame.new(0, -0.2 + 0.1 * math.cos(s / 50), 0.2) * CFrame.Angles(rad(-5 + 2 * math.cos(s / 54)), rad(15), rad(-5 - 2 * math.sin(s / 54))), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.1 - 0.1 * math.cos(s / 35), 0.05 * math.cos(s / 35)) * CFrame.Angles(rad(-7 + 2 * math.cos(s / 35)), rad(-10), 0), 0.25)
+	Pose.set("LH", CFrame.new(0, 0.1 - 0.1 * math.cos(s / 35), 0.05 * math.cos(s / 35)) * CFrame.Angles(rad(-7 + 2 * math.cos(s / 35)), rad(10), 0), 0.25)
+end
+
+Pose.idleN[3] = function()
+	local s = Sig.sine
+	Pose.set("Root", CFrame.new(0, 0, -0.1 + 0.1 * math.cos(s / 25)), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(15 + 5 * math.cos(s / 40)), 0, rad(5 * math.cos(s / 44))), 0.25)
+	Pose.set("RS", CFrame.new(-0.5, 0, -1) * CFrame.Angles(rad(90 + 5 * math.cos(s / 44)), rad(-5), rad(-85 + 2 * math.sin(s / 44))), 0.25)
+	Pose.set("LS", CFrame.new(0.5, -0.2, -1) * CFrame.Angles(rad(90 + 5 * math.cos(s / 44)), rad(-5), rad(85 + 2 * math.sin(s / 44))), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.1 - 0.1 * math.cos(s / 25), 0) * CFrame.Angles(0, rad(-10), 0), 0.25)
+	Pose.set("LH", CFrame.new(0, 0.1 - 0.1 * math.cos(s / 25), 0) * CFrame.Angles(0, rad(10), 0), 0.25)
+end
+
+Pose.idleN[4] = function()
+	local s = Sig.sine
+	Pose.set("Root", CFrame.new(0, -0.1, -0.1 + 0.1 * math.cos(s / 35)) * CFrame.Angles(rad(5), 0, rad(-15)), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(15 + 1 * math.cos(s / 50)), 0, rad(15)), 0.25)
+	Pose.set("RS", CFrame.new(0, 0.5 + 0.1 * math.cos(s / 50), 0) * CFrame.Angles(rad(160 + 5 * math.cos(s / 54)), rad(-5), rad(-45 + 2 * math.sin(s / 54))), 0.25)
+	Pose.set("LS", CFrame.new(0, -0.05 + 0.1 * math.cos(s / 50), 0) * CFrame.Angles(rad(15 + 5 * math.cos(s / 54)), rad(-5), rad(-25 - 2 * math.sin(s / 54))), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.1 - 0.1 * math.cos(s / 35), 0) * CFrame.Angles(rad(5), rad(-25), 0), 0.25)
+	Pose.set("LH", CFrame.new(0, 0.1 - 0.1 * math.cos(s / 35), 0) * CFrame.Angles(rad(5), rad(10), 0), 0.25)
+end
+
+Pose.idleN[5] = function()
+	local s = Sig.sine
+	Pose.set("Root", CFrame.new(0, -0.1, -0.1 + 0.1 * math.cos(s / 35)) * CFrame.Angles(rad(1), 0, 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(1 * math.cos(s / 25)), 0, rad(5 * math.cos(s / 54))), 0.25)
+	Pose.set("RS", CFrame.new(0, 0.1 * math.cos(s / 25), 0) * CFrame.Angles(rad(170 + 5 * math.cos(s / 54)), rad(-5), rad(2 + 2 * math.sin(s / 54))), 0.25)
+	Pose.set("LS", CFrame.new(0.7, 0.1 * math.cos(s / 25), -0.5) * CFrame.Angles(rad(90 + 5 * math.cos(s / 54)), rad(-5), rad(85 - 2 * math.sin(s / 54))), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.1 - 0.1 * math.cos(s / 35), 0.05 * math.cos(s / 35)) * CFrame.Angles(rad(-2 + 2 * math.cos(s / 35)), rad(-10), 0), 0.25)
+	Pose.set("LH", CFrame.new(0, 0.1 - 0.1 * math.cos(s / 35), 0.05 * math.cos(s / 35)) * CFrame.Angles(rad(-2 + 2 * math.cos(s / 35)), rad(10), 0), 0.25)
+end
+
+Pose.idleN[6] = function()
+	local s = Sig.sine
+	Pose.set("Root", CFrame.new(0, 0, 0.5 * math.sin(s / 35)) * CFrame.Angles(rad(5 + 2 * math.cos(s / 35)), 0, rad(15)), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(5), 0, rad(-15)), 0.25)
+	Pose.set("RS", CFrame.new(-0.5, -0.05 + 0.1 * math.cos(s / 35), -0.7) * CFrame.Angles(rad(90 + 5 * math.cos(s / 35)), rad(-5), rad(-80 + 2 * math.sin(s / 35))), 0.25)
+	Pose.set("LS", CFrame.new(0.5, -0.05 + 0.1 * math.cos(s / 35), -0.7) * CFrame.Angles(rad(90 + 5 * math.cos(s / 35)), rad(-5), rad(80 - 2 * math.sin(s / 35))), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.5, -0.5) * CFrame.Angles(rad(-10 * math.cos(s / 35)), rad(-15), 0), 0.25)
+	Pose.set("LH", CFrame.Angles(rad(-10 * math.cos(s / 35)), rad(15), 0), 0.25)
+end
+
+Pose.idleN[7] = function()
+	local s = Sig.sine
+	Pose.set("Root", CFrame.new(0, -0.1, -0.1 + 0.1 * math.cos(s / 35)) * CFrame.Angles(rad(1), 0, 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(10 + 1 * math.cos(s / 50)), 0, rad(5 * math.cos(s / 54))), 0.25)
+	Pose.set("RS", CFrame.new(-0.5, 0.1 * math.cos(s / 50), 0.5) * CFrame.Angles(rad(-15 + 2 * math.cos(s / 54)), rad(-5), rad(-25 + 2 * math.sin(s / 54))), 0.25)
+	Pose.set("LS", CFrame.new(0.5, 0.1 * math.cos(s / 50), 0.5) * CFrame.Angles(rad(-15 + 2 * math.cos(s / 54)), rad(-5), rad(25 - 2 * math.sin(s / 54))), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.1 - 0.1 * math.cos(s / 35), 0.05 * math.cos(s / 35)) * CFrame.Angles(rad(-2 + 2 * math.cos(s / 35)), rad(-10), 0), 0.25)
+	Pose.set("LH", CFrame.new(0, 0.1 - 0.1 * math.cos(s / 35), 0.05 * math.cos(s / 35)) * CFrame.Angles(rad(-2 + 2 * math.cos(s / 35)), rad(10), 0), 0.25)
+end
+
+Pose.idleN[8] = function()
+	local s = Sig.sine
+	Pose.set("Root", CFrame.new(0, -0.02, -0.1 + 0.1 * math.cos(s / 40)) * CFrame.Angles(rad(2), 0, 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(15 + 2 * math.sin(s / 40)), rad(15), 0), 0.25)
+	Pose.set("RS", CFrame.new(-0.7, 0, -0.7) * CFrame.Angles(rad(90), rad(-5), rad(-75 - 2 * math.sin(s / 40))), 0.25)
+	Pose.set("LS", CFrame.new(0, 0.3, 0) * CFrame.Angles(rad(170), 0, rad(20 + 2 * math.sin(s / 40))), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.1 - 0.1 * math.cos(s / 40), -0.1) * CFrame.Angles(rad(-5), rad(-5), 0), 0.25)
+	Pose.set("LH", CFrame.new(0, 0.1 - 0.1 * math.cos(s / 40), 0) * CFrame.Angles(rad(2), rad(5), 0), 0.25)
+end
+
+Pose.idleE[1] = function()
+	local s = Sig.sine
+	local j = function() return math.random(-1, 1) * 0.02 end
+	Pose.set("Root", CFrame.new(0, 0.051 * math.cos(s / 35), -0.1 + 0.1 * math.cos(s / 35)) * CFrame.Angles(rad(-3 * math.cos(s / 35)), 0, 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(15 + 1 * math.cos(s / 50)), 0, rad(3 * math.cos(s / 57))), 0.25)
+	Pose.set("RS", CFrame.new(-0.5 + j(), -0.05 + 0.1 * math.cos(s / 50) + j(), -0.5 + j()) * CFrame.Angles(rad(90 + 5 * math.cos(s / 54)), rad(-5), rad(-80 + 2 * math.sin(s / 54))), 0.25)
+	Pose.set("LS", CFrame.new(0.5 + j(), -0.05 + 0.1 * math.cos(s / 50) + j(), -0.5 + j()) * CFrame.Angles(rad(90 + 5 * math.cos(s / 54)), rad(-5), rad(80 - 2 * math.sin(s / 54))), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.1 - 0.1 * math.cos(s / 35), 0) * CFrame.Angles(rad(-3 * math.cos(s / 35)), rad(-15), 0), 0.25)
+	Pose.set("LH", CFrame.new(0, 0.1 - 0.1 * math.cos(s / 35), -0.25) * CFrame.Angles(rad(-15 - 3 * math.cos(s / 35)), rad(25), 0), 0.25)
+end
+
+Pose.idleE[2] = function()
+	local s = Sig.sine
+	Pose.set("Root", CFrame.new(0, 0, 0.5 * math.cos(s / 35)) * CFrame.Angles(rad(-45), 0, 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(2 + 1 * math.cos(s / 50)), 0, rad(5 * math.cos(s / 54))), 0.25)
+	Pose.set("RS", CFrame.new(-0.5, 0.3 + 0.1 * math.sin(s / 50), 0.5) * CFrame.Angles(rad(-160), rad(-5), rad(-35)), 0.25)
+	Pose.set("LS", CFrame.new(0.5, 0.3 + 0.1 * math.sin(s / 50), 0.5) * CFrame.Angles(rad(-160), rad(-5), rad(35)), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.5, -0.5 + 0.05 * math.cos(s / 35)) * CFrame.Angles(rad(25 + 5 * math.sin(s / 35)), rad(-10), 0), 0.25)
+	Pose.set("LH", CFrame.new(0, 0.1, -0.25 + 0.05 * math.cos(s / 35)) * CFrame.Angles(rad(15 + 5 * math.cos(s / 35)), rad(10), 0), 0.25)
+end
+
+Pose.idleE[3] = function()
+	local s = Sig.sine
+	Pose.set("Root", CFrame.new(0, -0.1, -0.1 + 0.1 * math.cos(s / 35)) * CFrame.Angles(rad(1), 0, 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(25 + 1 * math.cos(s / 50) + math.random(-1, 1)), rad(math.random(-1, 1)), rad(math.random(-1, 1))), 0.25)
+	Pose.set("RS", CFrame.new(0, 0.3 + 0.1 * math.cos(s / 50), -0.5) * CFrame.Angles(rad(160 + 2 * math.cos(s / 54)), rad(-5), rad(-35 + 2 * math.sin(s / 54))), 0.25)
+	Pose.set("LS", CFrame.new(0, 0.3 + 0.1 * math.cos(s / 50), -0.5) * CFrame.Angles(rad(160 + 2 * math.cos(s / 54)), rad(5), rad(35 + 2 * math.sin(s / 54))), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.1 - 0.1 * math.cos(s / 35), 0) * CFrame.Angles(rad(1), rad(-5), rad(1)), 0.25)
+	Pose.set("LH", CFrame.new(0, 0.1 - 0.1 * math.cos(s / 35), 0) * CFrame.Angles(rad(1), rad(5), rad(1)), 0.25)
+end
+
+Pose.idleE[4] = function()
+	local v = Sig.vis2
+	Pose.set("Root", CFrame.new(0, -0.087 * math.cos(v / 5), 0) * CFrame.Angles(rad(5 * math.cos(v / 5)), 0, 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(-5 - 5 * math.sin(v / 5)), 0, rad(25 * math.cos(v / 10))), 0.25)
+	Pose.set("RS", CFrame.Angles(rad(50 - 90 * math.sin(v / 10)), 0, rad(45)), 0.25)
+	Pose.set("LS", CFrame.Angles(rad(50 + 90 * math.sin(v / 10)), 0, rad(-45)), 0.25)
+	Pose.set("RH", CFrame.Angles(rad(5 * math.cos(v / 5)), 0, rad(5)), 0.25)
+	Pose.set("LH", CFrame.Angles(rad(5 * math.cos(v / 5)), 0, rad(-5)), 0.25)
+end
+
+Pose.idleE[5] = function()
+	local s = Sig.sine
+	Pose.set("Root", CFrame.new(0, -0.03 * math.sin(s / 35), -0.1 + 0.1 * math.sin(s / 35)) * CFrame.Angles(rad(3 * math.sin(s / 35)), 0, 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(3 - 3 * math.cos(s / 35)), 0, 0), 0.25)
+	Pose.set("RS", CFrame.new(0, 0.1 * math.sin(s / 50), 0) * CFrame.Angles(rad(90 + 2 * math.sin(s / 54)), 0, rad(25 + 2 * math.cos(s / 54))), 0.25)
+	Pose.set("LS", CFrame.new(0.5, 0.1 * math.sin(s / 50), 0.5) * CFrame.Angles(rad(-15 + 2 * math.sin(s / 54)), rad(-5), rad(25 - 2 * math.cos(s / 54))), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.1 - 0.1 * math.sin(s / 35), 0.05 * math.sin(s / 35)) * CFrame.Angles(rad(-2 + 5 * math.sin(s / 35)), rad(-10), 0), 0.25)
+	Pose.set("LH", CFrame.new(0, 0.1 - 0.1 * math.sin(s / 35), 0.05 * math.sin(s / 35)) * CFrame.Angles(rad(-2 + 5 * math.sin(s / 35)), rad(10), 0), 0.25)
+	Pose.set("Hammer", CFrame.new(0, -1.9, 0.4) * CFrame.Angles(rad(5), 0, 0), 0.25)
+end
+
+Pose.idleE[6] = function()
+	local s = Sig.sine
+	Pose.set("Root", CFrame.new(0, 0, 0.5 * math.cos(s / 35)) * CFrame.Angles(rad(25 - 5 * math.cos(s / 35)), 0, 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(15), 0, 0), 0.25)
+	Pose.set("RS", CFrame.new(-1, 0, -0.7) * CFrame.Angles(rad(160), rad(180), rad(15)), 0.25)
+	Pose.set("LS", CFrame.new(1, 0, -0.7) * CFrame.Angles(rad(160), rad(180), rad(-15)), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.5, -0.5) * CFrame.Angles(rad(-15), rad(-5), 0), 0.25)
+	Pose.set("LH", CFrame.new(0, 0.5, -0.5) * CFrame.Angles(rad(-15), rad(5), 0), 0.25)
+end
+
+Pose.idleE[7] = function()
+	local s = Sig.sine
+	Pose.set("Root", CFrame.new(0, 0, 0.5 * math.cos(s / 50)) * CFrame.Angles(rad(-15 - 5 * math.sin(s / 50)), 0, 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(15 - 5 * math.sin(s / 50)), 0, 0), 0.25)
+	Pose.set("RS", CFrame.Angles(0, rad(15 + 5 * math.sin(s / 50)), rad(35)), 0.25)
+	Pose.set("LS", CFrame.Angles(0, 0, rad(-10 - 5 * math.sin(s / 50))), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.5, -0.5) * CFrame.Angles(rad(15 + 5 * math.sin(s / 50)), rad(-15), 0), 0.25)
+	Pose.set("LH", CFrame.Angles(rad(5 * math.sin(s / 50)), rad(15), 0), 0.25)
+end
+
+Pose.idleE[8] = function()
+	local s = Sig.sine
+	Pose.set("Root", CFrame.new(0, 1 * math.sin(s / 35), 1 * math.cos(s / 35)) * CFrame.Angles(rad(-5 * math.cos(s / 35)), 0, 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(-5 * math.sin(s / 35)), 0, 0), 0.25)
+	Pose.set("RS", CFrame.new(-0.5, 0, -1) * CFrame.Angles(rad(90 + 5 * math.cos(s / 35)), rad(-5), rad(-85 + 2 * math.sin(s / 35))), 0.25)
+	Pose.set("LS", CFrame.new(0.5, 0, -1) * CFrame.Angles(rad(90 + 5 * math.cos(s / 35)), rad(-5), rad(85 + 2 * math.sin(s / 35))), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.5, -0.5) * CFrame.Angles(rad(-15 + 5 * math.cos(s / 35)), 0, 0), 0.25)
+	Pose.set("LH", CFrame.Angles(rad(5 * math.cos(s / 35)), 0, 0), 0.25)
+end
+
+Pose.idleE[9] = function()
+	local s = Sig.sine
+	Pose.set("Root", CFrame.new(0, 0, 0.5 * math.sin(s / 35)) * CFrame.Angles(rad(5 + 5 * math.cos(s / 35)), 0, rad(45)), 0.25)
+	Pose.set("Neck", CFrame.Angles(0, 0, rad(-45)), 0.25)
+	Pose.set("RS", CFrame.new(-0.3, 0, -0.7) * CFrame.Angles(rad(95), 0, rad(45)), 0.25)
+	Pose.set("LS", CFrame.Angles(rad(-25 + 5 * math.cos(s / 35)), 0, rad(-25 + 5 * math.cos(s / 35))), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.5, -0.5) * CFrame.Angles(rad(-15 + 5 * math.sin(s / 35)), 0, rad(5 * math.cos(s / 35))), 0.25)
+	Pose.set("LH", CFrame.Angles(rad(5 * math.sin(s / 35)), 0, rad(-5 + 5 * math.cos(s / 35))), 0.25)
+end
+
+Pose.walkE[5] = function()
+	Pose.stride()
+	local p, xz = Sig.speed, Sig.xz
+	Pose.set("RS", CFrame.new(0, -(0.1 * xz) * math.sin(p / 5), 0) * CFrame.Angles(rad(90 + (2 * xz) * math.cos(p / 5)), 0, rad(25)), 0.25)
+	Pose.set("Hammer", CFrame.new(0, -1.9, 0.4) * CFrame.Angles(rad(5 + 1 * math.cos(p / 5)), 0, 0), 0.25)
+end
+
+Pose.walkE[6] = function()
+	local s, z, x = Sig.sine, Sig.znum, Sig.xnum
+	Pose.set("Root", CFrame.new(0, 0, 0.5 * math.cos(s / 35)) * CFrame.Angles(rad(z * 25), rad(-(x * 25)), 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(-(z * 25) + 1 * math.cos(s / 50)), 0, rad(5 * math.cos(s / 54))), 0.25)
+	Pose.set("RS", CFrame.new(-1, 0, -0.7) * CFrame.Angles(rad(160 + 5 * math.sin(s / 50)), rad(180), rad(15)), 0.25)
+	Pose.set("LS", CFrame.new(0, -0.2 + 0.1 * math.sin(s / 50), 0) * CFrame.Angles(rad(-(z * 15) + 2 * math.cos(s / 54)), 0, rad(-15 - 2 * math.sin(s / 54))), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.5, -0.5 + 0.05 * math.cos(s / 35)) * CFrame.Angles(rad(-(z * 15) + 5 * math.sin(s / 35)), rad(-10), rad(-(x * 15))), 0.25)
+	Pose.set("LH", CFrame.new(0, 0.1, -0.25 + 0.05 * math.cos(s / 35)) * CFrame.Angles(rad(-(z * 15) + 5 * math.cos(s / 35)), rad(10), rad(-(x * 15))), 0.25)
+end
+
+Pose.walkE[7] = function()
+	local s, z, x = Sig.sine, Sig.znum, Sig.xnum
+	Pose.set("Root", CFrame.new(0, 0, 0.5 * math.cos(s / 50)) * CFrame.Angles(rad((z * 35) - 5 * math.sin(s / 50)), rad(-x * 35), 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(rad(-(z * 15) - 5 * math.sin(s / 50)), 0, 0), 0.25)
+	Pose.set("RS", CFrame.new(0, 0, z * 0.5) * CFrame.Angles(rad(-(z * 25)), rad(-(z * 15) + 5 * math.sin(s / 50)), rad(35)), 0.25)
+	Pose.set("LS", CFrame.Angles(rad(-15), 0, rad(-10 - 5 * math.sin(s / 50))), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.5, -0.5) * CFrame.Angles(rad(-(z * 15) + 5 * math.sin(s / 50)), rad(-15), rad(-x * 35)), 0.25)
+	Pose.set("LH", CFrame.Angles(rad(z + 5 * math.sin(s / 50)), rad(15), rad(-x * 35)), 0.25)
+end
+
+Pose.walkE[8] = function()
+	local s, z, x = Sig.sine, Sig.znum, Sig.xnum
+	Pose.set("Root", CFrame.new(0, 1 * math.sin(s / 35), 1 * math.cos(s / 35)) * CFrame.Angles(rad((z * 15) - 5 * math.cos(s / 35)), rad(-x * 15), rad(70)), 0.25)
+	Pose.set("Neck", CFrame.Angles(0, rad((z * 5) - 5 * math.sin(s / 35)), rad(-70)), 0.25)
+	Pose.set("RS", CFrame.new(-0.7, 0, -0.7) * CFrame.Angles(rad(90 + 5 * math.cos(s / 35)), rad(-5), rad(-85 + 2 * math.sin(s / 35))), 0.25)
+	Pose.set("LS", CFrame.Angles(rad(5 * math.cos(s / 35)), rad(-5), rad(-25 + 5 * math.sin(s / 35))), 0.25)
+	Pose.set("RH", CFrame.new(0, 0.5, -0.5) * CFrame.Angles(rad((x * 15) + 5 * math.cos(s / 35)), 0, rad((-z * 15) + 5 * math.cos(s / 35))), 0.25)
+	Pose.set("LH", CFrame.Angles(rad((x * 15) + 5 * math.cos(s / 35)), 0, rad((-z * 15) + 5 * math.cos(s / 35))), 0.25)
+end
+
+function Pose.frame()
+	if Act.job then
+		Act.job()
+		return
+	end
+	if Mode.flying then
+		Pose.kind = "Fly"
+		Pose.fly()
+		return
+	end
+	if Sig.vely > 1 or Sig.vely < -1 then
+		Pose.kind = "Air"
+		Pose.air()
+		return
+	end
+	if Sig.flat < 1 then
+		Pose.kind = "Idle"
+		if Mode.taunt then
+			Pose.taunt()
+			return
+		end
+		local fn
+		if Mode.tab == "Normal" then
+			fn = Pose.idleN[Mode.num]
+		else
+			fn = Pose.idleE[Mode.num]
+		end
+		if fn then fn() end
+		return
+	end
+	Pose.kind = "Walk"
+	if Mode.taunt then
+		Pose.stride()
+		Pose.set("Vuvu", CFrame.new(0.108, 0, 0) * CFrame.Angles(HALF, 0, 0), 0.25)
+		return
+	end
+	if Mode.tab == "Normal" then
+		if Mode.num == 6 then
+			Pose.glide()
+		else
+			Pose.stride()
+		end
+		return
+	end
+	if Mode.num == 2 or Mode.num == 9 then
+		Pose.glide()
+	elseif Pose.walkE[Mode.num] then
+		Pose.walkE[Mode.num]()
+	else
+		Pose.stride()
+	end
+end
+
+local Scene = { hide = CFrame.new(0, -5000, 0), list = {}, seen = {} }
+
+function Scene.drop()
+	local r = Rig.root()
+	local at = r and r.Position or Vector3.new()
+	Scene.hide = CFrame.new(at - Vector3.new(0, CFG.Drop, 0))
+end
+
+local function put(part, at)
+	if not (part and part.Parent) then return end
+	if Scene.seen[part] then return end
+	Scene.seen[part] = true
+	Scene.list[#Scene.list + 1] = { Part = part, CFrame = at }
+end
+
+local function grow(shape, count, hide)
+	if F3X.born > CFG.Cap then return nil end
+	local seed = F3X.call("CreatePart", shape, hide, workspace)
+	if not seed then return nil end
+	F3X.born = F3X.born + 1
+	F3X.call("SetName", { seed }, CFG.Mark)
+	F3X.call("SyncAnchor", { { Part = seed, Anchored = true } })
+	F3X.call("SyncCollision", { { Part = seed, CanCollide = false } })
+	local list = { seed }
+	local misses = 0
+	while #list < count do
+		local want = math.min(CFG.Batch, count - #list)
+		local got = F3X.clone(table.create(want, seed), workspace)
+		if #got > 0 then
+			F3X.born = F3X.born + #got
+			F3X.call("SetName", got, CFG.Mark)
+			for _, p in ipairs(got) do list[#list + 1] = p end
+		end
+		if #got < want then
+			misses = misses + 1
+			if misses >= 3 or F3X.born > CFG.Cap then return nil, list end
+		end
+	end
+	return list, list
+end
+
+local Pool = { list = {}, at = 0 }
+
+function Pool.fill(count, hide)
+	Pool.list = {}
+	Pool.at = 0
+	local got, spare = grow("Normal", count, hide)
+	if not got then
+		if spare and #spare > 0 then F3X.call("Remove", spare) end
+		return false
+	end
+	Pool.list = got
+	return true
+end
+
+function Pool.take(n)
+	if Pool.at + n > #Pool.list then return nil end
+	local out = table.create(n)
+	for i = 1, n do
+		out[i] = Pool.list[Pool.at + i]
+	end
+	Pool.at = Pool.at + n
+	return out
+end
+
+function Pool.rest()
+	local out = {}
+	for _, p in ipairs(Pool.list) do
+		if p and p.Parent then out[#out + 1] = p end
+	end
+	return out
+end
+
+local Gear = { rig = {}, off = {}, rest = {}, blink = 0, shut = 0, shutWas = false }
+
+local RIGS = {
+	{ key = "core", shape = "CORE" },
+	{ key = "coreSq", shape = nil },
+	{ key = "wing1", shape = "WING" }, { key = "wing2", shape = "WING" }, { key = "wing3", shape = "WING" },
+	{ key = "wing4", shape = "WING" }, { key = "wing5", shape = "WING" }, { key = "wing6", shape = "WING" },
+	{ key = "cuff1", shape = "CUFF" }, { key = "cuff2", shape = "CUFF" },
+	{ key = "hammer", shape = "HAMMER" },
+	{ key = "clock", shape = "CLOCK" },
+	{ key = "note1", shape = "NOTE" }, { key = "note2", shape = "NOTE" },
+}
+
+function Gear.blank()
+	Gear.rig = {}
+	Gear.rest = {}
+	Gear.shade = nil
+	Gear.eyeL = nil
+	Gear.eyeR = nil
+	Gear.vuvu = nil
+	Gear.coreAt = nil
+	Gear.coreSqAt = nil
+	Gear.clockAt = nil
+	Gear.n1At = nil
+	Gear.n2At = nil
+	Gear.shutWas = false
+	Gear.shut = 0
+	Gear.blink = 0
+	Gear.wings = {}
+	Gear.down = {}
+end
+
+function Gear.park(part, key)
+	if not (part and part.Parent) then return end
+	if Gear.down[key] then return end
+	if (part.Position - Scene.hide.Position).Magnitude > 2 then
+		put(part, Scene.hide)
+		return
+	end
+	Gear.down[key] = true
+end
+
+function Gear.all()
+	local out = {}
+	for _, r in pairs(Gear.rig) do
+		for _, p in ipairs(r.parts) do
+			if p and p.Parent then out[#out + 1] = p end
+		end
+	end
+	for _, p in ipairs({ Gear.shade, Gear.eyeL, Gear.eyeR, Gear.vuvu }) do
+		if p and p.Parent then out[#out + 1] = p end
+	end
+	return out
+end
+
+function Gear.made()
+	for _, spec in ipairs(RIGS) do
+		local r = Gear.rig[spec.key]
+		if not r then return false end
+		for _, p in ipairs(r.parts) do
+			if not (p and p.Parent) then return false end
+		end
+	end
+	if not (Gear.shade and Gear.shade.Parent) then return false end
+	return true
+end
+
+function Gear.sources()
+	return true
+end
+
+function Gear.weigh()
+	local n = 0
+	for _, spec in ipairs(RIGS) do
+		if spec.shape then
+			n = n + #SHAPE[spec.shape].parts
+		else
+			n = n + 1
+		end
+	end
+	return n + 4
+end
+
+function Gear.make(hide)
+	local pool = Pool.take(Gear.weigh())
+	if not pool then return false end
+	local at = 0
+	local function take()
+		at = at + 1
+		return pool[at]
+	end
+
+	local size, tint, coat = {}, {}, {}
+	Gear.rig = {}
+	Gear.wings = {}
+
+	for _, spec in ipairs(RIGS) do
+		local parts, offs = {}, {}
+		if spec.shape then
+			local sh = SHAPE[spec.shape]
+			local k = sh.grow or 1
+			for i, piece in ipairs(sh.parts) do
+				local p = take()
+				parts[i] = p
+				local c = piece.c
+				offs[i] = CFrame.new(c.Position * k) * (c - c.Position)
+				size[#size + 1] = { Part = p, Size = piece.s * k, CFrame = hide }
+				tint[#tint + 1] = { Part = p, Color = Color3.new(1, 1, 1), UnionColoring = true }
+				coat[#coat + 1] = { Part = p, Material = MAT[piece.mat] or Enum.Material.Neon,
+					Transparency = piece.tr, Reflectance = 0 }
+			end
+			Gear.rig[spec.key] = { parts = parts, offs = offs, span = sh.span * k,
+				tone = sh.parts, at = CFrame.new() }
+		else
+			local p = take()
+			parts[1] = p
+			offs[1] = CFrame.new()
+			size[#size + 1] = { Part = p, Size = Vector3.new(0.572, 0.572, 0.01), CFrame = hide }
+			tint[#tint + 1] = { Part = p, Color = Color3.new(1, 1, 1), UnionColoring = true }
+			coat[#coat + 1] = { Part = p, Material = Enum.Material.Neon, Transparency = 0, Reflectance = 0 }
+			Gear.rig[spec.key] = { parts = parts, offs = offs, span = Vector3.new(0.572, 0.572, 0.01),
+				tone = nil, at = CFrame.new() }
+		end
+	end
+
+	for i = 1, 6 do
+		Gear.wings[i] = { rig = Gear.rig["wing" .. i], seat = CFrame.new(), s2 = CFrame.new(), s1 = CFrame.new() }
+	end
+
+	Gear.shade, Gear.eyeL, Gear.eyeR, Gear.vuvu = take(), take(), take(), take()
+	Gear.rest.eye = Vector3.new(0.1211, 0.2146, 0.1000)
+	Gear.off.eyeL = CFrame.new(-0.22, 0.12, -0.56)
+	Gear.off.eyeR = CFrame.new(0.22, 0.12, -0.56)
+	Gear.off.hammer = CFrame.new()
+	Gear.off.vuvu = CFrame.new()
+
+	size[#size + 1] = { Part = Gear.shade, Size = Vector3.new(1.2, 1.2, 1.2), CFrame = hide }
+	size[#size + 1] = { Part = Gear.eyeL, Size = Gear.rest.eye, CFrame = hide }
+	size[#size + 1] = { Part = Gear.eyeR, Size = Gear.rest.eye, CFrame = hide }
+	size[#size + 1] = { Part = Gear.vuvu, Size = Vector3.new(0.9946, 3.5083, 0.9946), CFrame = hide }
+	tint[#tint + 1] = { Part = Gear.shade, Color = Color3.new(), UnionColoring = true }
+	coat[#coat + 1] = { Part = Gear.shade, Material = Enum.Material.SmoothPlastic, Transparency = 0, Reflectance = 0 }
+	for _, p in ipairs({ Gear.eyeL, Gear.eyeR, Gear.vuvu }) do
+		tint[#tint + 1] = { Part = p, Color = Color3.new(1, 1, 1), UnionColoring = true }
+		coat[#coat + 1] = { Part = p, Material = Enum.Material.Neon, Transparency = 0, Reflectance = 0 }
+	end
+
+	F3X.call("SyncResize", size)
+	F3X.call("SyncColor", tint)
+	F3X.call("SyncMaterial", coat)
+	F3X.call("CreateMeshes", { { Part = Gear.shade }, { Part = Gear.vuvu } })
+	F3X.call("SyncMesh", {
+		{ Part = Gear.shade, MeshType = Enum.MeshType.FileMesh, MeshId = MGSHADOW, TextureId = "",
+			Scale = Vector3.new(0.987, 0.987, 0.987), Offset = Vector3.new(), VertexColor = Vector3.new(1, 1, 1) },
+		{ Part = Gear.vuvu, MeshType = Enum.MeshType.FileMesh, MeshId = MGVUVU, TextureId = "",
+			Scale = Vector3.new(1, 1, 1), Offset = Vector3.new(), VertexColor = Vector3.new(1, 1, 1) },
+	})
+	return Gear.made()
+end
+
+function Gear.lay(rig, at, hidden)
+	if not rig then return end
+	if hidden then
+		if rig.parked then return end
+		local down = true
+		for _, p in ipairs(rig.parts) do
+			if p and p.Parent and (p.Position - Scene.hide.Position).Magnitude > 2 then
+				down = false
+				put(p, Scene.hide)
+			end
+		end
+		rig.parked = down
+		return
+	end
+	rig.parked = false
+	rig.at = at
+	for i, p in ipairs(rig.parts) do
+		put(p, at * rig.offs[i])
+	end
+end
+
+function Gear.place(torso, head, rarm, larm, root)
+	local s = Sig.sine
+	local vis = Sig.vis
+
+	local seat = torso * CFrame.new(0, 1.5 + 0.5 * math.sin(s / 45), 2) * CFrame.Angles(0, 0, rad(-vis))
+	Gear.coreAt = Gear.coreAt and Gear.coreAt:Lerp(seat, 0.2) or seat
+	local sq = Gear.coreAt * CFrame.Angles(0, 0, rad(-vis))
+	Gear.coreSqAt = Gear.coreSqAt and Gear.coreSqAt:Lerp(sq, 0.6) or sq
+	Gear.lay(Gear.rig.core, Gear.coreAt, not Paint.wings)
+	Gear.lay(Gear.rig.coreSq, Gear.coreSqAt, not Paint.wings)
+
+	local want = {}
+	want[1] = torso * CFrame.new(2, 0.5 + 0.5 * math.cos(s / 45), 2.5) * CFrame.Angles(rad(-15 + 2 * math.cos(s / 51.824)), rad(2 * math.cos(s / 52.142)), rad(15 * math.cos(s / 43)))
+	want[4] = torso * CFrame.new(-2, 0.5 + 0.5 * math.cos(s / 45), 2.5) * CFrame.Angles(rad(-15 + -2 * math.cos(s / 51.824)), rad(-2 * math.cos(s / 52.142)), rad(-15 * math.cos(s / 43)))
+
+	for i = 1, 6 do
+		local w = Gear.wings[i]
+		if w then
+			local target = want[i]
+			if not target then
+				local prev = Gear.wings[i - 1]
+				local base = prev and prev.seat or torso
+				if i <= 3 then
+					target = base * CFrame.new(1.5 - 0.5 * math.cos(s / 43), 0.5 * math.cos(s / 45), 1)
+				else
+					target = base * CFrame.new(-1.5 + 0.5 * math.cos(s / 43), 0.5 * math.cos(s / 45), 1)
+				end
+			end
+			w.seat = w.seat:Lerp(target, 0.1)
+			Gear.lay(w.rig, w.seat, not Paint.wings)
+		end
+	end
+
+	local arms = { rarm, larm }
+	for i = 1, 2 do
+		Gear.lay(Gear.rig["cuff" .. i], arms[i] * CFrame.new(0, -0.7, 0), false)
+	end
+
+	put(Gear.shade, head)
+	local shut = Gear.shut > os.clock()
+	if shut ~= Gear.shutWas then
+		Gear.shutWas = shut
+		local full = Gear.rest.eye
+		local aim = shut and Vector3.new(full.X, full.Y * 0.1, full.Z) or full
+		local l, r = Gear.eyeL, Gear.eyeR
+		if l and r and l.Parent and r.Parent then
+			task.spawn(function()
+				F3X.call("SyncResize", {
+					{ Part = l, Size = aim, CFrame = l.CFrame },
+					{ Part = r, Size = aim, CFrame = r.CFrame },
+				})
+			end)
+		end
+	end
+	put(Gear.eyeL, head * Gear.off.eyeL)
+	put(Gear.eyeR, head * Gear.off.eyeR)
+
+	local show = { hammer = false, vuvu = false, clock = false, notes = false }
+	if Mode.taunt then
+		show.vuvu = true
+	elseif Mode.tab == "Normal" then
+		if Mode.num == 7 then show.notes = true end
+	else
+		if Mode.num == 5 then show.hammer = true end
+		if Mode.num == 7 then show.clock = true end
+	end
+
+	local hx = select(1, Pose.cur.Hammer:ToEulerAnglesXYZ())
+	Gear.lay(Gear.rig.hammer, rarm * MGGRIP * CFrame.Angles(MGHAMMERREST - hx, 0, 0) * MGHAMMERFIT, not show.hammer)
+	if show.vuvu then
+		Gear.down.vuvu = false
+		put(Gear.vuvu, rarm * Pose.cur.Vuvu:Inverse())
+	else
+		Gear.park(Gear.vuvu, "vuvu")
+	end
+
+	local aim = CFrame.new((rarm * CFrame.new(0, -2.5, 0)).Position) * CFrame.Angles(rad(-s), rad(s * 1.5), 0)
+	Gear.clockAt = Gear.clockAt and Gear.clockAt:Lerp(aim, 0.1) or aim
+	Gear.lay(Gear.rig.clock, Gear.clockAt, not show.clock)
+
+	local t1 = root * CFrame.new(3, 3 + -1 * math.cos(s / 53.251), 0) * CFrame.Angles(rad(90), rad(15 * math.cos(s / 53.251)), 0)
+	local t2 = root * CFrame.new(-3, 3 + 1 * math.cos(s / 53.251), 0) * CFrame.Angles(rad(90), rad(15 * math.cos(s / 53.251)), rad(180))
+	Gear.n1At = Gear.n1At and Gear.n1At:Lerp(t1, 0.1) or t1
+	Gear.n2At = Gear.n2At and Gear.n2At:Lerp(t2, 0.1) or t2
+	Gear.lay(Gear.rig.note1, Gear.n1At, not show.notes)
+	Gear.lay(Gear.rig.note2, Gear.n2At, not show.notes)
+
+	if os.clock() > Gear.blink and math.random(1, 500) == 1 then
+		Gear.blink = os.clock() + 2.5
+		Gear.shut = os.clock() + 0.5
+	end
+end
+
+
+local function hatLook(h)
+	if h:IsA("MeshPart") then
+		local ms = h.MeshSize
+		local sc = Vector3.new(1, 1, 1)
+		if ms.X > 0 and ms.Y > 0 and ms.Z > 0 then
+			sc = Vector3.new(h.Size.X / ms.X, h.Size.Y / ms.Y, h.Size.Z / ms.Z)
+		end
+		return { mesh = h.MeshId, tex = h.TextureID, scale = sc,
+			offset = Vector3.new(), vc = Vector3.new(1, 1, 1) }
+	end
+	local m = h:FindFirstChildOfClass("SpecialMesh")
+	if m then
+		return { mesh = m.MeshId, tex = m.TextureId, scale = m.Scale,
+			offset = m.Offset, vc = m.VertexColor }
+	end
+	return nil
+end
+
+local function hatHost(h)
+	local c = LP.Character
+	for _, w in ipairs(h:GetChildren()) do
+		if w:IsA("JointInstance") then
+			local other = (w.Part0 == h) and w.Part1 or w.Part0
+			if other and other:IsA("BasePart") and other.Parent == c then return other end
+		end
+	end
+	return c and c:FindFirstChild("Head") or nil
+end
+
+local FXKIND = { "cube", "ball", "wave", "flake" }
+local FXCAP = { cube = 60, ball = 16, wave = 8, flake = 12 }
+local FXTOTAL = 96
+local FXMESH = {
+	wave = { id = MGWAVE, base = MGWAVEBASE },
+	flake = { id = MGFLAKE, base = MGFLAKEBASE },
+}
+local FXMIN = Vector3.new(0.05, 0.05, 0.05)
+local FXSEED = Vector3.new(0.01, 0.01, 0.01)
+
+local Fx = { bank = {}, live = {}, want = {}, flex = {}, coat = {}, tint = {} }
+
+local Body = {
+	ready = false,
+	busy = false,
+	part = {},
+	skin = {},
+	masked = {},
+	was = {},
+	tone = {},
+	caps = {},
+	shirt = nil,
+	graphic = "",
+}
+
+function Body.blank()
+	Fx.blank()
+	Body.ready = false
+	Body.part = {}
+	Body.tone = {}
+	Body.caps = {}
+	Body.shirt = nil
+end
+
+function Body.all()
+	local out = {}
+	for _, b in ipairs(BONES) do
+		local p = Body.part[b]
+		if p and p.Parent then out[#out + 1] = p end
+	end
+	for _, cap in ipairs(Body.caps) do
+		if cap.part and cap.part.Parent then out[#out + 1] = cap.part end
+	end
+	if Body.shirt and Body.shirt.Parent then out[#out + 1] = Body.shirt end
+	for _, p in ipairs(Gear.all()) do out[#out + 1] = p end
+	for _, p in ipairs(Fx.all()) do out[#out + 1] = p end
+	return out
+end
+
+function Body.keep()
+	local set = {}
+	for _, p in ipairs(Body.all()) do set[p] = true end
+	return set
+end
+
+function Body.made()
+	for _, b in ipairs(BONES) do
+		local p = Body.part[b]
+		if not (p and p.Parent) then return false end
+	end
+	return Gear.made() and Fx.made()
+end
+
+function Body.read()
+	local real = Rig.limbs()
+	if not real then return false end
+	local pair = { head = "Head", torso = "Torso", larm = "Left Arm", rarm = "Right Arm", lleg = "Left Leg", rleg = "Right Leg" }
+	for bone, name in pairs(pair) do
+		Body.tone[bone] = real[name].Color
+	end
+	local c = Rig.body()
+	if not c then return false end
+	Body.graphic = ""
+	local g = c:FindFirstChildOfClass("ShirtGraphic")
+	if g and g.Graphic ~= "" then Body.graphic = g.Graphic end
+	Body.caps = {}
+	if CFG.Body.Hats then
+		for _, a in ipairs(c:GetChildren()) do
+			if a:IsA("Accessory") and #Body.caps < CFG.Body.HatMax then
+				local h = a:FindFirstChild("Handle")
+				if h and h:IsA("BasePart") then
+					local host = hatHost(h)
+					local look = hatLook(h)
+					if host and look then
+						Body.caps[#Body.caps + 1] = {
+							src = h, bone = BONEOF[host.Name] or "head",
+							off = host.CFrame:Inverse() * h.CFrame, look = look,
+							size = h.Size, tone = h.Color, mat = h.Material, ref = h.Reflectance,
+						}
+					end
+				end
+			end
+		end
+	end
+	return true
+end
+
+function Body.mask()
+	local real = Rig.limbs()
+	if not real then return end
+	for _, n in ipairs(LIMBS) do
+		local p = real[n]
+		if p then
+			if Body.masked[p] == nil then Body.masked[p] = p.LocalTransparencyModifier end
+			pcall(function() p.LocalTransparencyModifier = 1 end)
+		end
+	end
+	local c = Rig.body()
+	if not c then return end
+	local jobs = {}
+	for _, d in ipairs(c:GetDescendants()) do
+		if d:IsA("BasePart") and not d:FindFirstAncestorOfClass("Tool") and d.Transparency < 1 then
+			if Body.was[d] == nil then Body.was[d] = d.Transparency end
+			jobs[#jobs + 1] = { Part = d, Material = d.Material, Transparency = 1, Reflectance = d.Reflectance }
+		end
+	end
+	if #jobs > 0 then F3X.call("SyncMaterial", jobs) end
+	local skins = {}
+	for _, d in ipairs(c:GetDescendants()) do
+		if (d:IsA("Decal") or d:IsA("Texture")) and d.Parent and d.Parent:IsA("BasePart")
+			and not d.Parent:FindFirstAncestorOfClass("Tool") then
+			if Body.skin[d] == nil then Body.skin[d] = d.Transparency end
+			pcall(function() d.Transparency = 1 end)
+			skins[#skins + 1] = { Part = d.Parent,
+				TextureType = d:IsA("Texture") and "Texture" or "Decal",
+				Face = d.Face, Transparency = 1 }
+		end
+	end
+	for _, one in ipairs(skins) do F3X.call("SyncTexture", { one }) end
+end
+
+function Body.unmask()
+	local jobs = {}
+	for d, t in pairs(Body.was) do
+		if d and d.Parent and d:IsDescendantOf(workspace) then
+			jobs[#jobs + 1] = { Part = d, Material = d.Material, Transparency = t, Reflectance = d.Reflectance }
+		end
+	end
+	Body.was = {}
+	if #jobs > 0 then F3X.call("SyncMaterial", jobs) end
+	for p, v in pairs(Body.masked) do
+		if p and p.Parent then pcall(function() p.LocalTransparencyModifier = v end) end
+	end
+	Body.masked = {}
+	local skins = {}
+	for d, t in pairs(Body.skin) do
+		if d and d.Parent and d.Parent:IsA("BasePart") then
+			pcall(function() d.Transparency = t end)
+			skins[#skins + 1] = { Part = d.Parent,
+				TextureType = d:IsA("Texture") and "Texture" or "Decal",
+				Face = d.Face, Transparency = t }
+		end
+	end
+	Body.skin = {}
+	for _, one in ipairs(skins) do F3X.call("SyncTexture", { one }) end
+end
+
+function Body.loose()
+	local jobs = {}
+	for _, p in ipairs(Body.all()) do
+		if p.CanCollide then jobs[#jobs + 1] = { Part = p, CanCollide = false } end
+	end
+	if #jobs > 0 then F3X.call("SyncCollision", jobs) end
+end
+
+function Body.keepMask()
+	local real = Rig.limbs()
+	if not real then return end
+	for _, n in ipairs(LIMBS) do
+		local p = real[n]
+		if p and p.LocalTransparencyModifier < 1 then
+			pcall(function() p.LocalTransparencyModifier = 1 end)
+		end
+	end
+	for d in pairs(Body.skin) do
+		if d and d.Parent and d.Transparency < 1 then
+			pcall(function() d.Transparency = 1 end)
+		end
+	end
+end
+
+function Body.make()
+	if not Rig.limbs() then return false end
+	Scene.drop()
+	local hide = Scene.hide
+	Body.blank()
+	Gear.blank()
+	if not Body.read() then return false end
+	F3X.purge({})
+
+	local shirtOn = CFG.Body.Shirt.on and Body.graphic ~= ""
+	local slots = #BONES + #Body.caps + (shirtOn and 1 or 0)
+	if not Pool.fill(slots + Gear.weigh() + FXTOTAL, hide) then return false end
+	local pool = Pool.take(slots)
+	if not pool then
+		local spare = Pool.rest()
+		if #spare > 0 then F3X.call("Remove", spare) end
+		return false
+	end
+
+	local at = 0
+	local function take()
+		at = at + 1
+		return pool[at]
+	end
+	local size, tint, coat, shell, mesh, made, skin = {}, {}, {}, {}, {}, {}, {}
+	for _, bone in ipairs(BONES) do
+		local p = take()
+		Body.part[bone] = p
+		size[#size + 1] = { Part = p, Size = MGSIZE[bone], CFrame = hide }
+		tint[#tint + 1] = { Part = p, Color = Body.tone[bone] or Color3.new(1, 1, 1), UnionColoring = true }
+		coat[#coat + 1] = { Part = p, Material = Enum.Material.SmoothPlastic, Transparency = 0, Reflectance = 0 }
+		shell[#shell + 1] = { Part = p }
+		if bone == "head" then
+			mesh[#mesh + 1] = { Part = p, MeshType = Enum.MeshType.Head, MeshId = "", TextureId = "",
+				Scale = Vector3.new(1.25, 1.25, 1.25), Offset = Vector3.new(), VertexColor = Vector3.new(1, 1, 1) }
+		else
+			mesh[#mesh + 1] = { Part = p, MeshType = Enum.MeshType.FileMesh,
+				MeshId = (bone == "torso") and MGTORSO or MGLIMB, TextureId = "",
+				Scale = Vector3.new(1, 1, 1), Offset = Vector3.new(), VertexColor = Vector3.new(1, 1, 1) }
+		end
+	end
+	for _, cap in ipairs(Body.caps) do
+		local p = take()
+		cap.part = p
+		size[#size + 1] = { Part = p, Size = cap.size, CFrame = hide }
+		tint[#tint + 1] = { Part = p, Color = cap.tone, UnionColoring = true }
+		coat[#coat + 1] = { Part = p, Material = cap.mat, Transparency = 0, Reflectance = cap.ref }
+		shell[#shell + 1] = { Part = p }
+		mesh[#mesh + 1] = { Part = p, MeshType = Enum.MeshType.FileMesh, MeshId = cap.look.mesh,
+			TextureId = cap.look.tex, Scale = cap.look.scale, Offset = cap.look.offset,
+			VertexColor = cap.look.vc }
+	end
+	if shirtOn then
+		Body.shirt = take()
+		size[#size + 1] = { Part = Body.shirt, Size = CFG.Body.Shirt.size, CFrame = hide }
+		coat[#coat + 1] = { Part = Body.shirt, Material = Enum.Material.SmoothPlastic,
+			Transparency = 1, Reflectance = 0 }
+		made[#made + 1] = { Part = Body.shirt, TextureType = "Decal", Face = Enum.NormalId.Front }
+		skin[#skin + 1] = { Part = Body.shirt, TextureType = "Decal", Face = Enum.NormalId.Front,
+			Texture = Body.graphic, Transparency = 0 }
+	end
+	F3X.call("SyncResize", size)
+	F3X.call("SyncColor", tint)
+	F3X.call("SyncMaterial", coat)
+	if #shell > 0 then
+		F3X.call("CreateMeshes", shell)
+		F3X.call("SyncMesh", mesh)
+	end
+	if #made > 0 then
+		F3X.call("CreateTextures", made)
+		F3X.call("SyncTexture", skin)
+	end
+
+	if not Gear.make(hide) then
+		local junk = Pool.rest()
+		if #junk > 0 then F3X.call("Remove", junk) end
+		Body.blank()
+		Gear.blank()
+		return false
+	end
+
+	if not Fx.make(hide) then
+		local junk = Pool.rest()
+		if #junk > 0 then F3X.call("Remove", junk) end
+		Body.blank()
+		Gear.blank()
+		return false
+	end
+
+	local everything = Body.all()
+	F3X.call("SetName", everything, CFG.Mark)
+	F3X.settle(everything)
+	F3X.purge(Body.keep())
+	Body.mask()
+	Pose.reset()
+	Body.ready = true
+	return true
+end
+
+function Body.build()
+	if Body.busy then return false end
+	Body.busy = true
+	local ok = false
+	pcall(function() ok = Body.make() end)
+	Body.busy = false
+	return ok
+end
+
+function Body.wipe()
+	local dead = Body.all()
+	Body.blank()
+	Gear.blank()
+	if #dead > 0 then F3X.call("Remove", dead) end
+end
+
+local Tone = { one = nil, two = nil, mat = nil, fade = -1 }
+
+function Tone.push()
+	if not Body.ready then return end
+	if Tone.one == Paint.one and Tone.two == Paint.two and Tone.mat == Paint.mat and Tone.fade == Paint.fade then
+		return
+	end
+	Tone.one, Tone.two, Tone.mat, Tone.fade = Paint.one, Paint.two, Paint.mat, Paint.fade
+	local tint, coat = {}, {}
+	local function dye(p, c, m, f)
+		if not (p and p.Parent) then return end
+		tint[#tint + 1] = { Part = p, Color = c, UnionColoring = true }
+		coat[#coat + 1] = { Part = p, Material = m or Paint.mat, Transparency = f or Paint.fade, Reflectance = 0 }
+	end
+	for key, r in pairs(Gear.rig) do
+		for i, p in ipairs(r.parts) do
+			local piece = r.tone and r.tone[i]
+			local which = piece and piece.tone or 1
+			local col = (which == 2) and Paint.two or Paint.one
+			if key == "coreSq" then col = Paint.two end
+			local keepMat = piece and (piece.mat == "Glass" or piece.mat == "Marble") and MAT[piece.mat] or nil
+			local keepFade = piece and piece.tr > 0 and piece.tr or nil
+			dye(p, col, keepMat, keepFade)
+		end
+	end
+	dye(Gear.eyeL, Paint.one)
+	dye(Gear.eyeR, Paint.one)
+	dye(Gear.vuvu, Paint.one)
+	if #tint > 0 then
+		F3X.call("SyncColor", tint)
+		F3X.call("SyncMaterial", coat)
+	end
+end
+
+local Move = { bv = nil, bg = nil, x = 0, y = 0, z = 0 }
+
+function Move.down(k)
+	if UserInputService:GetFocusedTextBox() then return false end
+	return UserInputService:IsKeyDown(Enum.KeyCode[k])
+end
+
+function Move.drop()
+	if Move.bv then pcall(function() Move.bv:Destroy() end) end
+	if Move.bg then pcall(function() Move.bg:Destroy() end) end
+	Move.bv = nil
+	Move.bg = nil
+	Move.x, Move.y, Move.z = 0, 0, 0
+	local hum = Rig.hum()
+	if hum then pcall(function() hum.PlatformStand = false end) end
+end
+
+function Move.step()
+	local hum = Rig.hum()
+	local root = Rig.root()
+	if not (hum and root) then return end
+	if Mode.taunt then
+		hum.WalkSpeed, hum.JumpPower, hum.HipHeight = 16, 50, 0
+	else
+		hum.WalkSpeed, hum.JumpPower, hum.HipHeight = Paint.ws, Paint.jp, Paint.hh
+	end
+	if not Mode.flying then
+		if Move.bv or Move.bg then Move.drop() end
+		return
+	end
+	hum.PlatformStand = true
+	if not (Move.bv and Move.bv.Parent) then
+		local bv = Instance.new("BodyVelocity")
+		bv.MaxForce = Vector3.new(1e8, 1e8, 1e8)
+		bv.P = 100000000
+		bv.Velocity = Vector3.new()
+		bv.Parent = root
+		Move.bv = bv
+	end
+	if not (Move.bg and Move.bg.Parent) then
+		local bg = Instance.new("BodyGyro")
+		bg.MaxTorque = Vector3.new(1e8, 1e8, 1e8)
+		bg.P = 100000000
+		bg.D = 10000
+		bg.Parent = root
+		Move.bg = bg
+	end
+	local cam = workspace.CurrentCamera
+	if cam then Move.bg.CFrame = cam.CFrame.Rotation end
+	if Move.down("W") then Move.z = -1 end
+	if Move.down("A") then Move.x = -1 end
+	if Move.down("S") then Move.z = 1 end
+	if Move.down("D") then Move.x = 1 end
+	if Move.down("Q") then Move.y = -1 end
+	if Move.down("Space") then Move.y = 1 end
+	if not Move.down("W") and not Move.down("S") then Move.z = 0 end
+	if not Move.down("A") and not Move.down("D") then Move.x = 0 end
+	if not Move.down("Q") and not Move.down("Space") then Move.y = 0 end
+	if cam then
+		local sp = CFG.Fly.Speed
+		Move.bv.Velocity = (cam.CFrame.Rotation * CFrame.new(Move.x * sp, Move.y * sp, Move.z * sp)).Position
+	end
+end
+
+local Gate = { chore = 0, busy = false, fails = 0 }
+local Power = { on = false, dead = false, links = {} }
+local Push = { busy = 0, last = 0 }
+
+local FXEASE = {}
+
+function FXEASE.lin(t)
+	return t
+end
+
+function FXEASE.sineOut(t)
+	return math.sin(t * HALF)
+end
+
+function FXEASE.quadOut(t)
+	return 1 - (1 - t) * (1 - t)
+end
+
+function FXEASE.quintOut(t)
+	local u = 1 - t
+	return 1 - u * u * u * u * u
+end
+
+function Fx.blank()
+	Fx.bank = {}
+	Fx.live = {}
+	table.clear(Fx.want)
+	table.clear(Fx.flex)
+	table.clear(Fx.coat)
+	table.clear(Fx.tint)
+end
+
+function Fx.all()
+	local out = {}
+	for _, k in ipairs(FXKIND) do
+		local row = Fx.bank[k]
+		if row then
+			for _, e in ipairs(row) do
+				if e.part and e.part.Parent then out[#out + 1] = e.part end
+			end
+		end
+	end
+	return out
+end
+
+function Fx.made()
+	for _, k in ipairs(FXKIND) do
+		local row = Fx.bank[k]
+		if not row or #row < FXCAP[k] then return false end
+		for _, e in ipairs(row) do
+			if not (e.part and e.part.Parent) then return false end
+		end
+	end
+	return true
+end
+
+function Fx.meshRow(part, kind, scale)
+	return { Part = part, MeshType = Enum.MeshType.FileMesh, MeshId = FXMESH[kind].id,
+		TextureId = "", Scale = scale, Offset = Vector3.new(), VertexColor = Vector3.new(1, 1, 1) }
+end
+
+function Fx.make(hide)
+	Fx.blank()
+	local size, coat, shell, mesh = {}, {}, {}, {}
+	for _, k in ipairs(FXKIND) do
+		local pool = Pool.take(FXCAP[k])
+		if not pool then return false end
+		local row = {}
+		for _, p in ipairs(pool) do
+			row[#row + 1] = { part = p, free = true, fade = 1 }
+			size[#size + 1] = { Part = p, Size = FXMIN, CFrame = hide }
+			coat[#coat + 1] = { Part = p, Material = Enum.Material.Neon, Transparency = 1, Reflectance = 0 }
+			if FXMESH[k] then
+				shell[#shell + 1] = { Part = p }
+				mesh[#mesh + 1] = Fx.meshRow(p, k, FXSEED)
+			elseif k == "ball" then
+				shell[#shell + 1] = { Part = p }
+				mesh[#mesh + 1] = { Part = p, MeshType = Enum.MeshType.Sphere, MeshId = "", TextureId = "",
+					Scale = Vector3.new(1, 1, 1), Offset = Vector3.new(), VertexColor = Vector3.new(1, 1, 1) }
+			end
+		end
+		Fx.bank[k] = row
+	end
+	F3X.call("SyncResize", size)
+	F3X.call("SyncMaterial", coat)
+	if #shell > 0 then
+		F3X.call("CreateMeshes", shell)
+		F3X.call("SyncMesh", mesh)
+	end
+	return true
+end
+
+function Fx.take(kind)
+	local row = Fx.bank[kind]
+	if not row then return nil end
+	for _, e in ipairs(row) do
+		if e.free then
+			e.free = false
+			return e
+		end
+	end
+	return nil
+end
+
+function Fx.add(kind, job)
+	if not Body.ready then return nil end
+	local e = Fx.take(kind)
+	if not e then return nil end
+	job.slot = e
+	job.kind = kind
+	job.t0 = os.clock()
+	job.ease = job.ease or FXEASE.lin
+	job.tr0 = job.tr0 or 0
+	job.tr1 = job.tr1 or 1
+	job.mat = job.mat or Paint.mat
+	job.s0 = job.s0 or FXMIN
+	job.s1 = job.s1 or FXMIN
+	job.cf1 = job.cf1 or job.cf0
+	Fx.live[#Fx.live + 1] = job
+	Fx.tint[#Fx.tint + 1] = { Part = e.part, Color = job.tone or Paint.one, UnionColoring = true }
+	e.fade = -1
+	return job
+end
+
+function Fx.fat(v)
+	return Vector3.new(math.max(v.X, 0.05), math.max(v.Y, 0.05), math.max(v.Z, 0.05))
+end
+
+function Fx.step(now)
+	table.clear(Fx.want)
+	local i = 1
+	while i <= #Fx.live do
+		local job = Fx.live[i]
+		local e = job.slot
+		local p = e.part
+		local k = (now - job.t0) / job.dur
+		if not (p and p.Parent) then
+			e.free = true
+			table.remove(Fx.live, i)
+		elseif k >= 1 then
+			e.free = true
+			e.fade = 1
+			Fx.want[#Fx.want + 1] = { Part = p, Size = FXMIN, CFrame = Scene.hide }
+			Fx.coat[#Fx.coat + 1] = { Part = p, Material = Enum.Material.Neon, Transparency = 1, Reflectance = 0 }
+			if FXMESH[job.kind] then
+				Fx.flex[#Fx.flex + 1] = Fx.meshRow(p, job.kind, FXSEED)
+			end
+			table.remove(Fx.live, i)
+		else
+			local q = job.ease(k)
+			local cf = job.cf0:Lerp(job.cf1, q)
+			if FXMESH[job.kind] then
+				Fx.want[#Fx.want + 1] = { Part = p, Size = FXMIN, CFrame = cf }
+				Fx.flex[#Fx.flex + 1] = Fx.meshRow(p, job.kind, Fx.fat(job.s0:Lerp(job.s1, q)) / FXMESH[job.kind].base)
+			else
+				Fx.want[#Fx.want + 1] = { Part = p, Size = Fx.fat(job.s0:Lerp(job.s1, q)), CFrame = cf }
+			end
+			local tr = math.floor((job.tr0 + (job.tr1 - job.tr0) * q) * 20 + 0.5) / 20
+			if tr ~= e.fade then
+				e.fade = tr
+				Fx.coat[#Fx.coat + 1] = { Part = p, Material = job.mat, Transparency = tr, Reflectance = 0 }
+			end
+			i = i + 1
+		end
+	end
+end
+
+function Fx.flush()
+	if #Fx.tint > 0 then
+		local batch = table.move(Fx.tint, 1, #Fx.tint, 1, {})
+		table.clear(Fx.tint)
+		F3X.call("SyncColor", batch)
+	end
+	if #Fx.want > 0 then
+		local batch = table.move(Fx.want, 1, #Fx.want, 1, {})
+		table.clear(Fx.want)
+		F3X.call("SyncResize", batch)
+	end
+	if #Fx.flex > 0 then
+		local batch = table.move(Fx.flex, 1, #Fx.flex, 1, {})
+		table.clear(Fx.flex)
+		F3X.call("SyncMesh", batch)
+	end
+	if #Fx.coat > 0 then
+		local batch = table.move(Fx.coat, 1, #Fx.coat, 1, {})
+		table.clear(Fx.coat)
+		F3X.call("SyncMaterial", batch)
+	end
+end
+
+function Fx.rnd(a, b)
+	return a + math.random() * (b - a)
+end
+
+function Fx.vary(x)
+	return 1 + Fx.rnd(-x, x)
+end
+
+function Fx.spin()
+	return CFrame.Angles(Fx.rnd(-PI, PI) * 2, Fx.rnd(-PI, PI) * 2, Fx.rnd(-PI, PI) * 2)
+end
+
+function Fx.yaw()
+	return CFrame.Angles(0, Fx.rnd(-PI, PI) * 2, 0)
+end
+
+function Fx.skip()
+	local out = { Rig.body() }
+	for _, p in ipairs(Body.all()) do out[#out + 1] = p end
+	local par = RaycastParams.new()
+	par.FilterType = Enum.RaycastFilterType.Exclude
+	par.FilterDescendantsInstances = out
+	par.IgnoreWater = true
+	return par
+end
+
+function Fx.ground(from, far, par)
+	local hit = workspace:Raycast(from, Vector3.new(0, -(far or 500), 0), par or Fx.skip())
+	if hit then return hit.Position, true end
+	return from - Vector3.new(0, 3, 0), false
+end
+
+function Fx.streak(at, reach, life)
+	local cf = CFrame.new(at) * Fx.spin()
+	Fx.add("cube", {
+		cf0 = cf,
+		cf1 = cf * CFrame.new(0, 0, -reach),
+		s0 = Vector3.new(0.25, 0.25, reach * 0.4),
+		s1 = Vector3.new(0.05, 0.05, reach * 0.12),
+		dur = life,
+		ease = FXEASE.quintOut,
+		tone = Paint.two,
+		mat = Enum.Material.Neon,
+	})
+end
+
+function Fx.shard(at, span, life, tone)
+	local cf = CFrame.new(at) * Fx.spin()
+	Fx.add("cube", {
+		cf0 = cf,
+		cf1 = cf * Fx.spin(),
+		s0 = Vector3.new(span, span, span),
+		s1 = FXMIN,
+		tr0 = 0.5,
+		dur = life,
+		tone = tone,
+		mat = Enum.Material.Neon,
+	})
+end
+
+function Fx.pillar(at, tall, life)
+	local cf = CFrame.new(at) * Fx.spin()
+	Fx.add("cube", {
+		cf0 = cf,
+		cf1 = cf,
+		s0 = Vector3.new(0.25, tall, 0.25),
+		s1 = Vector3.new(0.05, tall, 0.05),
+		dur = life,
+		ease = FXEASE.sineOut,
+		tone = Paint.one,
+	})
+end
+
+function Fx.blade(at, span, life)
+	local cf = CFrame.new(at) * Fx.spin()
+	Fx.add("cube", {
+		cf0 = cf,
+		cf1 = cf,
+		s0 = FXMIN,
+		s1 = Vector3.new(0.07, 79.61 * span, 78.822 * span),
+		dur = life,
+		ease = FXEASE.quintOut,
+		tone = Paint.two,
+	})
+end
+
+function Fx.cloud(at, span, life, rise)
+	local cf = CFrame.new(at) * Fx.spin()
+	Fx.add("cube", {
+		cf0 = cf,
+		cf1 = cf * CFrame.new(0, rise or 0, 0) * Fx.spin(),
+		s0 = Vector3.new(span, span, span),
+		s1 = FXMIN,
+		tr0 = Paint.fade,
+		dur = life,
+		ease = FXEASE.sineOut,
+		tone = Paint.one,
+	})
+end
+
+function Fx.disc(at, wide, life)
+	Fx.add("ball", {
+		cf0 = CFrame.new(at) * Fx.yaw(),
+		s0 = Vector3.new(wide, 0.1, wide),
+		s1 = Vector3.new(wide, 0.1, wide),
+		tr0 = 0.5,
+		dur = life,
+	})
+end
+
+function Fx.beam(at, wide, tall, life)
+	local cf = CFrame.new(at) * Fx.yaw()
+	Fx.add("ball", {
+		cf0 = cf,
+		cf1 = cf,
+		s0 = Vector3.new(wide, wide, wide),
+		s1 = Vector3.new(wide, tall, wide),
+		tr0 = 0.5,
+		dur = life,
+		tone = Paint.two,
+	})
+end
+
+function Fx.wave(at, span, life)
+	Fx.add("wave", {
+		cf0 = CFrame.new(at) * Fx.yaw(),
+		cf1 = CFrame.new(at) * Fx.yaw(),
+		s0 = FXMIN,
+		s1 = Vector3.new(11.062, 2.421, 12.773) * span,
+		dur = life,
+		ease = FXEASE.sineOut,
+		tone = Paint.one,
+	})
+end
+
+function Fx.frost(at, from, to, life, fade, ease)
+	Fx.add("flake", {
+		cf0 = CFrame.new(at.Position) * Fx.yaw(),
+		cf1 = CFrame.new(at.Position) * Fx.yaw(),
+		s0 = from,
+		s1 = to,
+		tr0 = fade or Paint.fade,
+		tr1 = 1,
+		dur = life,
+		ease = ease or FXEASE.quadOut,
+		tone = Paint.one,
+	})
+end
+
+function Act.run(fn)
+	if Act.busy or not (Power.on and Body.ready and F3X.live()) then return end
+	Act.busy = true
+	task.spawn(function()
+		pcall(fn)
+		Act.job = nil
+		Act.busy = false
+	end)
+end
+
+function Act.hold(n, job)
+	Act.job = job
+	for _ = 1, n do
+		if not (Act.busy and Power.on and Body.ready) then return false end
+		RunService.Heartbeat:Wait()
+	end
+	return true
+end
+
+function Act.rest(t)
+	local stop = os.clock() + t
+	repeat
+		if not (Act.busy and Power.on and Body.ready) then return false end
+		RunService.Heartbeat:Wait()
+	until os.clock() > stop
+	return true
+end
+
+function Act.side(fn)
+	task.spawn(function()
+		pcall(fn)
+	end)
+end
+
+local Hurt = { insta = false, last = {} }
+
+function Hurt.hit(at, range, amount)
+	if not CFG.Hurt.On then return end
+	local now = os.clock()
+	for _, who in ipairs(Players:GetPlayers()) do
+		if who ~= LP then
+			local c = who.Character
+			local r = c and c:FindFirstChild("HumanoidRootPart")
+			local h = c and c:FindFirstChildOfClass("Humanoid")
+			if r and h and h.Health > 0 then
+				local d = r.Position - at
+				if math.abs(d.X) <= range and math.abs(d.Y) <= range and math.abs(d.Z) <= range then
+					if now - (Hurt.last[who] or 0) >= CFG.Hurt.Gap then
+						Hurt.last[who] = now
+						if Hurt.insta or amount >= h.Health then
+							Admin.send(string.format(CFG.Cmd.Kill, who.Name))
+						else
+							Admin.send(string.format(CFG.Cmd.Hurt, who.Name, math.floor(amount)))
+						end
+					end
+				end
+			end
+		end
+	end
+end
+
+local Atk = { swing = 1 }
+
+function Atk.arms()
+	local root = Rig.root()
+	if not root then return nil end
+	local torso, _, ra, la = Pose.world(root.CFrame)
+	return root.CFrame, torso, ra, la
+end
+
+function Atk.swipeA()
+	Pose.set("Root", CFrame.Angles(math.rad(-5), 0, math.rad(-15)), 1)
+	Pose.set("Neck", CFrame.Angles(math.rad(5), 0, math.rad(15)), 1)
+	Pose.set("RS", CFrame.new(0, 0.5, 0) * CFrame.Angles(math.rad(145), 0, math.rad(45)) * CFrame.Angles(0, math.rad(-15), 0), 1)
+	Pose.set("LS", CFrame.Angles(0, 0, math.rad(-5)), 1)
+	Pose.set("RH", CFrame.Angles(math.rad(-5), 0, math.rad(5)), 1)
+	Pose.set("LH", CFrame.Angles(math.rad(-5), 0, 0), 1)
+	Pose.set("Vuvu", CFrame.new(0.108, 0, 0) * CFrame.Angles(HALF, 0, 0), 0.25)
+end
+
+function Atk.swipeB()
+	Pose.set("Root", CFrame.Angles(math.rad(-5), 0, math.rad(15)), 1)
+	Pose.set("Neck", CFrame.Angles(math.rad(5), 0, math.rad(-15)), 1)
+	Pose.set("RS", CFrame.Angles(0, 0, math.rad(5)), 1)
+	Pose.set("LS", CFrame.new(0, 0.5, 0) * CFrame.Angles(math.rad(145), 0, math.rad(-45)) * CFrame.Angles(0, math.rad(15), 0), 1)
+	Pose.set("RH", CFrame.Angles(math.rad(-5), 0, 0), 1)
+	Pose.set("LH", CFrame.Angles(math.rad(-5), 0, math.rad(-5)), 1)
+	Pose.set("Vuvu", CFrame.new(0.108, 0, 0) * CFrame.Angles(HALF, 0, 0), 0.25)
+end
+
+function Atk.restA()
+	Pose.set("Root", CFrame.Angles(math.rad(5), 0, math.rad(15)), 0.5)
+	Pose.set("Neck", CFrame.Angles(math.rad(5), 0, math.rad(-15)), 0.5)
+	Pose.set("RS", CFrame.new(-0.5, -0.5, -0.5) * CFrame.Angles(math.rad(45), 0, math.rad(-45)), 0.5)
+	Pose.set("LS", CFrame.Angles(0, 0, math.rad(-5)), 0.5)
+	Pose.set("RH", CFrame.Angles(math.rad(5), 0, math.rad(5)), 0.5)
+	Pose.set("LH", CFrame.Angles(math.rad(5), 0, 0), 0.5)
+	Pose.set("Vuvu", CFrame.new(0.108, 0, 0) * CFrame.Angles(HALF, 0, 0), 0.25)
+end
+
+function Atk.restB()
+	Pose.set("Root", CFrame.Angles(math.rad(5), 0, math.rad(-15)), 0.5)
+	Pose.set("Neck", CFrame.Angles(math.rad(5), 0, math.rad(15)), 0.5)
+	Pose.set("RS", CFrame.Angles(0, 0, math.rad(5)), 0.5)
+	Pose.set("LS", CFrame.new(0.5, -0.5, -0.5) * CFrame.Angles(math.rad(45), 0, math.rad(45)), 0.5)
+	Pose.set("RH", CFrame.Angles(math.rad(5), 0, 0), 0.5)
+	Pose.set("LH", CFrame.Angles(math.rad(5), 0, math.rad(-5)), 0.5)
+	Pose.set("Vuvu", CFrame.new(0.108, 0, 0) * CFrame.Angles(HALF, 0, 0), 0.25)
+end
+
+function Atk.heaveUp()
+	Pose.set("Root", CFrame.new(0, 0, -0.5) * CFrame.Angles(math.rad(15), 0, 0), 1)
+	Pose.set("Neck", CFrame.Angles(math.rad(15), 0, 0), 1)
+	Pose.set("RS", CFrame.new(-1, 0, -0.7) * CFrame.Angles(math.rad(160), PI, math.rad(15)), 1)
+	Pose.set("LS", CFrame.new(1, 0, -0.7) * CFrame.Angles(math.rad(160), PI, math.rad(-15)), 1)
+	Pose.set("RH", CFrame.new(0, 0.5, -1) * CFrame.Angles(math.rad(-15), 0, 0), 1)
+	Pose.set("LH", CFrame.new(0, 0.5, -1) * CFrame.Angles(math.rad(-15), 0, 0), 1)
+	Pose.set("Vuvu", CFrame.new(0.108, 0, 0) * CFrame.Angles(HALF, 0, 0), 0.25)
+end
+
+function Atk.heaveOut()
+	Pose.set("Root", CFrame.new(0, 0.4, -0.08) * CFrame.Angles(math.rad(-25), 0, 0), 0.5)
+	Pose.set("Neck", CFrame.Angles(math.rad(-5), 0, 0), 0.5)
+	Pose.set("RS", CFrame.Angles(math.rad(70), math.rad(-10), HALF), 0.5)
+	Pose.set("LS", CFrame.Angles(math.rad(70), math.rad(10), -HALF), 0.5)
+	Pose.set("RH", CFrame.Angles(math.rad(-25), 0, math.rad(5)), 0.5)
+	Pose.set("LH", CFrame.Angles(math.rad(-25), 0, math.rad(-5)), 0.5)
+	Pose.set("Vuvu", CFrame.new(0.108, 0, 0) * CFrame.Angles(HALF, 0, 0), 0.25)
+end
+
+function Atk.hammerUp()
+	Pose.set("Root", CFrame.Angles(math.rad(-25), 0, 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(0, 0, 0), 0.25)
+	Pose.set("RS", CFrame.new(-0.8, 1, 1) * CFrame.Angles(math.rad(-140), 0, math.rad(-25)), 0.25)
+	Pose.set("LS", CFrame.new(0.8, 1, 1) * CFrame.Angles(math.rad(-140), 0, math.rad(25)), 0.25)
+	Pose.set("RH", CFrame.new(0, 0, 0.2) * CFrame.Angles(math.rad(-45), 0, 0), 0.25)
+	Pose.set("LH", CFrame.Angles(math.rad(-25), 0, 0), 1)
+	Pose.set("Hammer", CFrame.new(0.05, -1.9, 0) * CFrame.Angles(HALF, 0, math.rad(-25)), 0.25)
+	Pose.set("Vuvu", CFrame.new(0.108, 0, 0) * CFrame.Angles(HALF, 0, 0), 0.25)
+end
+
+function Atk.hammerBack()
+	Pose.set("Root", CFrame.Angles(math.rad(-25), 0, 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(0, 0, 0), 0.25)
+	Pose.set("RS", CFrame.new(-0.8, 1, 1) * CFrame.Angles(math.rad(170), 0, math.rad(-25)), 0.25)
+	Pose.set("LS", CFrame.new(0.8, 1, 1) * CFrame.Angles(math.rad(170), 0, math.rad(25)), 0.25)
+	Pose.set("RH", CFrame.new(0, 0, 0.2) * CFrame.Angles(math.rad(-45), 0, 0), 0.25)
+	Pose.set("LH", CFrame.Angles(math.rad(-25), 0, 0), 1)
+	Pose.set("Hammer", CFrame.new(0.05, -1.9, 0) * CFrame.Angles(HALF, 0, math.rad(-25)), 0.25)
+	Pose.set("Vuvu", CFrame.new(0.108, 0, 0) * CFrame.Angles(HALF, 0, 0), 0.25)
+end
+
+function Atk.hammerDown()
+	Pose.set("Root", CFrame.Angles(math.rad(25), 0, 0), 0.6)
+	Pose.set("Neck", CFrame.Angles(0, 0, 0), 0.6)
+	Pose.set("RS", CFrame.new(-0.8, -0.5, -1) * CFrame.Angles(math.rad(45), 0, math.rad(-25)), 0.6)
+	Pose.set("LS", CFrame.new(0.8, -0.5, -1) * CFrame.Angles(math.rad(45), 0, math.rad(25)), 0.6)
+	Pose.set("RH", CFrame.new(0, -0.2, 0) * CFrame.Angles(math.rad(5), 0, 0), 0.6)
+	Pose.set("LH", CFrame.Angles(math.rad(25), 0, 0), 0.6)
+	Pose.set("Hammer", CFrame.new(0.05, -1.9, 0) * CFrame.Angles(math.rad(110), 0, math.rad(-25)), 0.6)
+	Pose.set("Vuvu", CFrame.new(0.108, 0, 0) * CFrame.Angles(HALF, 0, 0), 0.25)
+end
+
+function Atk.raise()
+	Pose.set("Root", CFrame.new(0, 1.25, 0) * CFrame.Angles(math.rad(-25), 0, math.rad(-25)), 0.25)
+	Pose.set("Neck", CFrame.Angles(math.rad(25), 0, math.rad(25)), 0.25)
+	Pose.set("RS", CFrame.new(0, 0.5, 0) * CFrame.Angles(math.rad(170), math.rad(25), math.rad(25)), 0.25)
+	Pose.set("LS", CFrame.new(0, -0.2, 0) * CFrame.Angles(math.rad(-25), 0, 0), 0.25)
+	Pose.set("RH", CFrame.Angles(math.rad(-45), 0, math.rad(25)), 0.25)
+	Pose.set("LH", CFrame.new(0, -0.5, 0), 0.25)
+end
+
+function Atk.slam()
+	Pose.set("Root", CFrame.new(0, -1, -0.7) * CFrame.Angles(math.rad(45), 0, math.rad(25)), 0.7)
+	Pose.set("Neck", CFrame.Angles(0, 0, math.rad(-25)), 0.7)
+	Pose.set("RS", CFrame.new(0, 0, -1) * CFrame.Angles(math.rad(70), 0, 0), 0.7)
+	Pose.set("LS", CFrame.Angles(math.rad(-25), 0, math.rad(-25)), 0.7)
+	Pose.set("RH", CFrame.new(0, 0.5, -0.5), 0.7)
+	Pose.set("LH", CFrame.Angles(0, math.rad(25), 0), 0.7)
+end
+
+function Atk.crouch()
+	Pose.set("Root", CFrame.new(0, 0.8, -0.15) * CFrame.Angles(math.rad(-15), 0, 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(math.rad(25), 0, 0), 0.25)
+	Pose.set("RS", CFrame.Angles(0, 0, math.rad(25)), 0.25)
+	Pose.set("LS", CFrame.Angles(0, 0, math.rad(-25)), 0.25)
+	Pose.set("RH", CFrame.new(0, 1, -0.7) * CFrame.Angles(0, math.rad(-15), 0), 0.25)
+	Pose.set("LH", CFrame.Angles(0, math.rad(5), 0), 0.25)
+end
+
+function Atk.stand()
+	Pose.set("Root", CFrame.new(0, 0, 0), 0.25)
+	Pose.set("Neck", CFrame.Angles(math.rad(15), 0, 0), 0.25)
+	Pose.set("RS", CFrame.Angles(0, 0, math.rad(15)), 0.25)
+	Pose.set("LS", CFrame.Angles(0, 0, math.rad(-15)), 0.25)
+	Pose.set("RH", CFrame.new(0, 0, -0.2) * CFrame.Angles(0, math.rad(-15), 0), 0.25)
+	Pose.set("LH", CFrame.Angles(0, math.rad(5), 0), 0.25)
+end
+
+function Atk.one()
+	local turn = Atk.swing
+	if turn < 3 then
+		if not Act.hold(5, turn == 1 and Atk.swipeA or Atk.swipeB) then return end
+		local base, _, ra, la = Atk.arms()
+		local tip = turn == 1 and ra or la
+		if tip then
+			local at = (tip * CFrame.new(0, -1, 0)).Position
+			Audio.pop(at, "rbxassetid://1489705211", 1, 5, 2)
+			for _ = 1, 4 do
+				Fx.streak(at, 14, 0.45)
+			end
+		end
+		if base then
+			Hurt.hit((base * CFrame.new(0, 0, -2)).Position, 2, 10)
+		end
+		Act.hold(10, turn == 1 and Atk.restA or Atk.restB)
+	else
+		local start = Rig.root()
+		if start then
+			Audio.pop(start.Position, "rbxassetid://136007472", 1.5, 5, 3)
+		end
+		if not Act.hold(30, Atk.heaveUp) then return end
+		local base, torso = Atk.arms()
+		if base then
+			local at = base.Position
+			local heart = torso.Position
+			Audio.pop(at, "rbxassetid://206082327", 1, 7.5, 5)
+			Audio.pop(at, "rbxassetid://847061203", 1, 10, 5)
+			Audio.pop(at, "rbxassetid://239000203", 1, 7.5, 5)
+			Audio.pop(at, "rbxassetid://579687077", 0.75, 7.5, 5)
+			Audio.pop(at, "rbxassetid://1368637781", 1, 10, 6)
+			Audio.pop(at, "rbxassetid://763718160", 1.1, 7.5, 5)
+			Audio.pop(at, "rbxassetid://782353443", 1, 7.5, 5)
+			Hurt.hit(at, 30, math.huge)
+			Act.side(function()
+				for _ = 1, 10 do
+					Fx.streak(heart, 22, 1)
+				end
+				for i = 1, 12 do
+					Fx.pillar(at, Fx.rnd(100, 500), 1)
+					Fx.blade(at, Fx.vary(0.5), 2)
+					if i % 3 == 0 then RunService.Heartbeat:Wait() end
+				end
+			end)
+		end
+		Act.hold(30, Atk.heaveOut)
+	end
+	local turned = Atk.swing + 1
+	Atk.swing = turned > 3 and 1 or turned
+end
+
+function Atk.hammer()
+	if not Act.hold(10, Atk.hammerUp) then return end
+	if not Act.hold(5, Atk.hammerBack) then return end
+	local base = Rig.root()
+	if base then
+		local spot = (base.CFrame * CFrame.new(0, -3, -5)).Position
+		Audio.pop(spot, "rbxassetid://3417831369", 1.5, 3.5, 3)
+		Hurt.hit(spot, 5, math.huge)
+		Act.side(function()
+			for i = 1, 8 do
+				Fx.wave(spot, Fx.rnd(1, 2), 0.3)
+				Fx.cloud(spot, 5 * Fx.vary(0.5), 1, 18)
+				Fx.streak(spot, 16, 0.6)
+				if i % 2 == 0 then RunService.Heartbeat:Wait() end
+			end
+		end)
+	end
+	Act.hold(10, Atk.hammerDown)
+end
+
+function Atk.sparks(off, span, life)
+	local _, _, ra = Atk.arms()
+	if not ra then return end
+	local at = (ra * CFrame.new(0, off, 0)).Position
+	Fx.shard(at, span, life, Paint.one)
+	Fx.shard(at, span, life, Paint.two)
+end
+
+function Atk.verdict()
+	for _ = 1, 25 do
+		if not Act.hold(1, Atk.raise) then return end
+		Atk.sparks(-5, 5, 0.25)
+	end
+	local base = Rig.root()
+	if not base then return end
+	local anchor = base.CFrame
+	Audio.pop(anchor.Position, "rbxassetid://331666100", 0.5, 10, 4)
+	Act.side(function()
+		local par = Fx.skip()
+		for i = 1, 5 do
+			local _, torso = Atk.arms()
+			if torso then
+				for _ = 1, 4 do
+					Fx.streak(torso.Position, 30, 1)
+				end
+			end
+			Fx.cloud(anchor.Position, 50, 1, 0)
+			local step = i
+			Act.side(function()
+				local spot = Fx.ground((anchor * CFrame.new(0, 50, 10 - step * 50)).Position, 500, par)
+				local wide = 50 * (1 - step * 0.1)
+				Fx.disc(spot, wide, 1)
+				Fx.beam(spot, wide, 300 * (1 - step * 0.1), 0.5)
+				Audio.pop(spot, "rbxassetid://331666100", 1, 10, 4)
+				Hurt.hit(spot, 60 * (1 - step * 0.1), math.huge)
+				task.wait(1)
+				for _ = 1, 5 do
+					Fx.cloud(spot, wide, 1, 0)
+				end
+			end)
+			RunService.Heartbeat:Wait()
+		end
+	end)
+	for _ = 1, 25 do
+		if not Act.hold(1, Atk.slam) then return end
+		Atk.sparks(-1, 5, 0.25)
+	end
+end
+
+function Atk.glitch()
+	local base = Rig.root()
+	if not base then return end
+	Act.side(function()
+		local par = Fx.skip()
+		for _ = 1, 12 do
+			local spot, hit = Fx.ground(base.Position, 2048, par)
+			if hit then
+				Fx.cloud((CFrame.new(spot) * Fx.yaw() * CFrame.new(0, 0, Fx.rnd(-20, 20))).Position, 3 * Fx.vary(0.5), 6, 12)
+			end
+		end
+	end)
+	Audio.pop(base.Position, "rbxassetid://3923230963", 0.5, 2, 4)
+	if not Act.rest(3) then return end
+	local mid = Rig.root()
+	if not mid then return end
+	local home = mid.Position
+	Audio.pop(home, "rbxassetid://5743541912", 1.2, 2, 3)
+	Act.side(function()
+		local par = Fx.skip()
+		for _ = 1, 16 do
+			local spot, hit = Fx.ground(home, 2048, par)
+			if hit then
+				Fx.add("cube", {
+					cf0 = CFrame.new((CFrame.new(spot) * Fx.spin() * CFrame.new(0, 0, Fx.rnd(-50, 50))).Position) * Fx.spin(),
+					cf1 = CFrame.new(home) * Fx.spin(),
+					s0 = Vector3.new(10, 10, 10) * Fx.vary(0.5),
+					s1 = Vector3.new(1, 1, 1),
+					tr0 = 1,
+					tr1 = 0,
+					dur = 1,
+					ease = FXEASE.sineOut,
+					tone = Paint.one,
+				})
+			end
+		end
+	end)
+	if not Act.rest(1) then return end
+	Act.side(function()
+		for _ = 1, 5 do
+			local anchor, torso = Atk.arms()
+			if anchor then
+				for _ = 1, 4 do
+					Fx.streak(torso.Position, 40, 1)
+				end
+				local cf = anchor * Fx.spin()
+				Fx.add("cube", {
+					cf0 = cf,
+					cf1 = cf * CFrame.Angles(math.rad(Fx.rnd(-15, 15)), math.rad(Fx.rnd(-15, 15)), math.rad(Fx.rnd(-15, 15))),
+					s0 = Vector3.new(50, 50, 50),
+					s1 = Vector3.new(35, 35, 35),
+					tr0 = Paint.fade,
+					dur = 5,
+					ease = FXEASE.sineOut,
+					tone = Paint.one,
+				})
+			end
+			RunService.Heartbeat:Wait()
+		end
+	end)
+	local last = Rig.root()
+	if last then
+		Audio.pop(last.Position, "rbxassetid://2674547670", 0.5, 10, 6)
+		Hurt.hit(last.Position, 50, math.huge)
+	end
+	Act.rest(4)
+end
+
+function Atk.ice()
+	if not Act.hold(20, Atk.crouch) then return end
+	local base = Rig.root()
+	if not base then return end
+	Audio.pop(base.Position, "rbxassetid://199145761", 1, 10, 5)
+	Act.side(function()
+		local spot = Fx.ground(base.Position, 500)
+		local floor = CFrame.new(spot)
+		local wide = Vector3.new(79.732, 0.05, 91.933)
+		Fx.frost(floor, Vector3.new(0.368, 0.002, 0.426), wide, 1, Paint.fade, FXEASE.quadOut)
+		task.wait(1)
+		Fx.frost(floor, wide, wide, 1, Paint.fade, FXEASE.lin)
+		task.wait(1)
+		Fx.frost(floor, wide, Vector3.new(79.732, 50, 91.933), 1, 0, FXEASE.quadOut)
+		Audio.pop(spot, "rbxassetid://6737582452", 1, 10, 4)
+		Hurt.hit(base.Position, 35, math.huge)
+		for _ = 1, 10 do
+			local at = floor * CFrame.new(Fx.rnd(-50, 50), Fx.rnd(0, 50), Fx.rnd(-50, 50))
+			Fx.add("flake", {
+				cf0 = at * Fx.spin(),
+				cf1 = at * CFrame.new(0, -35, 0) * Fx.spin(),
+				s0 = Vector3.new(7.487, 0.007, 7.073),
+				s1 = Vector3.new(7.487, 0.007, 7.073),
+				tr0 = Paint.fade,
+				dur = 2,
+				tone = Paint.one,
+			})
+		end
+		task.wait(1)
+		Fx.frost(floor, wide, FXMIN, 1, Paint.fade, FXEASE.quadOut)
+	end)
+	Act.hold(20, Atk.stand)
+end
+
+function Atk.click()
+	if Mode.taunt then
+		Act.run(Atk.one)
+		return
+	end
+	if Mode.tab == "Extra" and Mode.num == 5 then
+		Act.run(Atk.hammer)
+	else
+		Act.run(Atk.one)
+	end
+end
+
+function Atk.heavy()
+	if Mode.taunt then return end
+	if Mode.tab == "Normal" then
+		if Mode.num == 4 then
+			Act.run(Atk.verdict)
+		elseif Mode.num == 8 then
+			Act.run(Atk.glitch)
+		end
+	elseif Mode.num == 1 then
+		Act.run(Atk.ice)
+	end
+end
+
+
+local function frame()
+	table.clear(Scene.list)
+	table.clear(Scene.seen)
+	if not (Power.on and Body.ready) then return end
+	Scene.drop()
+	Sig.step()
+	Mode.tint()
+	Mode.song()
+	Pose.frame()
+	local root = Rig.root()
+	if not root then return end
+	local base = root.CFrame
+	local torso, head, rarm, larm, rleg, lleg = Pose.world(base)
+	put(Body.part.torso, torso)
+	put(Body.part.head, head)
+	put(Body.part.rarm, rarm)
+	put(Body.part.larm, larm)
+	put(Body.part.rleg, rleg)
+	put(Body.part.lleg, lleg)
+	local world = { head = head, torso = torso, rarm = rarm, larm = larm, rleg = rleg, lleg = lleg }
+	for _, cap in ipairs(Body.caps) do
+		local host = world[cap.bone]
+		if host then put(cap.part, host * cap.off) end
+	end
+	if Body.shirt then put(Body.shirt, torso * CFG.Body.Shirt.offset) end
+	Gear.place(torso, head, rarm, larm, base)
+	Fx.step(os.clock())
+	Move.step()
+	Audio.pump()
+	Body.keepMask()
+end
+
+local function push()
+	if not (Power.on and Body.ready and F3X.live()) then return end
+	if #Scene.list == 0 then return end
+	local now = os.clock()
+	if now - Push.last < CFG.Rate then return end
+	if Push.busy > 2 then return end
+	Push.last = now
+	local batch = {}
+	for i, one in ipairs(Scene.list) do batch[i] = one end
+	Push.busy = Push.busy + 1
+	task.spawn(function()
+		F3X.call("SyncMove", batch)
+		Fx.flush()
+		Push.busy = Push.busy - 1
+	end)
+	Tone.push()
+end
+
+local function chores()
+	local now = os.clock()
+	if not Power.on or Gate.busy or now < Gate.chore then return end
+	Gate.chore = now + 0.5
+	Rig.force6()
+	if not F3X.live() then
+		Gate.busy = true
+		task.spawn(function()
+			F3X.grab()
+			Gate.busy = false
+		end)
+		return
+	end
+	if not Rig.alive() then return end
+	local hum = Rig.hum()
+	if hum and hum.RigType ~= Enum.HumanoidRigType.R6 then return end
+	if not Body.made() then
+		if F3X.born > CFG.Cap then return end
+		if Gate.fails >= 3 then
+			Gate.chore = now + 10
+		end
+		Gate.busy = true
+		task.spawn(function()
+			if Body.build() then
+				Gate.fails = 0
+			else
+				Gate.fails = Gate.fails + 1
+			end
+			Gate.busy = false
+		end)
+		return
+	end
+	Gate.fails = 0
+	if CFG.Sound.On and not Audio.scan() then
+		Gate.busy = true
+		task.spawn(function()
+			Audio.warm()
+			Gate.busy = false
+		end)
+		return
+	end
+	Body.keepMask()
+	Body.loose()
+end
+
+local function reset()
+	Audio.hush()
+	Move.drop()
+	Body.unmask()
+	Body.wipe()
+	local hum = Rig.hum()
+	if hum then
+		pcall(function()
+			hum.WalkSpeed, hum.JumpPower, hum.HipHeight = 16, 50, 0
+			hum.PlatformStand = false
+		end)
+	end
+end
+
+function Power.kill()
+	if Power.dead then return end
+	Power.dead = true
+	Power.on = false
+	Admin.off = true
+	Body.ready = false
+	pcall(function() RunService:UnbindFromRenderStep(VIEWKEY) end)
+	for _, c in ipairs(Power.links) do
+		pcall(function() c:Disconnect() end)
+	end
+	Power.links = {}
+	reset()
+	task.defer(function()
+		pcall(function() script:Destroy() end)
+	end)
+end
+
+local function swapEffect()
+	local root = Rig.root()
+	local at = root and root.Position or Vector3.new()
+	Audio.pop(at, MGSWAP1, 1, 5, 4)
+	Audio.pop(at, MGSWAP2, 2, 10, 2)
+end
+
+local function tableEffect()
+	local root = Rig.root()
+	local at = root and root.Position or Vector3.new()
+	Audio.pop(at, MGSWAP3, 1, 5, 4)
+end
+
+local function step(by)
+	local want = Mode.num + by
+	if want < 1 or want > Mode.cap() then return end
+	Mode.num = want
+	swapEffect()
+	if not Mode.taunt then Audio.restart() end
+end
+
+Power.links[#Power.links + 1] = UserInputService.InputBegan:Connect(function(input, typed)
+	if typed or not Power.on then return end
+	if input.UserInputType == Enum.UserInputType.MouseButton1 then
+		if not Mode.flying then Atk.click() end
+		return
+	end
+	local key = input.KeyCode
+	if key == CFG.Keys.Hit then
+		if not Mode.flying then Atk.heavy() end
+	elseif key == CFG.Keys.Next then
+		if not Act.busy then step(1) end
+	elseif key == CFG.Keys.Prev then
+		if not Act.busy then step(-1) end
+	elseif key == CFG.Keys.Swap then
+		if Mode.num == 1 and not Act.busy then
+			Mode.tab = Mode.tab == "Normal" and "Extra" or "Normal"
+			Mode.num = 1
+			Audio.restart()
+			tableEffect()
+		end
+	elseif key == CFG.Keys.Fly then
+		if not (Mode.taunt or Act.busy) then Mode.flying = not Mode.flying end
+	elseif key == CFG.Keys.Taunt then
+		if not (Mode.flying or Act.busy) then
+			Mode.taunt = not Mode.taunt
+			Audio.restart()
+		end
+	elseif key == CFG.Keys.Insta then
+		Hurt.insta = not Hurt.insta
+	elseif key == CFG.Keys.Off then
+		task.spawn(Power.kill)
+	end
+end)
+
+Power.links[#Power.links + 1] = RunService.RenderStepped:Connect(function()
+	pcall(frame)
+end)
+
+Power.links[#Power.links + 1] = RunService.Heartbeat:Connect(function()
+	pcall(push)
+	pcall(chores)
+end)
+
+task.spawn(function()
+	local char = LP.Character or LP.CharacterAdded:Wait()
+	char:WaitForChild("HumanoidRootPart", 10)
+	local hum = char:FindFirstChildOfClass("Humanoid") or char:WaitForChild("Humanoid", 10)
+	if Power.dead then return end
+	Rig.force6()
+	F3X.grab()
+	if Power.dead then return end
+	local own = LP.Character
+	if own ~= char then
+		char = own
+		hum = char and char:FindFirstChildOfClass("Humanoid")
+	end
+	if not (char and hum) then return end
+	Power.links[#Power.links + 1] = hum.Died:Connect(function()
+		task.spawn(Power.kill)
+	end)
+	Power.links[#Power.links + 1] = LP.CharacterRemoving:Connect(function(gone)
+		if gone == char then task.spawn(Power.kill) end
+	end)
+	Power.links[#Power.links + 1] = char.AncestryChanged:Connect(function()
+		if not char:IsDescendantOf(workspace) then task.spawn(Power.kill) end
+	end)
+	Audio.warm()
+	Pose.reset()
+	Power.on = true
+	Gate.chore = 0
+	Body.build()
+end)
