@@ -1,0 +1,735 @@
+--Get away from my code, you worthless skid.
+--credits: terrarian slop manipulator by nyxes_hax/nyxes_VD  TT:@clientsidefebypasser
+local CFG = {
+	Size = 100,
+	Step = 12,
+	Hover = 180,
+	Lift = 0.9,
+	Speed = 128,
+
+	MinR = 12,
+	MaxR = 24,
+	Apart = 30,
+	Hands = 20,
+
+	PadRise = 0.5,
+	PadThick = 1,
+	PadSink = 0,
+
+	Tool = "SeaThemedCrossbow",
+	Gear = ";gear me 236438668",
+	Back = ";respawn me",
+
+	Life = 3,
+	Margin = 0.4,
+	Lead = 0.9,
+	Gap = 0.05,
+	Freeze = 0.15,
+
+	Band = 64,
+	Wet = 0.1,
+	Deep = 8,
+
+	GearGap = 0.9,
+	GearMiss = 6,
+	Cap = 30,
+	FloorCap = 4,
+	Fill = 45,
+	Ready = 20,
+	Retry = 8,
+	Tries = 8,
+	MinRuns = 7,
+	MaxRuns = 60,
+	RespawnTries = 3,
+	RespawnWait = 3,
+
+	Tag = {
+		Done = "FloodDone",
+		X = "FloodX",
+		Y = "FloodY",
+		Z = "FloodZ",
+		Idle = "FloodIdle",
+		Left = "FloodLeft",
+		Runs = "FloodRuns",
+		Phase = "FloodPhase",
+	},
+}
+
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local CollectionService = game:GetService("CollectionService")
+
+local LP = Players.LocalPlayer
+local Terrain = workspace.Terrain
+
+local VOX = 4
+local WATER = Enum.Material.Water
+
+local Admin = { ep = nil, log = {}, cap = CFG.Cap, hush = 0, wired = false }
+
+function Admin.hunt(name, kind)
+	local hit = RS:FindFirstChild(name, true)
+	if hit and hit:IsA(kind) then return hit end
+	for _, d in ipairs(game:GetDescendants()) do
+		if d.Name == name and d:IsA(kind) then return d end
+	end
+	return nil
+end
+
+function Admin.endpoint()
+	if Admin.ep and Admin.ep:IsDescendantOf(game) then return Admin.ep end
+	Admin.ep = Admin.hunt("RequestCommandSilent", "RemoteFunction")
+	return Admin.ep
+end
+
+function Admin.learn(...)
+	for _, v in ipairs({ ... }) do
+		local text = nil
+		if type(v) == "string" then
+			text = v
+		elseif type(v) == "table" then
+			for _, inner in pairs(v) do
+				if type(inner) == "string" then text = (text or "") .. inner end
+			end
+		end
+		if text and (string.find(text, "CommandLimit") or string.find(text, "too fast")) then
+			local hit = tonumber(string.match(text, "%((%d+)%)"))
+			local want = hit and (hit - 2) or (Admin.cap - 4)
+			Admin.cap = math.max(CFG.FloorCap, math.min(Admin.cap - 1, want))
+			Admin.hush = os.clock() + 20
+		end
+	end
+end
+
+function Admin.ears()
+	if Admin.wired then return end
+	for _, n in ipairs({ "Error", "Notice", "ShowWarning", "Message", "Hint" }) do
+		local sig = Admin.hunt(n, "RemoteEvent")
+		if sig then
+			Admin.wired = true
+			pcall(function()
+				sig.OnClientEvent:Connect(function(...) Admin.learn(...) end)
+			end)
+		end
+	end
+end
+
+function Admin.room()
+	if os.clock() < Admin.hush then return 0 end
+	local now = os.clock()
+	local keep = {}
+	for _, t in ipairs(Admin.log) do
+		if now - t < 60 then keep[#keep + 1] = t end
+	end
+	Admin.log = keep
+	return math.max(0, Admin.cap - #Admin.log)
+end
+
+function Admin.send(cmd)
+	local ep = Admin.endpoint()
+	if not ep then return false end
+	Admin.log[#Admin.log + 1] = os.clock()
+	local ok, res = pcall(function() return ep:InvokeServer(cmd) end)
+	if not ok then return false end
+	return res ~= false
+end
+
+function Admin.ready(timeout)
+	local stop = os.clock() + timeout
+	repeat
+		Admin.ears()
+		if Admin.endpoint() then return true end
+		task.wait(0.25)
+	until os.clock() >= stop
+	return false
+end
+
+local Kit = {}
+
+function Kit.list()
+	local out = {}
+	for _, where in ipairs({ LP:FindFirstChild("Backpack"), LP.Character }) do
+		if where then
+			for _, v in ipairs(where:GetChildren()) do
+				if v:IsA("Tool") and v.Name == CFG.Tool and v:FindFirstChild("Remote") then
+					out[#out + 1] = v
+				end
+			end
+		end
+	end
+	return out
+end
+
+function Kit.stock(want)
+	local have = Kit.list()
+	if #have >= want then return have end
+	local miss = 0
+	local stop = os.clock() + CFG.Fill
+	while #have < want and os.clock() < stop do
+		if Admin.room() <= 0 then
+			if #have > 0 then break end
+			task.wait(1)
+		elseif Admin.send(CFG.Gear) then
+			miss = 0
+			task.wait(CFG.GearGap)
+			have = Kit.list()
+		else
+			miss = miss + 1
+			if miss >= CFG.GearMiss then break end
+			task.wait(CFG.GearGap)
+			have = Kit.list()
+		end
+	end
+	return have
+end
+
+function Kit.wield(count)
+	local char = LP.Character
+	if not char then return {} end
+	local out = {}
+	for _, t in ipairs(Kit.list()) do
+		if t.Parent ~= char then
+			pcall(function() t.Parent = char end)
+		end
+		if t:FindFirstChild("Handle") then out[#out + 1] = t end
+		if #out >= count then break end
+	end
+	return out
+end
+
+local F3X = { ep = nil }
+
+function F3X.find()
+	if F3X.ep and F3X.ep:IsDescendantOf(game) then return F3X.ep end
+	F3X.ep = nil
+	for _, where in ipairs({ LP:FindFirstChild("Backpack"), LP.Character }) do
+		if where then
+			for _, t in ipairs(where:GetChildren()) do
+				if t:IsA("Tool") then
+					local api = t:FindFirstChild("SyncAPI")
+					local loaded = t:FindFirstChild("Loaded")
+					if api and api:FindFirstChild("ServerEndpoint") and (not loaded or loaded.Value == true) then
+						F3X.ep = api.ServerEndpoint
+						return F3X.ep
+					end
+				end
+			end
+		end
+	end
+	return nil
+end
+
+function F3X.call(action, ...)
+	local ep = F3X.find()
+	if not ep then return nil end
+	local r = table.pack(pcall(ep.InvokeServer, ep, action, ...))
+	if not r[1] then return nil end
+	return table.unpack(r, 2, r.n)
+end
+
+function F3X.collect(id, count)
+	local out = {}
+	local stop = os.clock() + 5
+	while os.clock() < stop do
+		out = {}
+		for _, inst in ipairs(CollectionService:GetTagged("BTStreamingClone")) do
+			if inst:GetAttribute("BTStreamingCloneID") == id then out[#out + 1] = inst end
+		end
+		if #out >= count then return out end
+		task.wait()
+	end
+	return out
+end
+
+function F3X.clone(items, parent)
+	local a, b, c = F3X.call("Clone", items, parent)
+	if type(a) == "table" then return a end
+	if a == nil and b ~= nil and type(c) == "number" then return F3X.collect(b, c) end
+	return {}
+end
+
+function F3X.grow(seeds, count, parent)
+	local parts = table.move(seeds, 1, #seeds, 1, {})
+	while #parts < count do
+		local want = math.min(#parts, count - #parts)
+		local batch = table.move(parts, 1, want, 1, {})
+		local got = F3X.clone(batch, parent)
+		if #got == 0 then break end
+		table.move(got, 1, #got, #parts + 1, parts)
+	end
+	return parts
+end
+
+local Area = { spots = {}, lowY = 0, highY = 0 }
+
+function Area.ground(x, z, top)
+	local par = RaycastParams.new()
+	par.FilterType = Enum.RaycastFilterType.Exclude
+	par.FilterDescendantsInstances = { LP.Character, workspace:FindFirstChild("FloodPads") }
+	par.IgnoreWater = true
+	local hit = workspace:Raycast(Vector3.new(x, top, z), Vector3.new(0, -8192, 0), par)
+	return hit and hit.Position or nil
+end
+
+function Area.lay(center)
+	Area.spots = {}
+	local half = CFG.Size * 0.5
+	local n = math.max(1, math.ceil(CFG.Size / math.min(CFG.Step, CFG.MinR)))
+	local step = CFG.Size / n
+	local top = center.Y + CFG.Hover + 256
+	local low, high = nil, nil
+	for ix = 0, n do
+		for iz = 0, n do
+			local x = center.X - half + step * ix
+			local z = center.Z - half + step * iz
+			local g = Area.ground(x, z, top)
+			local y = g and g.Y or center.Y
+			Area.spots[#Area.spots + 1] = Vector3.new(x, y, z)
+			low = low and math.min(low, y) or y
+			high = high and math.max(high, y) or y
+		end
+	end
+	Area.lowY = low or center.Y
+	Area.highY = high or center.Y
+	return #Area.spots
+end
+
+local Wet = {}
+
+function Wet.map(center)
+	local half = CFG.Size * 0.5 + VOX * 2
+	local lo = Vector3.new(
+		math.floor((center.X - half) / VOX) * VOX,
+		math.floor((Area.lowY - CFG.Deep * VOX) / VOX) * VOX,
+		math.floor((center.Z - half) / VOX) * VOX
+	)
+	local hi = Vector3.new(
+		math.ceil((center.X + half) / VOX) * VOX,
+		math.ceil((Area.highY + CFG.Band) / VOX) * VOX,
+		math.ceil((center.Z + half) / VOX) * VOX
+	)
+	local ok, mats, occ = pcall(function()
+		return Terrain:ReadVoxels(Region3.new(lo, hi), VOX)
+	end)
+	if not ok or type(mats) ~= "table" or #mats == 0 then return nil end
+	return { mats = mats, occ = occ, origin = lo, nx = #mats, ny = #mats[1], nz = #mats[1][1] }
+end
+
+function Wet.column(map, ix, iz)
+	local plane, oplane = map.mats[ix], map.occ[ix]
+	if not plane or ix < 1 or ix > map.nx or iz < 1 or iz > map.nz then return false end
+	for iy = 1, map.ny do
+		local row = plane[iy]
+		if row and row[iz] == WATER then
+			local orow = oplane and oplane[iy]
+			if (orow and orow[iz] or 1) > CFG.Wet then return true end
+		end
+	end
+	return false
+end
+
+function Wet.at(map, pos)
+	local ix = math.floor((pos.X - map.origin.X) / VOX) + 1
+	local iz = math.floor((pos.Z - map.origin.Z) / VOX) + 1
+	return Wet.column(map, ix, iz)
+end
+
+function Wet.grid(map)
+	local out = {}
+	for _, p in ipairs(Area.spots) do
+		if not Wet.at(map, p) then out[#out + 1] = p end
+	end
+	return out
+end
+
+function Wet.holes(map, center)
+	local half = CFG.Size * 0.5
+	local top = center.Y + CFG.Hover + 256
+	local out = {}
+	for ix = 1, map.nx do
+		local wx = map.origin.X + (ix - 0.5) * VOX
+		if math.abs(wx - center.X) <= half then
+			for iz = 1, map.nz do
+				local wz = map.origin.Z + (iz - 0.5) * VOX
+				if math.abs(wz - center.Z) <= half and not Wet.column(map, ix, iz) then
+					local g = Area.ground(wx, wz, top)
+					out[#out + 1] = Vector3.new(wx, g and g.Y or center.Y, wz)
+				end
+			end
+		end
+	end
+	return out
+end
+
+local Pick = {}
+
+function Pick.wave(dry, center, limit)
+	local sorted = table.move(dry, 1, #dry, 1, {})
+	table.sort(sorted, function(a, b)
+		local da = math.max(math.abs(a.X - center.X), math.abs(a.Z - center.Z))
+		local db = math.max(math.abs(b.X - center.X), math.abs(b.Z - center.Z))
+		return da > db
+	end)
+
+	local apart = math.max(CFG.Apart, CFG.MaxR + VOX)
+	local apart2 = apart * apart
+	local picked = {}
+	for _, p in ipairs(sorted) do
+		local far = true
+		for _, q in ipairs(picked) do
+			local dx, dz = p.X - q.X, p.Z - q.Z
+			if dx * dx + dz * dz < apart2 then
+				far = false
+				break
+			end
+		end
+		if far then
+			picked[#picked + 1] = p
+			if #picked >= limit then break end
+		end
+	end
+	return picked
+end
+
+local Pads = {}
+
+function Pads.folder()
+	return workspace:FindFirstChild("FloodPads")
+end
+
+function Pads.seed(first)
+	local part = F3X.call("CreatePart", "Normal", CFrame.new(first), workspace)
+	if typeof(part) ~= "Instance" then return nil, nil end
+	local folder = F3X.call("CreateGroup", "Folder", workspace, { part })
+	if typeof(folder) == "Instance" then
+		F3X.call("SetName", { folder }, "FloodPads")
+	else
+		folder = nil
+	end
+	F3X.call("SyncResize", {
+		{ Part = part, Size = Vector3.new(CFG.Step, CFG.PadThick, CFG.Step), CFrame = CFrame.new(first) },
+	})
+	F3X.call("SyncAnchor", { { Part = part, Anchored = true } })
+	F3X.call("SyncCollision", { { Part = part, CanCollide = false } })
+	F3X.call("SyncMaterial", { { Part = part, Transparency = 1 } })
+	return part, folder
+end
+
+function Pads.place(spots)
+	if #spots == 0 then return false end
+	if not F3X.find() then return false end
+
+	local rise = Vector3.new(0, CFG.PadRise - CFG.PadSink, 0)
+	local folder = Pads.folder()
+	local pool = {}
+	if folder then
+		for _, v in ipairs(folder:GetChildren()) do
+			if v:IsA("BasePart") then pool[#pool + 1] = v end
+		end
+	end
+
+	if #pool == 0 then
+		local part, made = Pads.seed(spots[1] + rise)
+		if not part then return false end
+		folder = folder or made
+		pool = { part }
+	end
+	if #pool < #spots then
+		pool = F3X.grow(pool, #spots, folder or workspace)
+	end
+
+	local moves = {}
+	for i, p in ipairs(spots) do
+		if pool[i] then moves[#moves + 1] = { Part = pool[i], CFrame = CFrame.new(p + rise) } end
+	end
+	for i = 1, #moves, 180 do
+		F3X.call("SyncMove", table.move(moves, i, math.min(i + 179, #moves), 1, {}))
+	end
+	return #pool >= #spots
+end
+
+function Pads.clear()
+	local folder = Pads.folder()
+	if not folder then return end
+	F3X.call("Remove", { folder })
+	task.defer(function()
+		if folder and folder.Parent then
+			pcall(function() folder:Destroy() end)
+		end
+	end)
+end
+
+local Aim = {}
+
+function Aim.solve(p0, target)
+	local flat = Vector3.new(target.X - p0.X, 0, target.Z - p0.Z)
+	local d = flat.Magnitude
+	local s = CFG.Speed
+	local dy = target.Y - p0.Y
+	if d < 0.05 then
+		return p0 + Vector3.new(0, dy, 0), math.abs(dy) / s
+	end
+	local a = workspace.Gravity - 196.2 * CFG.Lift
+	if a <= 0.01 then
+		local dir = Vector3.new(flat.X, dy, flat.Z)
+		return p0 + dir, dir.Magnitude / s
+	end
+	local k = a * d * d / (2 * s * s)
+	local disc = d * d - 4 * k * (dy + k)
+	if disc < 0 then return nil end
+	local u = (d - math.sqrt(disc)) / (2 * k)
+	if u ~= u then return nil end
+	local t = d * math.sqrt(1 + u * u) / s
+	if t ~= t then return nil end
+	return p0 + flat.Unit * d + Vector3.new(0, u * d, 0), t
+end
+
+function Aim.worst(perch, spots, lift)
+	local worst = 0
+	for _, p in ipairs(spots) do
+		local _, t = Aim.solve(perch, p + lift)
+		if t and t > worst then worst = t end
+	end
+	return worst
+end
+
+function Aim.budget(flight)
+	local free = CFG.Life - CFG.Margin - flight - CFG.Freeze
+	if free <= 0 then return 1 end
+	return math.max(1, math.floor(free / CFG.Gap))
+end
+
+local Wave = { link = nil, spot = nil }
+
+function Wave.release()
+	if Wave.link then pcall(function() Wave.link:Disconnect() end) end
+	Wave.link = nil
+	Wave.spot = nil
+end
+
+function Wave.hold(pos)
+	Wave.spot = pos
+	if Wave.link then return end
+	Wave.link = RunService.Heartbeat:Connect(function()
+		local char = LP.Character
+		local hrp = char and char:FindFirstChild("HumanoidRootPart")
+		if hrp and hrp.Parent and Wave.spot then
+			hrp.CFrame = CFrame.new(Wave.spot)
+			hrp.AssemblyLinearVelocity = Vector3.zero
+		end
+	end)
+end
+
+local Job = {}
+
+function Job.settle()
+	Wave.release()
+	local char = LP.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if hum then hum.PlatformStand = false end
+end
+
+function Job.halt()
+	LP:SetAttribute(CFG.Tag.Done, true)
+	Job.settle()
+end
+
+function Job.bump()
+	local runs = LP:GetAttribute(CFG.Tag.Runs)
+	if type(runs) ~= "number" then runs = 0 end
+	LP:SetAttribute(CFG.Tag.Runs, runs + 1)
+end
+
+function Job.center()
+	local x, y, z = LP:GetAttribute(CFG.Tag.X), LP:GetAttribute(CFG.Tag.Y), LP:GetAttribute(CFG.Tag.Z)
+	if type(x) == "number" and type(y) == "number" and type(z) == "number" then
+		return Vector3.new(x, y, z)
+	end
+	local char = LP.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	if not hrp then return nil end
+	local spot = Area.ground(hrp.Position.X, hrp.Position.Z, hrp.Position.Y + 256) or hrp.Position
+	LP:SetAttribute(CFG.Tag.X, spot.X)
+	LP:SetAttribute(CFG.Tag.Y, spot.Y)
+	LP:SetAttribute(CFG.Tag.Z, spot.Z)
+	return spot
+end
+
+function Job.again()
+	local gone = false
+	local conn = LP.CharacterRemoving:Connect(function() gone = true end)
+	for _ = 1, CFG.RespawnTries do
+		Admin.send(CFG.Back)
+		local stop = os.clock() + CFG.RespawnWait
+		repeat
+			if gone then
+				pcall(function() conn:Disconnect() end)
+				return true
+			end
+			task.wait(0.1)
+		until os.clock() >= stop
+	end
+	pcall(function() conn:Disconnect() end)
+	return false
+end
+
+function Job.cycle()
+	Job.bump()
+	Job.again()
+	Job.settle()
+end
+
+function Job.give()
+	Job.settle()
+	task.wait(CFG.Retry)
+	Job.cycle()
+end
+
+function Job.volley(center, spots, hum)
+	local perch = Vector3.new(center.X, center.Y + CFG.Hover, center.Z)
+	local lift = Vector3.new(0, CFG.PadRise - CFG.PadSink + CFG.PadThick * 0.5, 0)
+
+	local flight = Aim.worst(perch, spots, lift)
+	local room = Aim.budget(flight)
+	if #spots > room then
+		local cut = {}
+		table.move(spots, 1, room, 1, cut)
+		spots = cut
+	end
+
+	local have = Kit.stock(#spots)
+	if #have == 0 then return 0 end
+	if #have < #spots then
+		local cut = {}
+		table.move(spots, 1, #have, 1, cut)
+		spots = cut
+	end
+
+	local tools = Kit.wield(#spots)
+	if #tools == 0 then return 0 end
+	if #tools < #spots then
+		local cut = {}
+		table.move(spots, 1, #tools, 1, cut)
+		spots = cut
+	end
+
+	Wave.hold(perch)
+	hum.PlatformStand = true
+	task.wait(CFG.Lead)
+	Pads.place(spots)
+	task.wait(CFG.Lead)
+
+	local fired, worst = 0, 0
+	local started = os.clock()
+	for i, p in ipairs(spots) do
+		local handle = tools[i] and tools[i]:FindFirstChild("Handle")
+		if not handle then break end
+		local aim, t = Aim.solve(handle.Position, p + lift)
+		if aim then
+			if t and t > worst then worst = t end
+			if os.clock() - started + worst + CFG.Freeze > CFG.Life - CFG.Margin then break end
+			pcall(function() tools[i].Remote:FireServer("LeftDown", aim) end)
+			fired = fired + 1
+			task.wait(CFG.Gap)
+		end
+	end
+
+	if fired > 0 then task.wait(worst + CFG.Freeze) end
+	Wave.release()
+	return fired
+end
+
+function Job.run()
+	if LP:GetAttribute(CFG.Tag.Done) == true then return end
+
+	local runs = LP:GetAttribute(CFG.Tag.Runs)
+	if type(runs) ~= "number" then runs = 0 end
+	if runs >= CFG.MaxRuns then
+		Pads.clear()
+		Job.halt()
+		return
+	end
+
+	local char = LP.Character or LP.CharacterAdded:Wait()
+	local hum = char:WaitForChild("Humanoid")
+	char:WaitForChild("HumanoidRootPart")
+	if hum.Health <= 0 then hum.HealthChanged:Wait() end
+
+	if not Admin.ready(CFG.Ready) then
+		Job.give()
+		return
+	end
+
+	local center = Job.center()
+	if not center then
+		Job.give()
+		return
+	end
+
+	if Area.lay(center) == 0 then
+		Job.halt()
+		return
+	end
+
+	local map = Wet.map(center)
+	if not map then
+		Job.give()
+		return
+	end
+
+	local phase = "grid"
+	local dry = Wet.grid(map)
+	if #dry == 0 then
+		phase = "holes"
+		dry = Wet.holes(map, center)
+	end
+	local left = #dry
+	if left == 0 then
+		if runs < CFG.MinRuns then
+			Pads.clear()
+			Job.cycle()
+			return
+		end
+		Pads.clear()
+		Job.halt()
+		return
+	end
+
+	local prev = LP:GetAttribute(CFG.Tag.Left)
+	local stall = LP:GetAttribute(CFG.Tag.Idle)
+	if type(stall) ~= "number" then stall = 0 end
+	if LP:GetAttribute(CFG.Tag.Phase) ~= phase then
+		stall = 0
+		prev = nil
+	end
+	stall = (type(prev) == "number" and left >= prev) and (stall + 1) or 0
+	LP:SetAttribute(CFG.Tag.Phase, phase)
+	LP:SetAttribute(CFG.Tag.Idle, stall)
+	LP:SetAttribute(CFG.Tag.Left, left)
+
+	if stall >= CFG.Tries then
+		Pads.clear()
+		Job.halt()
+		return
+	end
+
+	local spots = Pick.wave(dry, center, CFG.Hands)
+	if #spots == 0 then
+		Job.give()
+		return
+	end
+
+	local fired = Job.volley(center, spots, hum)
+	if fired == 0 then
+		Job.give()
+		return
+	end
+
+	Job.cycle()
+end
+
+task.spawn(function()
+	pcall(Job.run)
+	Job.settle()
+end)
